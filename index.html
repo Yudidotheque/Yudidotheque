@@ -483,6 +483,22 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
 .about-meaning .meaning-poem p:last-child{margin-bottom:0}
 @media(max-width:700px){.about-meaning{margin-top:18px;padding:17px 15px}.meaning-title{font-size:20px}.meaning-title-fr{font-size:17px}.meaning-poem{padding-left:12px}}
 
+
+/* Supabase access controls — same soft silver glass styling. */
+.cloud-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cloud-status-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(165,165,165,.2);border-radius:999px;background:rgba(255,255,255,.52);color:#858585;font-size:8px;letter-spacing:.05em;white-space:nowrap}
+.cloud-status-pill:before{content:'';width:6px;height:6px;border-radius:50%;background:#b0b0b0;box-shadow:0 0 0 3px rgba(165,165,165,.11)}
+.cloud-status-pill.is-online:before{background:#8d9b8c;box-shadow:0 0 0 3px rgba(141,155,140,.13)}
+.cloud-status-pill.is-admin{color:#666;border-color:rgba(95,95,95,.3);background:rgba(255,255,255,.8)}
+.cloud-action{min-height:36px;padding:8px 11px;font-size:9px}
+.admin-login-modal{width:min(520px,100%)}
+.admin-login-status{margin:12px 0 0;padding:10px 12px;border:1px solid rgba(165,165,165,.18);border-radius:10px;background:rgba(255,255,255,.48);color:#858585;font-size:10px;line-height:1.6}
+.access-notice{border-color:rgba(165,165,165,.25)}
+.admin-login-status.error{color:#986d6d;border-color:rgba(170,110,110,.24)}
+.admin-login-status.success{color:#687c71;border-color:rgba(120,150,125,.24)}
+body[data-theme="dark"] .cloud-status-pill,body[data-theme="dark"] .admin-login-status{background:rgba(31,37,46,.72);color:#d0d7e0;border-color:rgba(222,231,241,.18)}
+@media(max-width:700px){.cloud-controls{order:2;width:100%;gap:5px}.cloud-status-pill{font-size:7px;padding:7px 8px}.cloud-action{font-size:8px;padding:7px 8px}.top-actions{width:100%;flex-wrap:wrap;justify-content:flex-end}.top-actions .theme-toggle{margin-left:auto}}
+
 </style>
 </head>
 <body>
@@ -496,7 +512,10 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
    <button class="active" data-view="timeline">时间线 <span>Timeline</span></button>
    <button data-view="about">关于档案 <span>About</span></button>
   </nav>
-  <div class="top-actions"><button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="切换暗色模式">☾ 夜间</button><button class="btn dark" id="navAddBtn">＋ 新增记录</button></div>
+  <div class="top-actions">
+   <div class="cloud-controls"><span class="cloud-status-pill" id="cloudStatusPill">云端连接检查中</span><button class="btn ghost cloud-action" id="adminLoginBtn" type="button">管理员登录</button><button class="btn ghost cloud-action" id="adminMigrateBtn" type="button" hidden>迁移本机记录</button><button class="btn ghost cloud-action" id="adminLogoutBtn" type="button" hidden>退出登录</button></div>
+   <button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="切换暗色模式">☾ 夜间</button><button class="btn dark" id="navAddBtn" hidden>＋ 新增记录</button>
+  </div>
  </header>
 
  <section class="hero glass" id="top">
@@ -533,7 +552,7 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
     <div><h2>Archive Timeline</h2><p>按时间整理舞台、音乐、节目与每一段影像记录。</p></div>
     <div class="section-tools">
      <button class="tool-btn" id="templateBtn">下载 CSV 模板</button>
-     <button class="tool-btn" id="importBtn">导入 CSV / JSON</button>
+     <button class="tool-btn" id="importBtn" hidden>导入 CSV / JSON</button>
      <button class="tool-btn" id="exportBtn">导出 CSV</button>
      <button class="tool-btn tool-primary" id="backupBtn">备份 JSON</button>
      <input id="fileInput" type="file" accept=".csv,.json,text/csv,application/json" hidden>
@@ -547,7 +566,7 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
     <select id="yearToFilter" class="select" aria-label="结束年份"><option value="">结束年份</option></select>
     <select id="sortFilter" class="select" aria-label="排序方式"><option value="desc">时间倒序</option><option value="asc">时间正序</option></select>
     <label class="link-only"><input id="onlyLinks" type="checkbox"><span>只看有外链</span></label>
-    <button class="btn dark" id="addBtn">＋ 新增记录</button>
+    <button class="btn dark" id="addBtn" hidden>＋ 新增记录</button>
     <div class="scope-filter" role="group" aria-label="个人或团体筛选"><span>归属</span><button type="button" class="scope-choice active" data-scope-filter="">全部</button><button type="button" class="scope-choice" data-scope-filter="个人">个人</button><button type="button" class="scope-choice" data-scope-filter="团体">团体</button></div>
     <button class="clear-filters" id="clearFilters" type="button">清除筛选 ↺</button>
    </div>
@@ -555,6 +574,7 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
    <div class="timeline-titlebar"><h3>Collected by year</h3><div class="timeline-controls"><span>CHRONOLOGICAL INDEX&nbsp; ✧</span><button class="text-btn" id="toggleYearsBtn" type="button">全部收起</button></div></div>
    <div class="year-index" id="yearIndex" aria-label="年份快速导航"></div>
    <div id="timeline" class="timeline"></div>
+   <div class="storage-note access-notice"><span class="storage-note-icon">◌</span><span id="accessNotice">正在检查档案访问权限……</span></div>
    <div class="storage-note"><span class="storage-note-icon">ⓘ</span><span id="localStorageNotice">档案仅保存在当前浏览器，不会自动同步到其他设备。建议定期导出 CSV 或备份 JSON。</span><button type="button" class="text-btn" id="storageBackupBtn">立即备份</button></div>
   </section>
  </main>
@@ -659,6 +679,22 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
  <div class="modal glass"><div class="modal-head"><div><h2 id="detailTitle">Archive entry</h2><p>档案详情</p></div><button class="close" data-close="detailBackdrop" aria-label="关闭">×</button></div><dl class="detail-grid" id="detailGrid"></dl><div class="modal-actions"><button class="btn danger" id="deleteEntryBtn">删除记录</button><div class="modal-actions-right"><button class="btn ghost" data-close="detailBackdrop">关闭</button><button class="btn dark" id="editEntryBtn">编辑记录</button></div></div></div>
 </div>
 
+<div class="modal-backdrop" id="adminLoginBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+ <div class="modal glass admin-login-modal">
+  <div class="modal-head"><div><h2 id="adminLoginTitle">Administrator Access</h2><p>管理员登录 · 仅授权账号可以修改档案</p></div><button class="close" type="button" data-close="adminLoginBackdrop" aria-label="关闭">×</button></div>
+  <form id="adminLoginForm" autocomplete="on">
+   <div class="form-grid">
+    <div class="form-group full"><label for="adminEmail">管理员邮箱</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="输入管理员邮箱"></div>
+    <div class="form-group full"><label for="adminPassword">密码</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="输入管理员密码"></div>
+   </div>
+   <p id="adminLoginStatus" class="admin-login-status" role="status" aria-live="polite">此入口仅用于管理员登录，不开放公开注册。</p>
+   <div class="modal-actions"><span class="hint">普通访客无需登录即可浏览档案。</span><div class="modal-actions-right"><button type="button" class="btn ghost" data-close="adminLoginBackdrop">取消</button><button type="submit" class="btn dark" id="adminLoginSubmit">登录</button></div></div>
+  </form>
+ </div>
+</div>
+
+<script src="./supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const TYPES=['MV','舞台','Cover','Challenge','节目','活动','直播','幕后花絮','Vlog','其他'];
 const TYPE_CONFIG={
@@ -676,8 +712,20 @@ const TYPE_CONFIG={
 const STORAGE_KEY='yudidotheque_entries_v1';
 const THEME_KEY='yudidotheque_theme_v2';
 const BACKUP_VERSION=3;
-let volatileBackup='[]';let persistentStorage=true;let entries=loadEntries();let activeDetailId=null;let activeScope='';let sortDirection='desc';
 const $=id=>document.getElementById(id);
+const SUPABASE_CONFIG=window.YUDI_SUPABASE_CONFIG||{};
+const SUPABASE_URL=String(SUPABASE_CONFIG.url||'').trim().replace(/\/$/,'');
+const SUPABASE_PUBLISHABLE_KEY=String(SUPABASE_CONFIG.publishableKey||'').trim();
+const SUPABASE_ENABLED=!!(SUPABASE_URL.startsWith('https://')&&SUPABASE_PUBLISHABLE_KEY&& !/YOUR_|PASTE_|REPLACE_ME/i.test(SUPABASE_PUBLISHABLE_KEY));
+let supabaseClient=null;
+if(SUPABASE_ENABLED&&window.supabase?.createClient){
+ try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}})}catch(e){console.error('Supabase client init failed',e)}
+}
+let authUser=null,isArchiveAdmin=false,cloudConnected=false,cloudError='';
+let volatileBackup='[]';let persistentStorage=true;
+const localEntriesForMigration=loadEntries();
+let entries=SUPABASE_ENABLED?[]:localEntriesForMigration.slice();
+let activeDetailId=null;let activeScope='';let sortDirection='desc';
 function normaliseEntry(e){
  const legacyType=String(e.type||'');
  const legacyMap={'综艺':['节目','综艺'],'电台':['节目','电台'],'采访':['节目','访谈'],'音乐剧':['舞台','音乐剧'],'发布会':['活动','发布会'],'粉丝见面会':['活动','粉丝见面会'],'幕后':['幕后花絮','']};
@@ -692,7 +740,23 @@ function normaliseEntry(e){
 }
 function loadEntries(){try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');const arr=Array.isArray(raw)?raw:(Array.isArray(raw.entries)?raw.entries:[]);return arr.map(normaliseEntry)}catch(e){persistentStorage=false;try{return JSON.parse(volatileBackup).map(normaliseEntry)}catch{return []}}}
 function saveEntries(){const payload=JSON.stringify(entries);volatileBackup=payload;try{localStorage.setItem(STORAGE_KEY,payload);persistentStorage=true}catch(e){persistentStorage=false}return true}
-function updateStorageStatus(){const ok=persistentStorage;const el=$('storageStatus');if(el)el.textContent=ok?'LOCAL BROWSER STORAGE · 本机保存':'TEMPORARY STORAGE · 请立即备份';const note=$('localStorageNotice');if(note)note.textContent=ok?'档案仅保存在当前浏览器，不会自动同步到其他设备。建议定期导出 CSV 或备份 JSON。':'当前浏览器无法保存本地数据；请在离开页面前导出 CSV 或备份 JSON。'}
+function canManageArchive(){return !!(SUPABASE_ENABLED&&supabaseClient&&cloudConnected&&isArchiveAdmin)}
+function updateAccessUI(){
+ const admin=canManageArchive();
+ ['addBtn','navAddBtn','importBtn'].forEach(id=>{const el=$(id);if(el)el.hidden=!admin});
+ const login=$('adminLoginBtn'),logout=$('adminLogoutBtn'),migrate=$('adminMigrateBtn'),pill=$('cloudStatusPill');
+ if(login){login.hidden=admin;login.disabled=!supabaseClient;login.title=supabaseClient?'管理员登录':'请先配置 Supabase URL 和 Publishable Key'}
+ if(logout)logout.hidden=!admin;
+ if(migrate){migrate.hidden=!admin||!localEntriesForMigration.length;migrate.textContent=`迁移本机记录 (${localEntriesForMigration.length})`}
+ if(pill){pill.classList.toggle('is-online',cloudConnected);pill.classList.toggle('is-admin',admin);pill.textContent=!SUPABASE_ENABLED?'云端尚未配置':!supabaseClient?'Supabase SDK 未加载':cloudError?'云端连接异常':!cloudConnected?'正在连接云端':admin?'管理员模式':'云端档案 · 访客只读'}
+ const hint=$('accessNotice');if(hint){hint.textContent=!SUPABASE_ENABLED?'当前尚未配置云端数据库。页面以本机缓存预览，编辑功能保持关闭；配置 Supabase 后访客将共享云端档案。':cloudConnected?(admin?'管理员权限已验证；新增、编辑和删除会写入云端数据库。':'当前为访客只读模式。所有访客查看同一份云端档案。'):'正在连接云端数据库；连接成功后将加载共享档案。'}
+}
+function updateStorageStatus(){
+ const el=$('storageStatus'),note=$('localStorageNotice');
+ if(SUPABASE_ENABLED){if(el)el.textContent=cloudConnected?'SUPABASE DATABASE · 云端同步':'CLOUD DATABASE · 连接中';if(note)note.textContent=cloudConnected?'档案保存在云端数据库；访客只读，只有授权管理员可以修改。':'正在连接云端数据库，请稍候或检查配置。'}
+ else{if(el)el.textContent='LOCAL PREVIEW · 尚未连接云端';if(note)note.textContent='当前仅显示本机浏览器缓存，尚未连接共享数据库；公开部署前请先完成 Supabase 配置。'}
+ updateAccessUI();
+}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function newId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'uji-'+Date.now()+'-'+Math.random().toString(16).slice(2)}
 function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return false;const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d}
@@ -769,7 +833,7 @@ function card(e){
    ${tags.length?`<div class="chips">${tagHtml}</div>`:''}
    ${e.participants?`<div class="entry-sub participants-line">相关人员 · ${highlight(e.participants,q)}</div>`:''}
   </div>
-  <div class="entry-actions"><button class="icon-btn" title="查看详情" aria-label="查看详情" data-open="${esc(e.id)}">↗</button><button class="icon-btn" title="编辑" aria-label="编辑记录" data-edit="${esc(e.id)}">✎</button></div>
+  <div class="entry-actions"><button class="icon-btn" title="查看详情" aria-label="查看详情" data-open="${esc(e.id)}">↗</button>${canManageArchive()?`<button class="icon-btn" title="编辑" aria-label="编辑记录" data-edit="${esc(e.id)}">✎</button>`:''}</div>
  </article>`
 }
 function resetYtForm(msg){$('ytResult').hidden=true;$('ytParseStatus').textContent=msg;$('ytParseStatus').className='yt-assist-meta';$('ytApiSettings').hidden=true;$('ytOverwriteExisting').checked=false;activeVideoInput=null}
@@ -809,26 +873,35 @@ function addVideoLinkRow(video={}){
 function renderVideoLinkRows(videos){$('videoLinksList').innerHTML='';const items=Array.isArray(videos)&&videos.length?videos:[{source:'',translationUrl:''}];items.forEach(v=>addVideoLinkRow(v))}
 function collectVideoLinkRows(){return [...document.querySelectorAll('.video-link-item')].map(row=>({source:row.querySelector('.video-source').value.trim(),translationUrl:row.querySelector('.video-translation').value.trim()})).filter(v=>v.source||v.translationUrl)}
 function openNew(){
+ if(!canManageArchive()){alert('只有登录并通过授权的管理员才能新增档案。');return}
  $('entryForm').reset();$('entryId').value='';$('formTitle').textContent='Add an entry';$('date').value='';
  setEntryType('');setScopeChoice('');renderVideoLinkRows([]);refreshAllCustomSelects();resetYtForm('在任意视频链接行点击「解析 YouTube」；解析结果会填入可识别的档案字段。');
  $('formBackdrop').classList.add('open');$('title').focus();
 }
 function openEdit(id){
+ if(!canManageArchive()){alert('只有管理员可以编辑档案。');return}
  const e=entries.find(x=>x.id===id);if(!e)return;$('entryForm').reset();$('entryId').value=e.id;
  ['date','title','program','song','format','tags','participants','notes'].forEach(k=>$(k).value=e[k]||'');
  setEntryType(e.type||'',e.typeDetail||'');setScopeChoice(e.scope||'');renderVideoLinkRows(getVideoItems(e));
  $('formTitle').textContent='Edit this entry';refreshAllCustomSelects();resetYtForm('可以为这条行程添加多个视频链接；每一条视频都可以单独填写中字链接。');$('formBackdrop').classList.add('open');
 }
 function showDetail(id){
- const e=entries.find(x=>x.id===id);if(!e)return;activeDetailId=id;$('detailTitle').textContent=e.title||e.program||'Archive entry';
+ const e=entries.find(x=>x.id===id);if(!e)return;activeDetailId=id;$('detailTitle').textContent=e.title||e.program||'Archive entry';$('editEntryBtn').hidden=!canManageArchive();$('deleteEntryBtn').hidden=!canManageArchive();
  const videos=getVideoItems(e);const linkRows=videos.map((v,i)=>`<div class="detail-video-row"><span>视频 ${i+1}</span><div>${v.source?linkChip(v.source):''}${v.translationUrl?linkChip(v.translationUrl,'中字'):''}</div></div>`).join('');
  const rows=[['自定义标题',e.title],['日期',e.date],['节目名称',e.program],['歌曲名称',e.song],['一级类型',e.type],['二级分类',e.typeDetail],['个人 / 团体',e.scope],['补充说明',e.format],['自定义标签',e.tags],['合作成员 / 相关人员',e.participants],['视频链接组',linkRows],['档案备注',e.notes]];
  $('detailGrid').innerHTML=rows.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='视频链接组'?v:esc(v)}</dd>`).join('')||'<dt>暂无信息</dt><dd>这条记录还没有填写详细内容。</dd>';$('detailBackdrop').classList.add('open')
 }
 function closeModal(id){$(id).classList.remove('open')}
-function deleteEntry(id){const e=entries.find(x=>x.id===id);if(!e||!confirm(`确定删除「${e.title||e.program}」这条记录吗？`))return;entries=entries.filter(x=>x.id!==id);saveEntries();closeModal('detailBackdrop');render()}
-$('entryForm').addEventListener('submit',ev=>{
- ev.preventDefault();const id=$('entryId').value||newId(),record={id};
+async function deleteEntry(id){
+ const e=entries.find(x=>x.id===id);if(!e||!confirm(`确定删除「${e.title||e.program}」这条记录吗？`))return;
+ if(!canManageArchive()){alert('当前账号没有管理员权限。');return}
+ const {error}=await supabaseClient.from('archive_entries').delete().eq('id',String(id));
+ if(error){alert('删除失败：'+error.message);return}
+ entries=entries.filter(x=>x.id!==id);closeModal('detailBackdrop');render();setImportStatus('档案已从云端删除。','success');
+}
+$('entryForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();if(!canManageArchive()){alert('请先使用管理员账号登录。');return}
+ const id=$('entryId').value||newId(),record={id};
  ['date','title','program','song','typeDetail','format','tags','participants','notes'].forEach(k=>record[k]=$(k).value.trim());
  record.type=$('type').value;record.scope=$('scope').value;record.videos=collectVideoLinkRows();record.source=record.videos[0]?.source||'';record.translationUrl=record.videos[0]?.translationUrl||'';
  if(!record.title){alert('请填写自定义标题。');$('title').focus();return}
@@ -837,8 +910,13 @@ $('entryForm').addEventListener('submit',ev=>{
  if(record.date&&!validDate(record.date)){alert('日期格式无效，请重新选择日期。');return}
  for(const video of record.videos){if(video.source&&!safeHttpUrl(video.source)){alert('有一条视频来源链接格式不正确，请检查链接。');return}if(video.translationUrl&&!safeHttpUrl(video.translationUrl)){alert('有一条中字翻译链接格式不正确，请检查链接。');return}}
  record.createdAt=entries.find(e=>e.id===id)?.createdAt||new Date().toISOString();
- const index=entries.findIndex(e=>e.id===id);if(index>=0)entries[index]=normaliseEntry(record);else entries.push(normaliseEntry(record));
- if(saveEntries()){closeModal('formBackdrop');render()}
+ const normalized=normaliseEntry(record);const row=entryToCloudRow(normalized);
+ const submitButton=$('entryForm').querySelector('button[type="submit"]');submitButton.disabled=true;submitButton.textContent='正在保存…';
+ const {error}=await supabaseClient.from('archive_entries').upsert(row,{onConflict:'id'});
+ submitButton.disabled=false;submitButton.textContent='保存记录';
+ if(error){alert('云端保存失败：'+error.message);return}
+ const index=entries.findIndex(e=>e.id===id);if(index>=0)entries[index]=normalized;else entries.push(normalized);
+ closeModal('formBackdrop');render();setImportStatus('档案已成功保存到云端。','success');
 });
 $('addBtn').onclick=openNew;$('navAddBtn').onclick=openNew;$('exploreBtn').onclick=()=>$('timelineView').scrollIntoView({behavior:'smooth',block:'start'});$('editEntryBtn').onclick=()=>{closeModal('detailBackdrop');openEdit(activeDetailId)};$('deleteEntryBtn').onclick=()=>deleteEntry(activeDetailId);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeModal(b.id)}));
@@ -862,7 +940,7 @@ function exportBackup(){const payload={schemaVersion:BACKUP_VERSION,archive:'Yud
 $('backupBtn').onclick=exportBackup;$('storageBackupBtn').onclick=exportBackup;$('importBtn').onclick=()=>$('fileInput').click();
 function parseCSV(text){const rows=[];let row=[],v='',q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&q&&n==='"'){v+='"';i++}else if(c==='"'){q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v);rows.push(row)}return rows}
 $('fileInput').onchange=async ev=>{
- const file=ev.target.files[0];if(!file)return;let added=0,skipped=0,errors=[];
+ const file=ev.target.files[0];if(!file)return;if(!canManageArchive()){setImportStatus('只有管理员可以导入记录。','error');ev.target.value='';return}let added=0,skipped=0,errors=[];const beforeImport=entries.slice();
  try{
   const text=await file.text();
   if(file.name.toLowerCase().endsWith('.json')){
@@ -873,7 +951,11 @@ $('fileInput').onchange=async ev=>{
    const headers=rows[0].map(x=>x.trim());const aliases={title:['自定义标题','标题','customTitle'],format:['参与形式/标签','视频形式/补充标签'],type:['视频类型'],typeDetail:['二级选项','细分类别'],videos:['视频链接组','视频组','videoLinks'],translationUrl:['中文字幕链接','中文字幕翻译链接','中字翻译','subtitleUrl','translationUrl'],source:['视频来源','视频来源链接','source'],participants:['相关人员','合作人员']};const map=COLS.map(c=>{let i=headers.indexOf(c[1]);if(i<0){for(const alias of (aliases[c[0]]||[])){i=headers.indexOf(alias);if(i>=0)break}}return i<0?headers.indexOf(c[0]):i});
    for(let ri=1;ri<rows.length;ri++){const row=rows[ri],e={id:newId()};COLS.forEach((c,i)=>e[c[0]]=map[i]>=0?(row[map[i]]||'').trim():'');if(!e.date&&!e.title&&!e.program){skipped++;errors.push(`第 ${ri+1} 行缺少日期和标题/节目名称`);continue}if(e.date&&!validDate(e.date)){skipped++;errors.push(`第 ${ri+1} 行日期格式无效：${e.date}`);continue}if(!e.scope)e.scope='个人';e.createdAt=new Date().toISOString();entries.push(normaliseEntry(e));added++}
   }
-  if(added){saveEntries();render()}
+  if(added){
+   const {error}=await supabaseClient.from('archive_entries').upsert(entries.map(entryToCloudRow),{onConflict:'id'});
+   if(error){entries=beforeImport;throw new Error('云端导入失败：'+error.message)}
+   await loadCloudEntries();render();
+  }
   const detail=errors.length?' 错误示例：'+errors.slice(0,3).join('；')+(errors.length>3?`；另有 ${errors.length-3} 项`:''):'';
   setImportStatus(`导入完成：成功 ${added} 条，跳过 ${skipped} 条。${detail}`,skipped?'error':'success');
  }catch(err){setImportStatus('导入失败：'+err.message,'error')}
@@ -1045,9 +1127,79 @@ function initCustomSelects(){
 function refreshAllCustomSelects(){for(const id of customSelects.keys())refreshCustomSelect(id)}
 function focusCustomSelect(id){const item=customSelects.get(id);if(item)item.button.focus()}
 
+
+// ---- Supabase cloud archive + admin authentication ----
+function entryToCloudRow(entry){
+ const e=normaliseEntry(entry);
+ return {
+  id:String(e.id),entry_date:e.date||null,title:e.title||e.program||'未命名记录',program:e.program||null,song:e.song||null,
+  primary_type:e.type||'其他',secondary_type:e.typeDetail||null,scope:e.scope||'个人',format:e.format||null,
+  tags:parseTags(e.tags),participants:e.participants||null,notes:e.notes||null,videos:getVideoItems(e),
+  created_at:e.createdAt||new Date().toISOString(),updated_at:new Date().toISOString()
+ };
+}
+function cloudRowToEntry(row){
+ return normaliseEntry({id:row.id,date:row.entry_date||'',title:row.title||'',program:row.program||'',song:row.song||'',type:row.primary_type||'其他',typeDetail:row.secondary_type||'',scope:row.scope||'个人',format:row.format||'',tags:row.tags||[],participants:row.participants||'',notes:row.notes||'',videos:Array.isArray(row.videos)?row.videos:[],createdAt:row.created_at||''});
+}
+async function loadCloudEntries(){
+ if(!supabaseClient)return;
+ const {data,error}=await supabaseClient.from('archive_entries').select('*').order('entry_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
+ if(error){cloudConnected=false;cloudError=error.message;entries=[];updateAccessUI();updateStorageStatus();setImportStatus('无法读取云端档案：'+error.message,'error');render();return false}
+ entries=(data||[]).map(cloudRowToEntry);cloudConnected=true;cloudError='';updateAccessUI();render();return true;
+}
+async function refreshAdminState(){
+ if(!supabaseClient){authUser=null;isArchiveAdmin=false;updateAccessUI();return}
+ const {data,error}=await supabaseClient.auth.getUser();
+ authUser=error?null:data?.user||null;isArchiveAdmin=false;
+ if(authUser){const result=await supabaseClient.rpc('is_archive_admin');if(!result.error)isArchiveAdmin=result.data===true;else cloudError=result.error.message}
+ updateAccessUI();render();
+}
+async function initCloudBackend(){
+ if(!SUPABASE_ENABLED){cloudConnected=false;isArchiveAdmin=false;updateAccessUI();render();return}
+ if(!supabaseClient){cloudConnected=false;cloudError='Supabase JS SDK 未能加载';updateAccessUI();render();return}
+ entries=[];cloudConnected=false;updateAccessUI();render();
+ const {data:{subscription}}=supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  authUser=session?.user||null;
+  setTimeout(async()=>{await refreshAdminState();},0);
+ });
+ await refreshAdminState();
+ await loadCloudEntries();
+}
+async function handleAdminLogin(event){
+ event.preventDefault();if(!supabaseClient){$('adminLoginStatus').textContent='Supabase 尚未配置。请先设置项目 URL 和 Publishable Key。';$('adminLoginStatus').className='admin-login-status error';return}
+ const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+ const button=$('adminLoginSubmit');button.disabled=true;button.textContent='正在验证…';
+ $('adminLoginStatus').textContent='正在验证管理员账号…';$('adminLoginStatus').className='admin-login-status';
+ const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+ button.disabled=false;button.textContent='登录';
+ if(error){$('adminLoginStatus').textContent='登录失败：'+error.message;$('adminLoginStatus').className='admin-login-status error';return}
+ await refreshAdminState();
+ if(!isArchiveAdmin){await supabaseClient.auth.signOut();authUser=null;isArchiveAdmin=false;updateAccessUI();$('adminLoginStatus').textContent='账号验证成功，但该账号没有档案管理员权限。请联系项目所有者检查 archive_admins 授权。';$('adminLoginStatus').className='admin-login-status error';return}
+ $('adminLoginStatus').textContent='管理员身份验证成功。现在可以管理档案。';$('adminLoginStatus').className='admin-login-status success';
+ setTimeout(()=>closeModal('adminLoginBackdrop'),500);render();
+}
+async function migrateLocalEntriesToCloud(){
+ if(!canManageArchive())return;
+ const source=localEntriesForMigration.map(normaliseEntry);
+ if(!source.length){alert('当前浏览器没有检测到可迁移的本机记录。可以使用「导入 CSV / JSON」导入之前的备份文件。');return}
+ if(!confirm(`检测到 ${source.length} 条本机记录。系统会先下载一份迁移前 JSON 备份，再按记录 ID 写入云端；若 ID 已存在则更新，不会重复新增。继续吗？`))return;
+ download('Yudidotheque_PreCloud_Backup_'+fileDate()+'.json',JSON.stringify({schemaVersion:BACKUP_VERSION,archive:'Yudidothèque',exportedAt:new Date().toISOString(),entries:source},null,2),'application/json');
+ $('adminMigrateBtn').disabled=true;$('adminMigrateBtn').textContent='迁移中…';
+ const {error}=await supabaseClient.from('archive_entries').upsert(source.map(entryToCloudRow),{onConflict:'id'});
+ $('adminMigrateBtn').disabled=false;
+ if(error){$('adminMigrateBtn').textContent=`迁移本机记录 (${localEntriesForMigration.length})`;setImportStatus('本机记录迁移失败：'+error.message,'error');alert('迁移失败：'+error.message);return}
+ await loadCloudEntries();
+ localEntriesForMigration.length=0;updateAccessUI();setImportStatus(`迁移完成：已将 ${source.length} 条本机记录写入云端。`,'success');alert(`迁移成功！已导入 ${source.length} 条记录。原始本机 localStorage 未删除。`);
+}
+$('adminLoginBtn').addEventListener('click',()=>{if(!supabaseClient){alert('云端尚未配置。请先完成 Supabase 项目设置。');return}$('adminLoginStatus').textContent='此入口仅用于管理员登录，不开放公开注册。';$('adminLoginStatus').className='admin-login-status';$('adminLoginBackdrop').classList.add('open');$('adminEmail').focus()});
+$('adminLogoutBtn').addEventListener('click',async()=>{if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error){alert('退出失败：'+error.message);return}authUser=null;isArchiveAdmin=false;updateAccessUI();render();setImportStatus('已退出管理员账号。','success')});
+$('adminMigrateBtn').addEventListener('click',migrateLocalEntriesToCloud);
+$('adminLoginForm').addEventListener('submit',handleAdminLogin);
+
 initTaxonomy();
 initCustomSelects();
-render();
+updateAccessUI();
+if(SUPABASE_ENABLED)initCloudBackend();else render();
 </script>
 </body>
 </html>
