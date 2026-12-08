@@ -679,7 +679,7 @@ body[data-theme="dark"] .month-label small{color:#aebaca}
        <p class="taxonomy-hint" id="typeHint">先选择左侧的内容类型，再补充对应分类。归属可选择个人或团体。</p>
       </section>
      </div>
-     <p class="taxonomy-footnote">分类顺序：MV → 舞台 → 直拍 → Cover → Challenge → 节目 → 活动 → 直播 → 幕后花絮 → Vlog</p>
+     <p class="taxonomy-footnote">分类顺序：MV → 舞台 → 直拍 → 练习室 → Cover → Challenge → 节目 → 活动 → 直播 → 幕后花絮 → Vlog</p>
     </div>
 
     <div class="form-group full tag-field-group">
@@ -742,12 +742,13 @@ body[data-theme="dark"] .month-label small{color:#aebaca}
 <script src="./supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const TYPES=['MV','舞台','直拍','Cover','Challenge','节目','活动','直播','幕后花絮','Vlog','其他'];
+const TYPES=['MV','舞台','直拍','练习室','Cover','Challenge','节目','活动','直播','幕后花絮','Vlog','其他'];
 const TYPE_CONFIG={
  'MV':{icon:'♫',label:'MV 类型',options:['官方 MV','预告','Teaser'],hint:'区分正式音乐视频与预告类影像。'},
  '舞台':{icon:'▤',label:'舞台性质',options:['音乐节目','音乐剧'],hint:'归属选择个人或团体；舞台性质可选择音乐节目或音乐剧。'},
  '直拍':{icon:'◉',label:'直拍来源',options:['官方','饭拍'],hint:'选择直拍来源：官方发布的直拍，或粉丝拍摄的饭拍。'},
- 'Cover':{icon:'♬',label:'Cover 形式',options:['翻唱','舞蹈 Cover'],hint:'归属选择个人或团体，再补充是演唱翻唱还是舞蹈 Cover。'},
+ '练习室':{icon:'♟',label:'附加信息',options:[],hint:'用于收录练习室版本、舞蹈练习及排练影像；如有需要，可在补充说明中注明版本或参与成员。'},
+ 'Cover':{icon:'♬',label:'Cover 形式',options:['翻唱','舞蹈','唱跳'],hint:'归属选择个人或团体，再选择翻唱、舞蹈或唱跳形式。'},
  'Challenge':{icon:'◉',label:'Challenge 范围',options:['队内','队外'],hint:'记录挑战对象属于队内成员还是队外合作对象。'},
  '节目':{icon:'▣',label:'节目类别',options:['团综','综艺','电台','采访','其它'],hint:'节目名称可填写具体节目；这里选择团综、综艺、电台、采访或其它类别。'},
  '活动':{icon:'⚑',label:'活动类别',options:['粉丝见面会','演唱会','签售','年末舞台','商演','音乐节','庆典活动','发布会'],hint:'可按活动性质细分，例如粉丝见面会、签售、年末舞台或庆典活动。'},
@@ -779,6 +780,7 @@ function normaliseEntry(e){
  const mapped=legacyMap[legacyType]||[legacyType,''];
  let normalisedDetail=e.typeDetail||mapped[1]||'';
  if((mapped[0]||'')==='节目'&&normalisedDetail==='访谈')normalisedDetail='采访';
+ if((mapped[0]||'')==='Cover'&&normalisedDetail==='舞蹈 Cover')normalisedDetail='舞蹈';
  let videos=[];
  if(Array.isArray(e.videos))videos=e.videos;
  else if(typeof e.videos==='string'&&e.videos.trim()){try{const parsed=JSON.parse(e.videos);if(Array.isArray(parsed))videos=parsed}catch{}}
@@ -1109,6 +1111,7 @@ function inferType(text){
  const rules=[
   [/비하인드|behind\s*the\s*scenes|making\s*film|幕后|메이킹/i,'幕后花絮'],
   [/official\s*mv|music\s*video|뮤직비디오|\bMV\b|티저|teaser|trailer|预告/i,'MV'],
+  [/练习室|practice\s*room|dance\s*practice|choreography\s*practice|연습실|안무\s*연습/i,'练习室'],
   [/challenge|챌린지|挑战/i,'Challenge'],
   [/cover|커버|翻唱|舞蹈\s*cover/i,'Cover'],
   [/vlog|브이로그/i,'Vlog'],
@@ -1125,7 +1128,7 @@ function inferType(text){
 function inferTypeDetail(text,type){
  if(type==='MV'){if(/teaser|티저/i.test(text))return 'Teaser';if(/trailer|预告/i.test(text))return '预告';if(/official\s*mv|뮤직비디오|music\s*video|\bMV\b/i.test(text))return '官方 MV'}
  if(type==='舞台'){if(/뮤지컬|musical|音乐剧/i.test(text))return '音乐剧';if(/뮤직뱅크|Music\s*Bank|음악중심|Show!?\s*Music\s*Core|인기가요|Inkigayo|엠카운트다운|M\s*Countdown|쇼챔피언|Show\s*Champion|The\s*Show/i.test(text))return '音乐节目'}
- if(type==='Cover'){if(/dance\s*cover|댄스\s*커버|舞蹈\s*Cover/i.test(text))return '舞蹈 Cover';if(/cover|커버|翻唱/i.test(text))return '翻唱'}
+ if(type==='Cover'){if(/唱跳|sing(?:ing)?\s*(?:and|&|\+)\s*danc(?:e|ing)|sing[\s-]?dance|歌って踊る/i.test(text))return '唱跳';if(/dance\s*cover|댄스\s*커버|舞蹈\s*Cover|舞蹈/i.test(text))return '舞蹈';if(/cover|커버|翻唱/i.test(text))return '翻唱'}
  if(type==='Challenge'){if(/team\s*challenge|with\s*members|멤버들과|队内/i.test(text))return '队内';if(/outside|external|other\s*artist|collab|队外/i.test(text))return '队外'}
  if(type==='直拍'){if(/official|공식|官方/i.test(text))return '官方';if(/fan.?cam|fancam|직캠|饭拍|팬캠/i.test(text))return '饭拍'}
  if(type==='节目'){if(/团综|group\s*reality|reality\s*show/i.test(text))return '团综';if(/라디오|radio|电台/i.test(text))return '电台';if(/인터뷰|interview|访谈|采访/i.test(text))return '采访';if(/예능|variety|综艺/i.test(text))return '综艺';if(/其它|其他|other/i.test(text))return '其它'}
