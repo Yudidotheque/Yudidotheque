@@ -704,7 +704,7 @@ body[data-theme="dark"] .month-label small{color:#aebaca}
      <div class="video-links-list" id="videoLinksList"></div>
      <div class="yt-assist glass">
       <div class="yt-assist-head"><div><b>YOUTUBE QUICK IMPORT</b><span>对每条 YouTube 原视频链接单独解析，自动填入可识别的档案字段</span></div><button type="button" class="text-btn" id="ytApiToggle">API Key 设置</button></div>
-      <div class="yt-assist-meta" id="ytParseStatus" role="status" aria-live="polite">在任意视频链接行点击「解析 YouTube」；也可以粘贴链接后手动解析。</div>
+      <div class="yt-assist-meta" id="ytParseStatus" role="status" aria-live="polite">粘贴 YouTube 链接后将自动解析；也可以点击「解析 YouTube」手动解析。</div>
       <div class="yt-api-settings" id="ytApiSettings" hidden>
        <label for="ytApiKeyInput">YouTube Data API v3 Key</label>
        <div class="yt-key-row"><input id="ytApiKeyInput" type="password" autocomplete="off" placeholder="粘贴 Google Cloud API Key"><button type="button" class="btn" id="ytSaveKeyBtn">保存到本浏览器</button><button type="button" class="btn ghost" id="ytClearKeyBtn">清除</button></div>
@@ -959,7 +959,12 @@ async function pasteClipboardToVideo(input,{automatic=false}={}){
   if(!safeHttpUrl(candidate)){if(!automatic)ytStatus('剪贴板内容不是有效的网址，请复制完整视频链接后重试。','error');return false}
   if(automatic&&input.value.trim())return false;
   input.value=candidate;activeVideoInput=input;input.dispatchEvent(new Event('input',{bubbles:true}));
-  ytStatus(automatic?'已自动从剪贴板填入视频来源链接。':'已将剪贴板中的链接填入视频来源链接。','success');
+  if(extractYouTubeId(candidate)){
+   ytStatus('已填入 YouTube 链接，正在自动解析视频信息…','loading');
+   await parseYouTube(input);
+  }else{
+   ytStatus(automatic?'已自动填入视频来源链接。当前链接不是 YouTube，暂不支持自动解析。':'已填入视频来源链接。自动解析目前支持 YouTube，其他平台可继续手动填写信息。','success');
+  }
   return true;
  }catch(err){
   if(automatic)ytStatus('浏览器未允许自动读取剪贴板；请点击「粘贴」按钮，或在视频来源输入框中按 Ctrl+V。');
@@ -991,7 +996,7 @@ function collectVideoLinkRows(){return [...document.querySelectorAll('.video-lin
 function openNew(){
  if(!canManageArchive()){alert('只有登录并通过授权的管理员才能新增档案。');return}
  $('entryForm').reset();$('entryId').value='';$('formTitle').textContent='Add an entry';$('date').value='';syncTagPresetButtons();
- setEntryType('');setScopeChoice('');renderVideoLinkRows([]);refreshAllCustomSelects();resetYtForm('在任意视频链接行点击「解析 YouTube」；解析结果会填入可识别的档案字段。');
+ setEntryType('');setScopeChoice('');renderVideoLinkRows([]);refreshAllCustomSelects();resetYtForm('粘贴 YouTube 链接后会自动解析；也可以点击「解析 YouTube」手动解析。');
  $('formBackdrop').classList.add('open');$('title').focus();autoPasteClipboardOnNewEntry();
 }
 function openEdit(id){
