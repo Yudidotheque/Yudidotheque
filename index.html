@@ -533,6 +533,59 @@ body[data-theme="dark"] .month-name{color:#d8e2ef}
 body[data-theme="dark"] .month-label small{color:#aebaca}
 @media(max-width:700px){.year-months{padding-left:0}.month-group{margin-left:2px;padding-left:9px;margin-bottom:14px}.month-label{gap:7px;padding:6px 9px}.month-name{font-size:11px}.month-label small{font-size:7px;letter-spacing:.1em}}
 
+
+
+/* Yudidothèque usability refinements: optional unknown date, clickable thumbnails, and persistent timeline state. */
+.date-form-group{align-content:start}
+.unknown-date-toggle{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 11px;border:1px solid rgba(135,140,145,.17);border-radius:11px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(229,232,236,.34));color:#73777c;cursor:pointer;box-shadow:inset 0 1px rgba(255,255,255,.75)}
+.unknown-date-toggle input{width:14px;height:14px;margin:0;accent-color:#8a9098;flex:0 0 auto}
+.unknown-date-toggle span{font-size:10px;color:#686d73}
+.unknown-date-toggle small{margin-left:auto;font-size:8px;color:#a0a5aa}
+#date:disabled{opacity:.5;cursor:not-allowed;background:rgba(235,236,238,.48)}
+body[data-theme="dark"] .unknown-date-toggle{background:rgba(39,47,58,.66);border-color:rgba(220,231,244,.14)}
+body[data-theme="dark"] .unknown-date-toggle span{color:#d5dce5}
+body[data-theme="dark"] .unknown-date-toggle small{color:#aebaca}
+
+.entry{grid-template-columns:82px minmax(0,1fr) minmax(126px,208px) auto;align-items:center;gap:12px}
+.entry.entry-no-thumbs{grid-template-columns:82px minmax(0,1fr) auto}
+.entry-thumbnails{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0;max-width:208px;overflow-x:auto;overflow-y:hidden;padding:3px 1px;scrollbar-width:none}
+.entry-thumbnails::-webkit-scrollbar{display:none}
+.entry-thumb{position:relative;display:block;flex:0 0 62px;width:62px;height:47px;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:9px;background:linear-gradient(135deg,rgba(221,226,232,.95),rgba(244,245,247,.84));box-shadow:0 4px 11px rgba(75,80,88,.09),inset 0 1px rgba(255,255,255,.8);text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.entry-thumb:hover{transform:translateY(-2px);border-color:rgba(130,137,146,.55);box-shadow:0 8px 16px rgba(75,80,88,.15)}
+.entry-thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.entry-thumb:hover>img{transform:scale(1.04)}
+.entry-thumb-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#818b98;background:linear-gradient(140deg,rgba(221,227,234,.94),rgba(247,247,248,.9))}
+.entry-thumb-fallback .platform-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55}
+.entry-thumb-fallback small{font-size:6px;letter-spacing:.08em;color:#7b8490}
+.entry-thumb-play{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:grid;place-items:center;width:17px;height:17px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(255,255,255,.68);color:#606872;font-size:7px;padding-left:1px;box-shadow:0 2px 6px rgba(45,50,58,.12);pointer-events:none}
+.entry-thumb-label{position:absolute;left:0;right:0;bottom:0;padding:3px 4px 2px;background:linear-gradient(90deg,rgba(55,61,69,.58),rgba(55,61,69,.35));color:white;font-size:6px;letter-spacing:.06em;line-height:1.1;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.16);pointer-events:none}
+.entry-thumb-subtitle{position:absolute;right:3px;top:3px;padding:2px 4px;border:1px solid rgba(255,255,255,.75);border-radius:5px;background:rgba(255,255,255,.83);color:#68717d;font-size:6px;line-height:1.1;pointer-events:none}
+.entry-thumb.no-thumb{background:linear-gradient(140deg,rgba(221,227,234,.94),rgba(247,247,248,.9))}
+.entry-thumb-more{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border:1px solid rgba(135,140,145,.22);border-radius:999px;background:rgba(255,255,255,.64);color:#8a8f95;font-size:8px}
+.unknown-date-group>.year-label{color:#7e8288}
+.unknown-date-entries{padding-top:1px}
+body[data-theme="dark"] .entry-thumb{border-color:rgba(222,231,241,.22);background:linear-gradient(135deg,rgba(54,61,72,.95),rgba(41,47,57,.9))}
+body[data-theme="dark"] .entry-thumb-fallback{color:#cbd5e1;background:linear-gradient(140deg,rgba(54,61,72,.98),rgba(41,47,57,.94))}
+body[data-theme="dark"] .entry-thumb-fallback small{color:#c1cad6}
+body[data-theme="dark"] .entry-thumb-play{background:rgba(35,42,52,.74);color:#e2e8f0;border-color:rgba(222,231,241,.22)}
+body[data-theme="dark"] .entry-thumb-subtitle{background:rgba(35,42,52,.82);color:#d4dce7;border-color:rgba(222,231,241,.22)}
+body[data-theme="dark"] .entry-thumb-more{background:rgba(39,47,58,.7);border-color:rgba(222,231,241,.18);color:#c1cad6}
+@media(max-width:900px) and (min-width:701px){.entry{grid-template-columns:70px minmax(0,1fr) minmax(112px,176px) auto;gap:9px}.entry.entry-no-thumbs{grid-template-columns:70px minmax(0,1fr) auto}.entry-thumb{width:55px;flex-basis:55px;height:43px}}
+@media(max-width:700px){
+ .date-form-group{grid-column:1/-1}
+ .unknown-date-toggle{margin-top:8px;padding:9px 10px}
+ .entry,.entry.entry-no-thumbs{grid-template-columns:62px minmax(0,1fr) auto;align-items:start;gap:9px 10px;padding:13px 12px}
+ .entry-date{grid-column:1;grid-row:1;padding-right:8px}
+ .entry-date .day{font-size:25px}
+ .entry-main{grid-column:2;grid-row:1;min-width:0}
+ .entry-actions{grid-column:3;grid-row:1;align-self:start;gap:3px}
+ .entry-thumbnails{grid-column:2/4;grid-row:2;justify-content:flex-start;max-width:100%;width:100%;margin-top:0;padding:3px 1px 4px}
+ .entry-thumb{width:70px;height:50px;flex-basis:70px}
+ .entry-thumb-more{flex-basis:28px}
+ .entry-title{font-size:16px}
+ .entry-secondary{gap:5px}
+}
+
 </style>
 </head>
 <body>
@@ -543,8 +596,8 @@ body[data-theme="dark"] .month-label small{color:#aebaca}
    <span><span class="brand-name">Yudidothèque</span><span class="brand-sub">THE UJI ARCHIVE · 0102</span></span>
   </a>
   <nav class="nav" aria-label="主导航">
-   <button class="active" data-view="timeline">时间线 <span>Timeline</span></button>
    <button data-view="about">关于档案 <span>About</span></button>
+   <button class="active" data-view="timeline">时间线 <span>Timeline</span></button>
   </nav>
   <div class="top-actions">
    <div class="cloud-controls"><span class="cloud-status-pill" id="cloudStatusPill">云端连接检查中</span><button class="btn ghost cloud-action" id="adminLoginBtn" type="button">管理员登录</button><button class="btn ghost cloud-action" id="adminMigrateBtn" type="button" hidden>迁移本机记录</button><button class="btn ghost cloud-action" id="adminLogoutBtn" type="button" hidden>退出登录</button></div>
@@ -650,7 +703,7 @@ body[data-theme="dark"] .month-label small{color:#aebaca}
   <form id="entryForm">
    <input id="entryId" type="hidden">
    <div class="form-grid">
-    <div class="form-group"><label for="date">日期 * <span class="date-auto-note">YouTube 发布时间自动读取需 API Key</span></label><input id="date" type="date" required></div>
+    <div class="form-group date-form-group"><label for="date">日期 <span class="date-auto-note">YouTube 发布时间自动读取需 API Key</span></label><input id="date" type="date"><label class="unknown-date-toggle" for="unknownDate"><input id="unknownDate" type="checkbox"><span>未知日期</span><small>勾选后将不填写具体日期</small></label></div>
     <div class="form-group"><label for="song">歌曲名称</label><input id="song" placeholder="如无歌曲可留空"></div>
     <div class="form-group full title-field-group"><label for="title">自定义标题 *</label><input id="title" required placeholder="例如：BESTie - M.Count.Down / 郑有智 - 不朽的名曲"><div class="title-prefix-presets" aria-label="标题前缀预设"><span class="field-note">快速添加标题前缀</span><button type="button" class="tag-preset-btn title-prefix-btn" data-title-prefix="BESTie - ">BESTie -</button><button type="button" class="tag-preset-btn title-prefix-btn" data-title-prefix="郑有智 - ">郑有智 -</button></div></div>
     <div class="form-group"><label for="program">节目名称 <span class="field-note">作为标题旁的小字显示</span></label><input id="program" placeholder="例如：M.Count.Down、Girl Spirit"></div>
@@ -696,13 +749,17 @@ body[data-theme="dark"] .month-label small{color:#aebaca}
        <button type="button" class="tag-preset-btn" data-tag-preset="Girl Spirit" aria-pressed="false">Girl Spirit</button>
        <button type="button" class="tag-preset-btn" data-tag-preset="蒙面歌王" aria-pressed="false">蒙面歌王</button>
        <button type="button" class="tag-preset-btn" data-tag-preset="不朽的名曲" aria-pressed="false">不朽的名曲</button>
+       <button type="button" class="tag-preset-btn" data-tag-preset="罗海岭" aria-pressed="false">罗海岭</button>
+       <button type="button" class="tag-preset-btn" data-tag-preset="宋多惠" aria-pressed="false">宋多惠</button>
+       <button type="button" class="tag-preset-btn" data-tag-preset="姜蕙妍" aria-pressed="false">姜蕙妍</button>
+       <button type="button" class="tag-preset-btn" data-tag-preset="郑有智" aria-pressed="false">郑有智</button>
       </div>
      </div>
     </div>
 
     <div class="form-group full video-links-form-group">
      <div class="video-links-heading"><label>视频链接组</label><button type="button" class="add-video-link-btn" id="addVideoLinkBtn">＋ 添加另一个视频</button></div>
-     <p class="field-note video-links-note">同一个行程可以收录多个视频；每条视频都可以单独填写原视频链接和中字翻译链接。</p>
+     <p class="field-note video-links-note">同一个行程可以收录多个视频；每条视频都可以单独填写原视频链接和中字翻译链接。保存时会自动检查重复链接，并在发现重复时先提醒你。</p>
      <div class="video-links-list" id="videoLinksList"></div>
      <div class="yt-assist glass">
       <div class="yt-assist-head"><div><b>YOUTUBE QUICK IMPORT</b><span>对每条 YouTube 原视频链接单独解析，自动填入可识别的档案字段</span></div><button type="button" class="text-btn" id="ytApiToggle">API Key 设置</button></div>
@@ -761,6 +818,8 @@ const TYPE_CONFIG={
 };
 const STORAGE_KEY='yudidotheque_entries_v1';
 const THEME_KEY='yudidotheque_theme_v2';
+const YEAR_EXPANSION_KEY='yudidotheque_year_expansion_v2';
+const VIEW_SCROLL_KEY='yudidotheque_view_scroll_v1';
 const BACKUP_VERSION=3;
 const $=id=>document.getElementById(id);
 const SUPABASE_CONFIG=window.YUDI_SUPABASE_CONFIG||{};
@@ -813,9 +872,12 @@ function updateStorageStatus(){
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function newId(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'uji-'+Date.now()+'-'+Math.random().toString(16).slice(2)}
 function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return false;const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d}
+function setUnknownDateMode(checked){const box=$('unknownDate'),date=$('date');if(!box||!date)return;box.checked=!!checked;date.disabled=!!checked;if(checked)date.value=''}
+$('unknownDate').addEventListener('change',()=>setUnknownDateMode($('unknownDate').checked));
+$('date').addEventListener('input',()=>{if($('date').value&&$('unknownDate').checked)setUnknownDateMode(false)});
 $('typeFilter').insertAdjacentHTML('beforeend',TYPES.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join(''));
-function yearOf(e){return validDate(e.date)?e.date.slice(0,4):'未知时间'}
-function dateParts(date){if(!validDate(date))return {day:'—',month:'DATE TBD'};const [y,m,d]=date.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return {day:String(d).padStart(2,'0'),month:dt.toLocaleString('en',{month:'short',timeZone:'UTC'}).toUpperCase()+' '+y}}
+function yearOf(e){return validDate(e.date)?e.date.slice(0,4):'未知日期'}
+function dateParts(date){if(!validDate(date))return {day:'—',month:'DATE UNKNOWN'};const [y,m,d]=date.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return {day:String(d).padStart(2,'0'),month:dt.toLocaleString('en',{month:'short',timeZone:'UTC'}).toUpperCase()+' '+y}}
 function parseTags(s){return String(s||'').split(/[,，;；]/).map(x=>x.trim()).filter(Boolean)}
 function syncTagPresetButtons(){
  const input=$('tags');if(!input)return;
@@ -834,6 +896,37 @@ function toggleTagPreset(tag){
  syncTagPresetButtons();input.focus();
 }
 function getVideoItems(e){if(Array.isArray(e?.videos))return e.videos.filter(v=>v&&(v.source||v.translationUrl));if(e?.source||e?.translationUrl)return [{source:e.source||'',translationUrl:e.translationUrl||''}];return []}
+function canonicalLinkKey(value){
+ const safe=safeHttpUrl(value);if(!safe)return '';
+ const youtubeId=extractYouTubeId(safe);if(youtubeId)return 'youtube:'+youtubeId;
+ try{
+  const u=new URL(safe),host=u.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,'');
+  if(host.includes('bilibili.com')){const bv=u.pathname.match(/\/video\/(BV[0-9A-Za-z]+)/i);if(bv)return 'bilibili:'+bv[1];const av=u.pathname.match(/\/video\/av(\d+)/i);if(av)return 'bilibili:av'+av[1]}
+  const ignored=/^(utm_.+|fbclid|gclid|igshid|si|feature|spm|from|share_source|share_medium)$/i;
+  const params=[...u.searchParams.entries()].filter(([k])=>!ignored.test(k)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
+  const query=params.length?'?'+new URLSearchParams(params).toString():'';
+  const path=(u.pathname.replace(/\/{2,}/g,'/').replace(/\/$/,'')||'/');
+  return host+path+query;
+ }catch{return safe.toLowerCase().replace(/\/$/,'')}
+}
+function findDuplicateLinks(videos,editingId=''){
+ const seenInForm=new Map(),matches=[];
+ const existing=new Map();
+ entries.filter(e=>String(e.id)!==String(editingId)).forEach(entry=>{
+  getVideoItems(entry).forEach((video,index)=>[['视频来源',video.source],['中字链接',video.translationUrl]].forEach(([kind,url])=>{
+   const key=canonicalLinkKey(url);if(!key)return;
+   if(!existing.has(key))existing.set(key,[]);
+   existing.get(key).push({entry,kind,index,url});
+  }));
+ });
+ videos.forEach((video,index)=>[['视频来源',video.source],['中字链接',video.translationUrl]].forEach(([kind,url])=>{
+  const key=canonicalLinkKey(url);if(!key)return;
+  if(existing.has(key))existing.get(key).forEach(match=>matches.push({kind,index,url,entry:match.entry,existingKind:match.kind,existingIndex:match.index}));
+  if(seenInForm.has(key))matches.push({kind,index,url,withinForm:true,firstIndex:seenInForm.get(key).index,firstKind:seenInForm.get(key).kind});
+  else seenInForm.set(key,{index,kind});
+ }));
+ return matches;
+}
 function entryHasLinks(e){return getVideoItems(e).some(v=>safeHttpUrl(v.source)||safeHttpUrl(v.translationUrl))}
 function getSelectedScope(){return activeScope}
 function filtered(){
@@ -842,7 +935,7 @@ function filtered(){
  const filteredEntries=entries.filter(e=>{
   const videoText=getVideoItems(e).flatMap(v=>[v.source,v.translationUrl]).join(' ');
   const hay=[e.title,e.program,e.song,e.type,e.typeDetail,e.scope,e.format,e.participants,e.notes,videoText,e.tags].join(' ').toLocaleLowerCase();
-  const y=yearOf(e);const inRange=y==='未知时间'?(!from&&!to):((!from||Number(y)>=Number(from))&&(!to||Number(y)<=Number(to)));
+  const y=yearOf(e);const inRange=y==='未知日期'?(!from&&!to):((!from||Number(y)>=Number(from))&&(!to||Number(y)<=Number(to)));
   return (!q||hay.includes(q))&&(!t||e.type===t)&&(!tag||parseTags(e.tags).includes(tag))&&(!activeScope||e.scope===activeScope)&&inRange&&(!onlyLinks||entryHasLinks(e));
  });
  filteredEntries.sort((a,b)=>{const cmp=(a.date||'').localeCompare(b.date||'');return sort==='asc'?cmp:-cmp});return filteredEntries;
@@ -855,12 +948,17 @@ function updateStats(){
  const tagPrev=$('tagFilter').value;const allTags=[...new Set(entries.flatMap(e=>parseTags(e.tags)))].sort((a,b)=>a.localeCompare(b,'zh-CN'));$('tagFilter').innerHTML='<option value="">全部标签</option>'+allTags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(allTags.includes(tagPrev))$('tagFilter').value=tagPrev;
 }
 function highlight(text,q){const raw=String(text??'');if(!q)return esc(raw);const lower=raw.toLocaleLowerCase(),needle=q.toLocaleLowerCase();let out='',i=0,pos=0;while((pos=lower.indexOf(needle,i))!==-1){out+=esc(raw.slice(i,pos))+'<mark class="search-hit">'+esc(raw.slice(pos,pos+q.length))+'</mark>';i=pos+q.length}return out+esc(raw.slice(i))}
+let openYearIds=(()=>{try{const value=JSON.parse(localStorage.getItem(YEAR_EXPANSION_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return []}})();
+function persistOpenYearIds(ids){openYearIds=[...new Set(ids)];try{localStorage.setItem(YEAR_EXPANSION_KEY,JSON.stringify(openYearIds))}catch{}}
+function updateToggleYearsLabel(){const groups=[...document.querySelectorAll('#timeline .year-group')];const allOpen=groups.length>0&&groups.every(group=>group.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开'}
 function render(){
  updateStats();refreshAllCustomSelects();updateStorageStatus();const list=filtered(),root=$('timeline');
- const years=[...new Set(list.map(yearOf))].sort((a,b)=>{if(a==='未知时间')return 1;if(b==='未知时间')return -1;return b.localeCompare(a)});
+ const existingGroups=[...root.querySelectorAll('.year-group')];
+ if(existingGroups.length)persistOpenYearIds(existingGroups.filter(group=>group.open).map(group=>group.id));
+ const years=[...new Set(list.map(yearOf))].sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)});
  $('yearIndex').innerHTML=years.length?years.map(y=>`<a href="#year-${esc(y.replace(/[^\w\u4e00-\u9fff-]/g,'-'))}">${esc(y)}</a>`).join(''):'';
- if(!list.length){const fresh=!entries.length;root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>${fresh?'The archive is waiting for its first entry':'没有找到匹配的记录'}</h3><p>${fresh?'从一场舞台、一首歌，或一段珍贵的影像开始。':'试试更换关键词或筛选条件，也可以清除筛选后重新浏览。'}</p>${fresh?'<p class="empty-state-note">目前尚无已收录记录 · 统计数据将在添加真实记录后更新</p>':'<button class="btn ghost" id="emptyClear">清除筛选条件</button>'}<br><button class="btn dark" id="emptyAdd">＋ ${fresh?'添加第一条记录':'新增记录'}</button></div>`;$('emptyAdd').onclick=openNew;if($('emptyClear'))$('emptyClear').onclick=clearFilters;return}
- // Build a two-level timeline: year first, then month, then individual entries.
+ if(!list.length){const fresh=!entries.length;root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>${fresh?'The archive is waiting for its first entry':'没有找到匹配的记录'}</h3><p>${fresh?'从一场舞台、一首歌，或一段珍贵的影像开始。':'试试更换关键词或筛选条件，也可以清除筛选后重新浏览。'}</p>${fresh?'<p class="empty-state-note">目前尚无已收录记录 · 统计数据将在添加真实记录后更新</p>':'<button class="btn ghost" id="emptyClear">清除筛选条件</button>'}<br><button class="btn dark" id="emptyAdd">＋ ${fresh?'添加第一条记录':'新增记录'}</button></div>`;$('emptyAdd').onclick=openNew;if($('emptyClear'))$('emptyClear').onclick=clearFilters;updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
+ // Timeline structure: a year accordion, then month groups; records with no date have a dedicated top-level section.
  const groups={};
  list.forEach(e=>{
   const year=yearOf(e);
@@ -872,11 +970,10 @@ function render(){
  });
  const sortDirection=$('sortFilter').value==='asc'?'asc':'desc';
  const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
- root.innerHTML=Object.keys(groups).sort((a,b)=>{if(a==='未知时间')return 1;if(b==='未知时间')return -1;return b.localeCompare(a)}).map((y,i)=>{
+ root.innerHTML=Object.keys(groups).sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)}).map(y=>{
   const anchor=`year-${y.replace(/[^\w\u4e00-\u9fff-]/g,'-')}`;
-  // Undated entries live in their own top-level section, not under a fake year/month.
-  if(y==='未知时间'){
-   return `<details class="year-group unknown-time-group" id="${esc(anchor)}" ${i===0?'open':''}><summary class="year-label"><span>未知时间</span><small>${groups[y].entries.length} ENTRIES · 条记录</small></summary><div class="entries unknown-time-entries">${groups[y].entries.map(e=>card(e)).join('')}</div></details>`;
+  if(y==='未知日期'){
+   return `<details class="year-group unknown-date-group" id="${esc(anchor)}"><summary class="year-label"><span>未知日期</span><small>${groups[y].entries.length} ENTRIES · 条记录</small></summary><div class="entries unknown-date-entries">${groups[y].entries.map(e=>card(e)).join('')}</div></details>`;
   }
   const monthKeys=Object.keys(groups[y].months).sort((a,b)=>{
    if(a==='unknown')return sortDirection==='asc'?-1:1;
@@ -890,10 +987,11 @@ function render(){
    const monthCaption=monthNumber?monthNames[monthNumber-1]:'DATE NOT SET';
    return `<section class="month-group"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div><div class="entries">${items.map(e=>card(e)).join('')}</div></section>`;
   }).join('');
-  return `<details class="year-group" id="${esc(anchor)}" ${i===0?'open':''}><summary class="year-label"><span>${esc(y)}</span><small>${groups[y].entries.length} ENTRIES · 条记录</small></summary><div class="year-months">${monthMarkup}</div></details>`;
+  return `<details class="year-group" id="${esc(anchor)}"><summary class="year-label"><span>${esc(y)}</span><small>${groups[y].entries.length} ENTRIES · 条记录</small></summary><div class="year-months">${monthMarkup}</div></details>`;
  }).join('');
+ root.querySelectorAll('.year-group').forEach(group=>{group.open=openYearIds.includes(group.id)});
  root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showDetail(b.dataset.open));root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
- const allOpen=[...root.querySelectorAll('.year-group')].every(d=>d.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开';
+ updateToggleYearsLabel();restoreScrollAfterInitialRender();
 }
 function safeHttpUrl(value){
  try{const u=new URL(String(value||'').trim());return (u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch{return ''}
@@ -918,12 +1016,32 @@ function linkChip(url,label=''){
  const info=platformInfo(safe);
  return `<a class="source-chip platform-chip-link ${esc(info.kind)}" href="${esc(safe)}" target="_blank" rel="noopener noreferrer" title="打开${esc(info.name)}来源"><span class="platform-icon">${info.icon}</span><span>${esc(label||info.name)}</span><span class="external-mark">↗</span></a>`;
 }
+function renderEntryThumbnails(e){
+ const videos=getVideoItems(e);
+ const items=videos.map((video,index)=>{
+  const source=safeHttpUrl(video.source),translation=safeHttpUrl(video.translationUrl),url=source||translation;
+  if(!url)return null;
+  const info=platformInfo(url),youtubeId=extractYouTubeId(source||translation);
+  const thumbnail=youtubeId?`https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/mqdefault.jpg`:'';
+  return {url,info,thumbnail,subtitle:!!translation,index};
+ }).filter(Boolean);
+ if(!items.length)return '';
+ const visible=items.slice(0,3);
+ const thumbs=visible.map(item=>`<a class="entry-thumb" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
+  <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small></span>
+  ${item.thumbnail?`<img src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('no-thumb')">`:''}
+  <span class="entry-thumb-play" aria-hidden="true">▶</span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
+ </a>`).join('');
+ const more=items.length>visible.length?`<span class="entry-thumb-more" title="还有 ${items.length-visible.length} 个视频链接">+${items.length-visible.length}</span>`:'';
+ return `<div class="entry-thumbnails" aria-label="视频缩略图">${thumbs}${more}</div>`;
+}
 function card(e){
  const d=dateParts(e.date),q=$('search').value.trim(),tags=parseTags(e.tags),title=e.title||e.program||'未命名记录';
  const tagHtml=tags.map(t=>`<span class="chip">#${highlight(t,q)}</span>`).join('');
  const videoLinks=getVideoItems(e).flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(getVideoItems(e).length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
  const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
- return `<article class="entry">
+ const thumbnails=renderEntryThumbnails(e);
+ return `<article class="entry${thumbnails?'':' entry-no-thumbs'}">
   <div class="entry-date"><div class="day">${d.day}</div><div class="month">${d.month}</div></div>
   <div class="entry-main">
    <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
@@ -932,6 +1050,7 @@ function card(e){
    ${tags.length?`<div class="chips">${tagHtml}</div>`:''}
    ${e.participants?`<div class="entry-sub participants-line">相关人员 · ${highlight(e.participants,q)}</div>`:''}
   </div>
+  ${thumbnails}
   <div class="entry-actions"><button class="icon-btn" title="查看详情" aria-label="查看详情" data-open="${esc(e.id)}">↗</button>${canManageArchive()?`<button class="icon-btn" title="编辑" aria-label="编辑记录" data-edit="${esc(e.id)}">✎</button>`:''}</div>
  </article>`
 }
@@ -1004,21 +1123,21 @@ function renderVideoLinkRows(videos){$('videoLinksList').innerHTML='';const item
 function collectVideoLinkRows(){return [...document.querySelectorAll('.video-link-item')].map(row=>({source:row.querySelector('.video-source').value.trim(),translationUrl:row.querySelector('.video-translation').value.trim()})).filter(v=>v.source||v.translationUrl)}
 function openNew(){
  if(!canManageArchive()){alert('只有登录并通过授权的管理员才能新增档案。');return}
- $('entryForm').reset();$('entryId').value='';$('formTitle').textContent='Add an entry';$('date').value='';syncTagPresetButtons();
+ $('entryForm').reset();$('entryId').value='';$('formTitle').textContent='Add an entry';$('date').value='';setUnknownDateMode(false);syncTagPresetButtons();
  setEntryType('');setScopeChoice('');renderVideoLinkRows([]);refreshAllCustomSelects();resetYtForm('粘贴 YouTube 链接后会自动解析；也可以点击「解析 YouTube」手动解析。');
  $('formBackdrop').classList.add('open');$('title').focus();autoPasteClipboardOnNewEntry();
 }
 function openEdit(id){
  if(!canManageArchive()){alert('只有管理员可以编辑档案。');return}
  const e=entries.find(x=>x.id===id);if(!e)return;$('entryForm').reset();$('entryId').value=e.id;
- ['date','title','program','song','format','tags','participants','notes'].forEach(k=>$(k).value=e[k]||'');syncTagPresetButtons();
+ ['date','title','program','song','format','tags','participants','notes'].forEach(k=>$(k).value=e[k]||'');setUnknownDateMode(!validDate(e.date));syncTagPresetButtons();
  setEntryType(e.type||'',e.typeDetail||'');setScopeChoice(e.scope||'');renderVideoLinkRows(getVideoItems(e));
  $('formTitle').textContent='Edit this entry';refreshAllCustomSelects();resetYtForm('可以为这条行程添加多个视频链接；每一条视频都可以单独填写中字链接。');$('formBackdrop').classList.add('open');
 }
 function showDetail(id){
  const e=entries.find(x=>x.id===id);if(!e)return;activeDetailId=id;$('detailTitle').textContent=e.title||e.program||'Archive entry';$('editEntryBtn').hidden=!canManageArchive();$('deleteEntryBtn').hidden=!canManageArchive();
  const videos=getVideoItems(e);const linkRows=videos.map((v,i)=>`<div class="detail-video-row"><span>视频 ${i+1}</span><div>${v.source?linkChip(v.source):''}${v.translationUrl?linkChip(v.translationUrl,'中字'):''}</div></div>`).join('');
- const rows=[['自定义标题',e.title],['日期',e.date],['节目名称',e.program],['歌曲名称',e.song],['一级类型',e.type],['二级分类',e.typeDetail],['个人 / 团体',e.scope],['补充说明',e.format],['自定义标签',e.tags],['合作成员 / 相关人员',e.participants],['视频链接组',linkRows],['档案备注',e.notes]];
+ const rows=[['自定义标题',e.title],['日期',e.date||'未知日期'],['节目名称',e.program],['歌曲名称',e.song],['一级类型',e.type],['二级分类',e.typeDetail],['个人 / 团体',e.scope],['补充说明',e.format],['自定义标签',e.tags],['合作成员 / 相关人员',e.participants],['视频链接组',linkRows],['档案备注',e.notes]];
  $('detailGrid').innerHTML=rows.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='视频链接组'?v:esc(v)}</dd>`).join('')||'<dt>暂无信息</dt><dd>这条记录还没有填写详细内容。</dd>';$('detailBackdrop').classList.add('open')
 }
 function closeModal(id){$(id).classList.remove('open')}
@@ -1047,12 +1166,15 @@ $('entryForm').addEventListener('submit',async ev=>{
  ev.preventDefault();if(!canManageArchive()){alert('请先使用管理员账号登录。');return}
  const id=$('entryId').value||newId(),record={id};
  ['date','title','program','song','typeDetail','format','tags','participants','notes'].forEach(k=>record[k]=$(k).value.trim());
+  record.date=$('unknownDate').checked?'':$('date').value.trim();
  record.type=$('type').value;record.scope=$('scope').value;record.videos=collectVideoLinkRows();record.source=record.videos[0]?.source||'';record.translationUrl=record.videos[0]?.translationUrl||'';
  if(!record.title){alert('请填写自定义标题。');$('title').focus();return}
  if(!record.scope){alert('请选择个人或团体归属。');document.querySelector('.scope-pick')?.focus();return}
  if(!record.type){alert('请选择视频内容类型。');document.querySelector('.type-category-btn')?.focus();return}
  if(record.date&&!validDate(record.date)){alert('日期格式无效，请重新选择日期。');return}
  for(const video of record.videos){if(video.source&&!safeHttpUrl(video.source)){alert('有一条视频来源链接格式不正确，请检查链接。');return}if(video.translationUrl&&!safeHttpUrl(video.translationUrl)){alert('有一条中字翻译链接格式不正确，请检查链接。');return}}
+  const duplicateMatches=findDuplicateLinks(record.videos,id);
+  if(duplicateMatches.length){const lines=duplicateMatches.slice(0,4).map(match=>match.withinForm?`本次输入：第 ${match.index+1} 条的${match.kind}与第 ${match.firstIndex+1} 条链接重复`:`「${match.entry.title||match.entry.program||'未命名记录'}」${match.entry.date||'未知日期'}（已有${match.existingKind}）`);const extra=duplicateMatches.length>4?`\n另有 ${duplicateMatches.length-4} 处重复匹配。`:'';const proceed=confirm(`发现疑似重复链接（${duplicateMatches.length} 处）：\n\n${[...new Set(lines)].join('\n')}${extra}\n\n仍要保存这条记录吗？`);if(!proceed)return}
  record.createdAt=entries.find(e=>e.id===id)?.createdAt||new Date().toISOString();
  const normalized=normaliseEntry(record);const row=entryToCloudRow(normalized);
  const submitButton=$('entryForm').querySelector('button[type="submit"]');submitButton.disabled=true;submitButton.textContent='正在保存…';
@@ -1069,8 +1191,18 @@ let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(sear
 document.querySelectorAll('[data-scope-filter]').forEach(b=>b.addEventListener('click',()=>{activeScope=b.dataset.scopeFilter;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
 function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));render()}
 $('clearFilters').onclick=clearFilters;
-$('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('.year-group')];const shouldOpen=groups.some(d=>!d.open);groups.forEach(d=>d.open=shouldOpen);$('toggleYearsBtn').textContent=shouldOpen?'全部收起':'全部展开'};
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));const about=b.dataset.view==='about';$('timelineView').hidden=about;$('aboutView').hidden=!about;window.scrollTo({top:0,behavior:'smooth'})});
+$('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('#timeline .year-group')];const shouldOpen=groups.some(d=>!d.open);groups.forEach(d=>d.open=shouldOpen);persistOpenYearIds(shouldOpen?groups.map(d=>d.id):[]);updateToggleYearsLabel()};
+let viewScrolls={timeline:0,about:0},currentView='timeline',initialScrollRestored=false;
+try{const saved=JSON.parse(sessionStorage.getItem(VIEW_SCROLL_KEY)||'{}');if(saved&&typeof saved==='object'){viewScrolls={...viewScrolls,...(saved.scrolls||{})};if(saved.view==='about'||saved.view==='timeline')currentView=saved.view}}catch{}
+function saveViewState(){viewScrolls[currentView]=window.scrollY;try{sessionStorage.setItem(VIEW_SCROLL_KEY,JSON.stringify({view:currentView,scrolls:viewScrolls}))}catch{}}
+function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';$('timelineView').hidden=about;$('aboutView').hidden=!about;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));}
+function restoreViewScroll(view=currentView){const y=Math.max(0,Number(viewScrolls[view]||0));requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'})))}
+function restoreScrollAfterInitialRender(){if(initialScrollRestored)return;if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError)return;initialScrollRestored=true;applyView(currentView);restoreViewScroll(currentView)}
+let scrollSaveTimer=null;window.addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(saveViewState,120)},{passive:true});
+window.addEventListener('pagehide',saveViewState);window.addEventListener('beforeunload',saveViewState);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveViewState()});
+window.addEventListener('pageshow',()=>{if(!initialScrollRestored){applyView(currentView);restoreViewScroll(currentView)}});
+document.querySelectorAll('.nav button').forEach(button=>button.onclick=()=>{saveViewState();const next=button.dataset.view==='about'?'about':'timeline';applyView(next);try{sessionStorage.setItem(VIEW_SCROLL_KEY,JSON.stringify({view:currentView,scrolls:viewScrolls}))}catch{}restoreViewScroll(next)});
+$('timeline').addEventListener('toggle',event=>{if(event.target?.matches?.('.year-group'))setTimeout(()=>{persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id));updateToggleYearsLabel()},0)},true);
 function applyTheme(theme){document.body.dataset.theme=theme;$('themeToggle').textContent=theme==='dark'?'☼ 日间':'☾ 夜间';$('themeToggle').setAttribute('aria-label',theme==='dark'?'切换浅色模式':'切换暗色模式');try{localStorage.setItem(THEME_KEY,theme)}catch{}}
 let savedTheme='light';try{savedTheme=localStorage.getItem(THEME_KEY)||'light'}catch{}applyTheme(savedTheme);$('themeToggle').onclick=()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
 function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
@@ -1163,7 +1295,7 @@ async function parseYouTube(input=null){
  const text=[rawTitle,description,tags,channel].join('\n'),pubDate=snippet?.publishedAt?snippet.publishedAt.slice(0,10):'';
  const program=knownProgram(rawTitle+'\n'+description),song=inferSong(rawTitle,description),type=inferType(rawTitle+'\n'+description+'\n'+tags),typeDetail=inferTypeDetail(rawTitle+'\n'+description+'\n'+tags,type),scope=inferScope(text),participants=inferParticipants(rawTitle+'\n'+description);
  let filled=[];
- if(pubDate&&setIfAllowed('date',pubDate,overwrite||!$('date').value))filled.push('日期');
+ if(pubDate&&(overwrite||!$('date').value)){setUnknownDateMode(false);if(setIfAllowed('date',pubDate,true))filled.push('日期')}
  if(setIfAllowed('program',program,overwrite))filled.push('节目名称');
  if(setIfAllowed('song',song,overwrite))filled.push('歌曲名称');
  if(type&&(overwrite||!$('type').value)){setEntryType(type,typeDetail);filled.push('一级类型');if(typeDetail){$('typeDetail').value=typeDetail;if(customSelects.has('typeDetail'))refreshCustomSelect('typeDetail');filled.push('二级分类')}}
