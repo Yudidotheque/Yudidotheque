@@ -753,7 +753,7 @@ const TYPE_CONFIG={
  'Cover':{icon:'♬',label:'Cover 形式',options:['翻唱','舞蹈','唱跳'],hint:'归属选择个人或团体，再选择翻唱、舞蹈或唱跳形式。'},
  'Challenge':{icon:'◉',label:'Challenge 范围',options:['队内','队外'],hint:'记录挑战对象属于队内成员还是队外合作对象。'},
  '节目':{icon:'▣',label:'节目类别',options:['团综','综艺','电台','采访','其它'],hint:'节目名称可填写具体节目；这里选择团综、综艺、电台、采访或其它类别。'},
- '活动':{icon:'⚑',label:'活动类别',options:['粉丝见面会','演唱会','签售','年末舞台','商演','音乐节','庆典活动','发布会'],hint:'可按活动性质细分，例如粉丝见面会、签售、年末舞台或庆典活动。'},
+ '活动':{icon:'⚑',label:'活动类别',options:['粉丝见面会','慰问列车','演唱会','签售','年末舞台','商演','音乐节','庆典活动','发布会'],hint:'可按活动性质细分，例如粉丝见面会、慰问列车、签售、年末舞台或庆典活动。'},
  '直播':{icon:'◉',label:'附加信息',options:[],hint:'归属选择个人或团体；如有需要，可在补充说明中注明平台或直播主题。'},
  '幕后花絮':{icon:'✧',label:'附加信息',options:[],hint:'幕后拍摄、排练花絮、后台记录等内容。'},
  'Vlog':{icon:'▧',label:'附加信息',options:[],hint:'归属选择个人或团体；可在补充说明中注明旅行、日常或活动 Vlog。'},
@@ -1123,7 +1123,7 @@ function inferType(text){
   [/cover|커버|翻唱|舞蹈\s*cover/i,'Cover'],
   [/vlog|브이로그/i,'Vlog'],
   [/라이브|live\s*stream|直播/i,'直播'],
-  [/fan.?meeting|팬미팅|粉丝见面会|concert|演唱会|签售|팬사인회|年末舞台|商演|音乐节|庆典|发布会|press\s*conference|기자간담회/i,'活动'],
+  [/fan.?meeting|팬미팅|粉丝见面会|慰问列车|concert|演唱会|签售|팬사인회|年末舞台|商演|音乐节|庆典|发布会|press\s*conference|기자간담회/i,'活动'],
   [/라디오|radio|电台/i,'节目'],
   [/인터뷰|interview|访谈|采访/i,'节目'],
   [/예능|variety|综艺|团综/i,'节目'],
@@ -1139,7 +1139,7 @@ function inferTypeDetail(text,type){
  if(type==='Challenge'){if(/team\s*challenge|with\s*members|멤버들과|队内/i.test(text))return '队内';if(/outside|external|other\s*artist|collab|队外/i.test(text))return '队外'}
  if(type==='直拍'){if(/official|공식|官方/i.test(text))return '官方';if(/fan.?cam|fancam|직캠|饭拍|팬캠/i.test(text))return '饭拍'}
  if(type==='节目'){if(/团综|group\s*reality|reality\s*show/i.test(text))return '团综';if(/라디오|radio|电台/i.test(text))return '电台';if(/인터뷰|interview|访谈|采访/i.test(text))return '采访';if(/예능|variety|综艺/i.test(text))return '综艺';if(/其它|其他|other/i.test(text))return '其它'}
- if(type==='活动'){if(/fan.?meeting|팬미팅|粉丝见面会/i.test(text))return '粉丝见面会';if(/concert|演唱会/i.test(text))return '演唱会';if(/签售|팬사인회|fansign/i.test(text))return '签售';if(/年末舞台|year.?end/i.test(text))return '年末舞台';if(/商演|commercial performance/i.test(text))return '商演';if(/音乐节|music\s*festival/i.test(text))return '音乐节';if(/庆典/i.test(text))return '庆典活动'}
+ if(type==='活动'){if(/fan.?meeting|팬미팅|粉丝见面会/i.test(text))return '粉丝见面会';if(/慰问列车/i.test(text))return '慰问列车';if(/concert|演唱会/i.test(text))return '演唱会';if(/签售|팬사인회|fansign/i.test(text))return '签售';if(/年末舞台|year.?end/i.test(text))return '年末舞台';if(/商演|commercial performance/i.test(text))return '商演';if(/音乐节|music\s*festival/i.test(text))return '音乐节';if(/庆典/i.test(text))return '庆典活动'}
  return ''
 }
 function inferParticipants(text){const patterns=[/(?:feat\.?|ft\.?|featuring|with|duet\s*with|special\s*guest)\s*[:：-]?\s*([^\n|｜()[\],，;；]{2,55})/i,/(?:合作嘉宾|合作成员|嘉宾|출연|함께)\s*[:：-]?\s*([^\n|｜()[\],，;；]{2,55})/i];for(const re of patterns){const m=text.match(re);if(m){const v=m[1].trim().split(/\s+(?:[-–—|｜]|official|live|stage|cover|\[)/i)[0].trim();if(v&&!/^(?:Uji|Yudi|郑有智|유지)$/i.test(v))return v}}const pair=text.match(/(?:Uji|Yudi|유지|정유지|郑有智)\s*[×xX&＆+和와]\s*([^\s|｜,，;；()[\]]{2,25})/i);return pair?pair[1].trim():''}
