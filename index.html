@@ -890,8 +890,8 @@ body[data-theme="dark"] .placeholder-fox,body[data-theme="dark"] .placeholder-no
 }
 
 /* Larger year navigation, positioned beside—not over—the archive panel. */
-@media(min-width:1400px){
-  #timeline .archive-panel{margin-left:108px;width:calc(100% - 108px)}
+@media(min-width:1200px){
+  #timelineView .archive-panel{margin-left:108px;width:calc(100% - 108px)}
   .floating-year-island{
     position:fixed;left:max(12px,calc((100vw - 1480px)/2 + 6px));top:126px;transform:none;
     z-index:45;width:94px;max-height:calc(100vh - 154px);gap:10px;padding:14px 10px 13px;
@@ -907,7 +907,23 @@ body[data-theme="dark"] .placeholder-fox,body[data-theme="dark"] .placeholder-no
   .floating-year-list a.is-active{background:linear-gradient(145deg,rgba(245,248,252,.98),rgba(174,198,219,.72));border-color:rgba(157,181,201,.58);color:#4c6171;box-shadow:0 4px 13px rgba(89,111,128,.12),inset 0 1px white}
   .year-group{scroll-margin-top:142px}
 }
-@media(max-width:1399px){
+/* Laptop layout: keep a compact floating rail from 1200px upward. */
+@media(min-width:1200px) and (max-width:1399px){
+  #timelineView .archive-panel{margin-left:78px;width:calc(100% - 78px)}
+  .floating-year-island{
+    position:fixed;left:9px;top:126px;transform:none;z-index:45;width:64px;
+    max-height:calc(100vh - 154px);gap:8px;padding:12px 7px 11px;
+    border:1px solid rgba(255,255,255,.94);border-radius:20px;
+    background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(225,230,234,.56));
+    box-shadow:0 13px 30px rgba(68,76,84,.1),inset 0 1px rgba(255,255,255,.98);
+    backdrop-filter:blur(22px) saturate(1.18);-webkit-backdrop-filter:blur(22px) saturate(1.18);
+  }
+  .floating-year-caption{writing-mode:horizontal-tb;transform:none;padding:1px 0 4px;font-size:7px;letter-spacing:.12em;color:#747b81}
+  .floating-year-list{gap:5px}
+  .floating-year-list a{width:48px;min-height:31px;border-radius:11px;font:400 10px/1.1 var(--sans)}
+  .year-group{scroll-margin-top:142px}
+}
+@media(max-width:1199px){
   .floating-year-island{display:none!important}
   .year-index{display:flex!important;position:sticky;top:8px;z-index:35;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin:5px 0 13px;padding:9px 11px;border:1px solid rgba(255,255,255,.9);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(225,230,234,.52));backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);scrollbar-width:none}
   .year-index::-webkit-scrollbar{display:none}
@@ -1377,9 +1393,9 @@ function persistOpenYearIds(ids){openYearIds=[...new Set(ids)];try{localStorage.
 function updateToggleYearsLabel(){const groups=[...document.querySelectorAll('#timeline .year-group')];const allOpen=groups.length>0&&groups.every(group=>group.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开'}
 function yearAnchorId(year){return `year-${String(year).replace(/[^\w\u4e00-\u9fff-]/g,'-')}`}
 function syncFloatingYearIslandVisibility(){
- const island=$('floatingYearIsland'),list=$('floatingYearNavList'),panel=document.querySelector('#timeline .archive-panel');
+ const island=$('floatingYearIsland'),list=$('floatingYearNavList'),panel=document.querySelector('#timelineView .archive-panel');
  if(!island||!list)return;
- const desktop=window.matchMedia('(min-width: 1400px)').matches;
+ const desktop=window.matchMedia('(min-width: 1200px)').matches;
  const rect=panel?panel.getBoundingClientRect():null;
  // Keep the island out of the statistics/header area; show it only when the archive panel is being browsed.
  const alongsideArchive=!!rect&&rect.top<=148&&rect.bottom>170;
