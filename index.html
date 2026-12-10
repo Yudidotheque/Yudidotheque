@@ -706,7 +706,7 @@ body[data-theme="dark"] .entry-thumb-more{background:rgba(39,47,58,.7);border-co
     <div class="form-group date-form-group"><label for="date">日期 <span class="date-auto-note">YouTube 发布时间自动读取需 API Key</span></label><input id="date" type="date"><label class="unknown-date-toggle" for="unknownDate"><input id="unknownDate" type="checkbox"><span>未知日期</span><small>勾选后将不填写具体日期</small></label></div>
     <div class="form-group"><label for="song">歌曲名称</label><input id="song" placeholder="如无歌曲可留空"></div>
     <div class="form-group full title-field-group"><label for="title">自定义标题 *</label><input id="title" required placeholder="例如：BESTie - M.Count.Down / 郑有智 - 不朽的名曲"><div class="title-prefix-presets" aria-label="标题前缀预设"><span class="field-note">快速添加标题前缀</span><button type="button" class="tag-preset-btn title-prefix-btn" data-title-prefix="BESTie - ">BESTie -</button><button type="button" class="tag-preset-btn title-prefix-btn" data-title-prefix="郑有智 - ">郑有智 -</button></div></div>
-    <div class="form-group"><label for="program">节目名称 <span class="field-note">作为标题旁的小字显示</span></label><input id="program" placeholder="例如：M.Count.Down、Girl Spirit"></div>
+    <div class="form-group"><label for="program">节目名称 <span class="field-note">作为标题旁的小字显示</span></label><input id="program" placeholder="例如：M COUNTDOWN、Girl Spirit"><div class="title-prefix-presets program-presets" aria-label="节目名称预设"><span class="field-note">快速选择节目</span><button type="button" class="tag-preset-btn title-prefix-btn" data-program-preset="M COUNTDOWN">M COUNTDOWN</button><button type="button" class="tag-preset-btn title-prefix-btn" data-program-preset="音乐银行">音乐银行</button><button type="button" class="tag-preset-btn title-prefix-btn" data-program-preset="音乐中心">音乐中心</button><button type="button" class="tag-preset-btn title-prefix-btn" data-program-preset="人气歌谣">人气歌谣</button><button type="button" class="tag-preset-btn title-prefix-btn" data-program-preset="冠军秀">冠军秀</button><button type="button" class="tag-preset-btn title-prefix-btn" data-program-preset="THE SHOW">THE SHOW</button></div></div>
     <div class="form-group"><label for="format">补充说明</label><input id="format" placeholder="例如：个人直拍、EP.1、年末特别舞台"></div>
 
     <div class="form-group full taxonomy-form-group">
@@ -1158,6 +1158,7 @@ function applyTitlePrefix(prefix){
  const pos=prefix.length;try{input.setSelectionRange(pos,pos)}catch{}
 }
 document.querySelectorAll('[data-title-prefix]').forEach(button=>button.addEventListener('click',()=>applyTitlePrefix(button.dataset.titlePrefix)));
+document.querySelectorAll('[data-program-preset]').forEach(button=>button.addEventListener('click',()=>{const input=$('program');input.value=button.dataset.programPreset;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();}));
 document.querySelectorAll('[data-tag-preset]').forEach(button=>button.addEventListener('click',()=>toggleTagPreset(button.dataset.tagPreset)));
 $('tags').addEventListener('input',syncTagPresetButtons);
 $('tags').addEventListener('change',syncTagPresetButtons);
