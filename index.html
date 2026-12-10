@@ -681,6 +681,178 @@ body[data-theme="dark"] .dp-dropdown-menu{background:rgba(35,38,42,.99);border-c
 body[data-theme="dark"] .dp-weekdays span,body[data-theme="dark"] .dp-day{color:#cdd1d4}body[data-theme="dark"] .dp-day.is-outside{color:#777d82}body[data-theme="dark"] .dp-day.is-today{border-color:rgba(220,223,226,.5);color:#fff}body[data-theme="dark"] .dp-day.is-selected{background:linear-gradient(145deg,#8a8f94,#656a6f);color:#fff}body[data-theme="dark"] .dp-foot{border-color:rgba(255,255,255,.14)}body[data-theme="dark"] .dp-foot button{color:#c3c7ca}
 body[data-theme="dark"] .month-label{background:linear-gradient(115deg,rgba(48,51,55,.86),rgba(31,34,38,.8));border-color:rgba(255,255,255,.14)}body[data-theme="dark"] .month-name{color:#e0e2e4}body[data-theme="dark"] .month-label small{color:#b1b5b9}
 body[data-theme="dark"] .archive-disclaimer{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.14);color:#c9cdd0}
+
+/* Header alignment: brand left, section navigation centered, account controls right. */
+.topbar{display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(230px,1fr);align-items:center;gap:16px}
+.topbar .nav{justify-self:center}
+.topbar .top-actions{justify-self:end;display:flex;align-items:center;gap:8px;min-width:0}
+.topbar .cloud-controls{display:flex;align-items:center;gap:7px}
+@media(max-width:980px){.topbar{display:flex;flex-wrap:wrap}.topbar .brand{order:1}.topbar .top-actions{order:2;margin-left:auto}.topbar .nav{order:3;width:100%;justify-content:center}}
+/* 2026-12-10 timeline navigation and neutral archive refinement */
+:root{--ink:#414448;--muted:#777b80;--accent:#777b80;--accent-strong:#55595e;--accent-soft:rgba(115,119,124,.10);--accent-line:rgba(105,110,115,.22)}
+/* Keep the default archive toolbar focused on everyday filters. */
+.toolbar{grid-template-columns:minmax(220px,1.7fr) minmax(135px,.8fr) minmax(135px,.8fr) minmax(125px,.7fr) auto;align-items:center;gap:9px}
+.toolbar .search-hint{color:#74787d}
+.scope-filter{grid-column:1/4;grid-row:auto}
+.scope-choice{border-color:rgba(95,99,104,.2);background:rgba(255,255,255,.48);color:#666a6f}
+.scope-choice.active{background:rgba(95,99,104,.12);border-color:rgba(95,99,104,.35);color:#4e5257}
+.link-only{color:#62676c}
+.link-only input{accent-color:#666a6f}
+/* Advanced date controls are folded by default, leaving the archive list more prominent. */
+.date-nav-disclosure{margin:12px 0 17px;border:1px solid rgba(255,255,255,.86);border-radius:16px;background:rgba(255,255,255,.27);box-shadow:0 7px 18px rgba(55,58,62,.035),inset 0 1px rgba(255,255,255,.95);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:visible}
+.date-nav-disclosure-summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 15px;cursor:pointer;list-style:none;color:#65696e}
+.date-nav-disclosure-summary::-webkit-details-marker{display:none}
+.date-nav-disclosure-kicker{font-size:7px;letter-spacing:.2em;color:#92969a;font-weight:700}
+.date-nav-disclosure-summary strong{font:italic 15px var(--serif);font-weight:400;color:#55595e}
+.date-nav-disclosure-note{font-size:9px;color:#868b90;margin-left:2px}
+.date-nav-disclosure-arrow{margin-left:auto;color:#70757a;font-size:15px;transition:transform .2s}
+.date-nav-disclosure[open] .date-nav-disclosure-arrow{transform:rotate(45deg)}
+.date-navigator{margin:0 10px 10px;padding:17px 18px 13px;border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(230,231,232,.32));border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px rgba(255,255,255,.95),0 7px 20px rgba(65,68,72,.045)}
+.date-navigator-heading{margin-bottom:12px}
+.date-navigator-heading h3{color:#55595e}
+.date-navigator-heading p{color:#777c81}
+.date-nav-main{grid-template-columns:1.05fr .95fr;gap:20px}
+.date-nav-group-title{color:#686d72}
+.date-nav-controls{gap:7px}
+.date-nav-controls .select,.date-nav-controls .field{color:#555a5f;border-color:rgba(105,110,115,.2);background:rgba(255,255,255,.76);box-shadow:inset 0 1px rgba(255,255,255,.95),0 3px 8px rgba(50,53,56,.025)}
+.date-nav-controls .select:focus,.date-nav-controls .field:focus{border-color:rgba(85,90,95,.45);box-shadow:0 0 0 3px rgba(85,90,95,.08)}
+.date-nav-controls .date-nav-date{width:180px;max-width:180px;min-width:150px;flex:0 1 180px}
+.date-nav-controls .custom-select-host{flex:1 1 135px;max-width:190px}
+.date-nav-action{color:#555a5f;border-color:rgba(100,105,110,.22);background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(220,221,222,.62));box-shadow:0 4px 11px rgba(55,58,62,.045),inset 0 1px white}
+.date-nav-action:hover,.date-nav-unknown:hover{color:#3f4348;border-color:rgba(80,85,90,.32);box-shadow:0 6px 14px rgba(55,58,62,.08)}
+.date-nav-secondary{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(110,114,118,.14)}
+.year-range-controls{min-width:220px;max-width:430px;flex:1}
+.year-range-controls .date-nav-controls .select{max-width:180px;flex:1 1 140px}
+.date-range-separator{color:#8b8f93;font-size:10px}
+.date-nav-quick{gap:9px}
+.date-nav-unknown{color:#5f6469;border-color:rgba(100,105,110,.2);background:rgba(255,255,255,.6)}
+.date-range-details{margin-top:13px;border-top:1px solid rgba(110,114,118,.13);padding-top:10px}
+.date-range-details>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;color:#73787d;font-size:9px}
+.date-range-details>summary::-webkit-details-marker{display:none}
+.date-range-details>summary span{font-size:13px;color:#92969a}
+.date-range-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.date-range-field{display:flex;align-items:center;gap:7px;color:#686d72;font-size:9px}
+.date-range-field .field{width:165px;min-height:36px;border:1px solid rgba(105,110,115,.2);border-radius:9px;background:rgba(255,255,255,.72);color:#555a5f}
+.date-nav-status{color:#686e73}
+/* The custom calendar must match the same graphite/silver palette as the archive. */
+.date-nav-group:nth-child(2) .date-picker{flex:0 1 180px;max-width:180px;min-width:150px}
+.date-nav-group:nth-child(2) .date-picker>input.date-nav-date{width:100%;max-width:100%;min-width:0;flex:1 1 auto}
+.date-picker-trigger{border-color:rgba(95,100,105,.2);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(220,221,222,.62));color:#5e6469;box-shadow:0 4px 11px rgba(50,53,56,.05)}
+.date-picker-trigger:hover{background:rgba(255,255,255,.92);color:#444a4f}
+.date-picker-popup{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(232,233,234,.96));border-color:rgba(85,90,95,.18);box-shadow:0 20px 52px rgba(40,43,46,.17),inset 0 1px white;color:#555b60}
+.dp-nav{border-color:rgba(95,100,105,.18);background:rgba(255,255,255,.7);color:#555b60}
+.dp-select{border-color:rgba(95,100,105,.18);background:rgba(255,255,255,.74);color:#555b60}
+.dp-weekdays span{color:#747a80}
+.dp-day{color:#555b60}
+.dp-day:hover{background:rgba(95,100,105,.09);border-color:rgba(95,100,105,.17)}
+.dp-day.is-outside{color:#afb3b7}
+.dp-day.is-today{border-color:rgba(85,90,95,.45);color:#484e53}
+.dp-day.is-selected{background:linear-gradient(145deg,#777d82,#555b60);border-color:rgba(255,255,255,.88);color:#fff;box-shadow:0 4px 11px rgba(40,43,46,.16)}
+.dp-foot{border-top-color:rgba(95,100,105,.15)}
+.dp-foot button{color:#60666b}
+.dp-foot button:hover{color:#3f454a}
+.metric,.metric:nth-child(even),.metric:nth-child(3){background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(226,227,228,.56));border-color:rgba(255,255,255,.94)}
+/* Floating year island: pinned on the left edge while browsing the timeline. */
+.floating-year-island{position:fixed;left:5px;top:50%;transform:translateY(-50%);z-index:60;width:43px;max-height:min(62vh,560px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 4px 10px;border:1px solid rgba(255,255,255,.92);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(220,221,222,.48));box-shadow:0 12px 30px rgba(55,58,62,.11),inset 0 1px white;backdrop-filter:blur(22px) saturate(1.12);-webkit-backdrop-filter:blur(22px) saturate(1.12)}
+.floating-year-island[hidden]{display:none!important}
+.floating-year-caption{font-size:6px;letter-spacing:.16em;color:#8d9297;font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);padding:3px 0 5px}
+.floating-year-list{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(105,110,115,.28) transparent;padding:1px 0}
+.floating-year-list a{display:grid;place-items:center;width:33px;min-height:28px;border:1px solid transparent;border-radius:9px;text-decoration:none;font:8px var(--sans);font-variant-numeric:tabular-nums;color:#74797e;background:rgba(255,255,255,.24);transition:background .18s,color .18s,border-color .18s}
+.floating-year-list a:hover{background:rgba(85,90,95,.09);border-color:rgba(95,100,105,.18);color:#3f4449}
+.floating-year-list a.is-active{background:linear-gradient(145deg,rgba(95,100,105,.88),rgba(65,70,75,.82));border-color:rgba(255,255,255,.62);color:#fff;box-shadow:0 4px 10px rgba(50,53,56,.16)}
+.year-index{display:none!important}
+/* Compact archival index cards: date left, metadata center, thumbnail right. */
+.year-group{scroll-margin-top:24px;margin-bottom:17px}
+.year-label{gap:12px;margin:22px 0 13px;padding:4px 0 4px 10px;border-left:2px solid rgba(90,95,100,.42);color:#484d52;font-weight:600;font-size:21px}
+.year-label:before{content:none}
+.year-label small{font-size:8px;letter-spacing:.08em;color:#747a80;font-weight:500}
+.year-label:after{color:#656a70}
+.month-group{margin:0 0 21px 5px;padding:0 0 0 14px;border-left:1px solid rgba(105,110,115,.2)}
+.month-label{margin-bottom:11px;background:linear-gradient(120deg,rgba(255,255,255,.78),rgba(221,223,224,.42));border:1px solid rgba(255,255,255,.94);box-shadow:0 5px 14px rgba(60,63,66,.045),inset 0 1px white}
+.month-name{color:#555a5f}
+.month-label small{color:#73797f}
+.entry{grid-template-columns:68px minmax(0,1fr) 174px 34px;gap:12px;min-height:94px;padding:12px 13px 12px 12px;border-color:rgba(255,255,255,.94);background:linear-gradient(125deg,rgba(255,255,255,.88),rgba(231,232,233,.53));box-shadow:0 7px 18px rgba(55,58,62,.055),inset 0 1px white}
+.entry:nth-child(even){background:linear-gradient(125deg,rgba(230,231,232,.65),rgba(255,255,255,.77));border-color:rgba(255,255,255,.9)}
+.entry-date{padding:6px 10px 6px 3px;border-right:1px solid rgba(95,100,105,.15);border-radius:0;background:transparent;min-width:0}
+.entry-date .day{font-size:27px;color:#464b50;font-variant-numeric:tabular-nums}
+.entry-date .month{color:#747a80;font-size:8px;font-variant-numeric:tabular-nums}
+.entry-main{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.entry-heading{display:flex;align-items:baseline;gap:9px;min-width:0;flex-wrap:wrap}
+.entry-title{font-size:17px;line-height:1.35;color:#41464b;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-program{font-size:9px;color:#666c72;white-space:nowrap}
+.entry-secondary{display:flex;gap:7px;align-items:center;flex-wrap:wrap;min-width:0}
+.entry-song{font-size:9px;color:#62686e}
+.entry-links{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.entry-meta{gap:5px 7px;margin-top:1px}
+.entry-meta .chip,.entry .chips .chip{font-size:8px;color:#555b60;border-color:rgba(100,105,110,.2);background:rgba(255,255,255,.62)}
+.entry-meta .type-chip{background:rgba(255,255,255,.68);color:#50565b;border-color:rgba(100,105,110,.24)}
+/* Content type chips use restrained cool/warm neutrals, never saturated blue. */
+.entry-meta .type-chip[data-type="MV"]{background:rgba(216,225,232,.58);border-color:rgba(130,148,160,.26);color:#52616b}
+.entry-meta .type-chip[data-type="舞台"],.entry-meta .type-chip[data-type="直拍"],.entry-meta .type-chip[data-type="练习室"],.entry-meta .type-chip[data-type="Cover"]{background:rgba(226,222,232,.58);border-color:rgba(147,136,159,.24);color:#625c6b}
+.entry-meta .type-chip[data-type="Vlog"],.entry-meta .type-chip[data-type="幕后花絮"],.entry-meta .type-chip[data-type="直播"]{background:rgba(216,229,225,.58);border-color:rgba(126,153,144,.25);color:#536760}
+.entry-meta .type-chip[data-type="节目"],.entry-meta .type-chip[data-type="采访"],.entry-meta .type-chip[data-type="电台"],.entry-meta .type-chip[data-type="活动"]{background:rgba(232,226,216,.58);border-color:rgba(158,145,124,.24);color:#6b6257}
+.entry-meta .type-chip[data-type="Challenge"]{background:rgba(231,226,218,.58);border-color:rgba(153,143,127,.24);color:#665e53}
+.entry-meta .scope-chip{display:inline-flex;align-items:center;gap:5px;color:#5b6166;background:rgba(255,255,255,.58)}
+.entry-meta .scope-chip:before{content:"";width:5px;height:5px;border-radius:50%;background:#888e93;display:inline-block}
+.entry-meta .scope-chip[data-scope="个人"]:before{background:#777c82}
+.entry-meta .scope-chip[data-scope="团体"]:before{background:#a39a8c}
+.entry .chips{margin-top:1px;gap:4px}
+.entry .chip:not(.type-chip):not(.scope-chip):not(.format-chip){color:#62686e;background:rgba(255,255,255,.52);border-color:rgba(100,105,110,.18)}
+.participants-line{font-size:9px;color:#686e73;white-space:normal;line-height:1.45}
+.entry-thumbnails{grid-column:3;max-width:174px;justify-content:flex-end;gap:5px}
+.entry-thumb{flex-basis:54px;width:54px;height:42px;border-color:rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(224,226,227,.94),rgba(248,248,248,.92));box-shadow:0 4px 10px rgba(50,53,56,.08),inset 0 1px white}
+.entry-thumb-fallback{background:linear-gradient(135deg,rgba(224,226,227,.96),rgba(249,249,249,.94));color:#646a70}
+.entry-thumb-fallback small{color:#656b71}
+.entry-thumb-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#8c9196;background:linear-gradient(135deg,rgba(226,228,229,.9),rgba(249,249,249,.88));border:1px solid rgba(255,255,255,.96)}
+.placeholder-fox{font:16px var(--serif);line-height:1;color:#858b90;text-shadow:0 1px white}
+.placeholder-note{font-size:5px;letter-spacing:.13em;color:#858b90}
+.placeholder-music{position:absolute;right:5px;top:3px;font:10px var(--serif);color:rgba(105,112,118,.35)}
+.entry-actions{grid-column:4;position:relative;z-index:2;display:flex;align-self:center;justify-content:center;opacity:.68;padding:0}
+.entry-actions .icon-btn{min-width:29px;min-height:29px;padding:4px 5px;border-color:rgba(95,100,105,.2);background:rgba(255,255,255,.68);color:#555b60}
+.entry:hover .entry-actions,.entry:focus-within .entry-actions{opacity:1}
+/* Improve secondary-text legibility and stable numeral alignment. */
+.metric-en{color:#73787d}
+.metric .num{color:#4b5055;font-variant-numeric:tabular-nums}
+.metric .label{color:#686e73;letter-spacing:.02em}
+.metric-time-span .num{font-size:27px;letter-spacing:-.025em;white-space:nowrap}
+.month-label small,.year-label small,.entry-date .day,.metric .num{font-variant-numeric:tabular-nums}
+.entry-sub,.participants-line,.date-nav-disclosure-note{color:#6c7278}
+.glass:after{opacity:.34}
+body[data-theme="dark"] .date-picker-trigger{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#d0d5d9}
+body[data-theme="dark"] .date-picker-popup{background:linear-gradient(145deg,rgba(48,51,54,.98),rgba(31,34,37,.98));border-color:rgba(255,255,255,.15);color:#e0e3e5;box-shadow:0 20px 52px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06)}
+body[data-theme="dark"] .dp-nav,body[data-theme="dark"] .dp-select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#e0e3e5}
+body[data-theme="dark"] .dp-weekdays span{color:#aeb5bb}
+body[data-theme="dark"] .dp-day{color:#e0e3e5}
+body[data-theme="dark"] .dp-day:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)}
+body[data-theme="dark"] .dp-day.is-outside{color:#777f85}
+body[data-theme="dark"] .dp-day.is-today{border-color:rgba(220,225,230,.48);color:#f1f3f4}
+body[data-theme="dark"] .dp-day.is-selected{background:linear-gradient(145deg,#92999f,#666d73);color:#fff}
+body[data-theme="dark"] .dp-foot{border-top-color:rgba(255,255,255,.14)}
+body[data-theme="dark"] .dp-foot button{color:#c0c6cb}
+body[data-theme="dark"] .metric,body[data-theme="dark"] .metric:nth-child(even),body[data-theme="dark"] .metric:nth-child(3){background:linear-gradient(135deg,rgba(48,51,54,.92),rgba(31,34,37,.82));border-color:rgba(255,255,255,.12)}
+body[data-theme="dark"] .floating-year-island{background:linear-gradient(145deg,rgba(44,47,50,.9),rgba(29,32,35,.86));border-color:rgba(235,237,239,.16);box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)}
+body[data-theme="dark"] .floating-year-caption{color:#aab0b5}
+body[data-theme="dark"] .floating-year-list a{color:#c2c7cb;background:rgba(255,255,255,.04)}
+body[data-theme="dark"] .floating-year-list a.is-active{background:linear-gradient(145deg,#92989e,#62696f);color:#fff}
+body[data-theme="dark"] .date-nav-disclosure{background:rgba(34,37,40,.58);border-color:rgba(255,255,255,.12)}
+body[data-theme="dark"] .date-nav-disclosure-summary strong,body[data-theme="dark"] .date-nav-disclosure-note,body[data-theme="dark"] .date-nav-disclosure-kicker{color:#c1c6ca}
+body[data-theme="dark"] .date-navigator{background:linear-gradient(135deg,rgba(42,45,48,.88),rgba(28,31,34,.78));border-color:rgba(255,255,255,.14)}
+body[data-theme="dark"] .date-nav-controls .select,body[data-theme="dark"] .date-nav-controls .field,body[data-theme="dark"] .date-range-field .field{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#e0e3e5}
+body[data-theme="dark"] .date-nav-action,body[data-theme="dark"] .date-nav-unknown{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);color:#d9dde0}
+body[data-theme="dark"] .year-label{color:#e0e3e5;border-left-color:rgba(210,215,219,.38)}
+body[data-theme="dark"] .year-label small,body[data-theme="dark"] .month-label small{color:#aeb5bb}
+body[data-theme="dark"] .month-label{background:linear-gradient(120deg,rgba(53,57,61,.9),rgba(34,38,41,.8));border-color:rgba(255,255,255,.12)}
+body[data-theme="dark"] .month-name{color:#d6dade}
+body[data-theme="dark"] .entry,body[data-theme="dark"] .entry:nth-child(even){background:linear-gradient(125deg,rgba(49,53,57,.92),rgba(34,38,42,.9));border-color:rgba(255,255,255,.12)}
+body[data-theme="dark"] .entry-title,body[data-theme="dark"] .entry-date .day{color:#e2e5e7}
+body[data-theme="dark"] .entry-date .month,body[data-theme="dark"] .entry-sub,body[data-theme="dark"] .participants-line{color:#b7bec4}
+body[data-theme="dark"] .entry-meta .chip,body[data-theme="dark"] .entry .chips .chip{color:#d0d5d9;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)}
+body[data-theme="dark"] .entry-thumb-placeholder{background:linear-gradient(135deg,rgba(57,62,67,.95),rgba(37,41,45,.94));border-color:rgba(255,255,255,.13)}
+body[data-theme="dark"] .placeholder-fox,body[data-theme="dark"] .placeholder-note{color:#bdc3c8}
+@media(max-width:1100px){.floating-year-island{left:3px;width:38px}.floating-year-list a{width:29px}.entry{grid-template-columns:62px minmax(0,1fr) 132px 32px;gap:9px}.entry-thumbnails{max-width:132px}.entry-thumb{flex-basis:54px;width:54px}.date-nav-main{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:minmax(190px,1.5fr) minmax(120px,.8fr) minmax(120px,.8fr) auto auto}}
+@media(max-width:850px){.floating-year-island{display:none!important}.year-index{display:flex!important;position:sticky;top:7px;z-index:35;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin:5px 0 12px;padding:8px;border:1px solid rgba(255,255,255,.9);border-radius:13px;background:rgba(247,247,247,.82);backdrop-filter:blur(18px);scrollbar-width:none}.year-index::-webkit-scrollbar{display:none}.year-index a{flex:0 0 auto;background:rgba(255,255,255,.65);color:#555b60;border-color:rgba(95,100,105,.17)}.entry{grid-template-columns:56px minmax(0,1fr) 112px 30px}.entry-thumbnails{max-width:112px}.entry-thumb{flex-basis:49px;width:49px;height:39px}.date-nav-main{grid-template-columns:1fr}.date-nav-secondary{align-items:flex-start;flex-direction:column}.year-range-controls{max-width:100%;width:100%}}
+@media(max-width:600px){.date-nav-group:nth-child(2) .date-picker{flex:1 1 100%;max-width:100%;min-width:0}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search-wrap{grid-column:1/-1}.toolbar .scope-filter{grid-column:1/-1}.toolbar .clear-filters{grid-column:2}.entry{grid-template-columns:46px minmax(0,1fr) 60px 27px;gap:6px;padding:10px 7px;min-height:88px}.entry-date{padding-right:5px}.entry-date .day{font-size:21px}.entry-date .month{font-size:6px;letter-spacing:.04em}.entry-title{font-size:14px}.entry-secondary{gap:4px}.entry-meta .chip,.entry .chips .chip{font-size:7px;padding:2px 6px}.entry-links .source-chip{padding:3px 5px;font-size:7px}.entry-thumbnails{max-width:60px;overflow:hidden}.entry-thumb{flex-basis:55px;width:55px;height:42px}.entry-thumb:nth-child(n+2){display:none}.entry-actions{display:flex;flex-direction:column;gap:3px}.entry-actions .icon-btn{min-width:25px;min-height:25px;font-size:9px}.metric-time-span .num{font-size:19px}.date-nav-disclosure-summary{gap:8px;padding:9px 11px}.date-nav-disclosure-note{display:none}.date-navigator{margin:0 5px 7px;padding:13px 11px}.date-nav-controls .date-nav-date{flex:1 1 150px;width:100%;max-width:100%}.date-nav-controls .custom-select-host{max-width:none}.date-range-controls{align-items:stretch;flex-direction:column}.date-range-field .field{width:100%}}
+
 </style>
 </head>
 <body>
@@ -751,10 +923,10 @@ body[data-theme="dark"] .archive-disclaimer{background:rgba(255,255,255,.045);bo
  </main>
  <main id="timelineView" hidden>
   <section class="metrics" aria-label="档案统计">
-   <div class="metric glass"><div class="metric-top"><span class="metric-en">ARCHIVED ENTRIES</span><span class="metric-mark">✧</span></div><div class="num" id="totalCount" aria-live="polite">0</div><div class="label">已收录记录</div></div>
-   <div class="metric glass"><div class="metric-top"><span class="metric-en">ACTIVE YEARS</span><span class="metric-mark">◷</span></div><div class="num" id="yearCount">0</div><div class="label">涉及年份</div></div>
-   <div class="metric glass"><div class="metric-top"><span class="metric-en">CONTENT TYPES</span><span class="metric-mark">♫</span></div><div class="num" id="typeCount">0</div><div class="label">已收录类型</div></div>
-   <div class="metric glass"><div class="metric-top"><span class="metric-en">GROUP ENTRIES</span><span class="metric-mark">✦</span></div><div class="num" id="groupCount">0</div><div class="label">团体记录</div></div>
+   <div class="metric glass"><div class="metric-top"><span class="metric-en">ARCHIVE TOTAL</span><span class="metric-mark">✧</span></div><div class="num" id="totalCount" aria-live="polite">0</div><div class="label">档案总量</div></div>
+   <div class="metric glass metric-time-span"><div class="metric-top"><span class="metric-en">TIME SPAN</span><span class="metric-mark">◷</span></div><div class="num" id="yearCount">—</div><div class="label">时间跨度 · 按最早与最近收录日期计算</div></div>
+   <div class="metric glass"><div class="metric-top"><span class="metric-en">GROUP RECORDS</span><span class="metric-mark">✦</span></div><div class="num" id="groupCount">0</div><div class="label">团体记录</div></div>
+   <div class="metric glass"><div class="metric-top"><span class="metric-en">PERSONAL RECORDS</span><span class="metric-mark">◌</span></div><div class="num" id="personalCount">0</div><div class="label">个人记录</div></div>
   </section>
 
   <section class="archive-panel glass">
@@ -772,27 +944,36 @@ body[data-theme="dark"] .archive-disclaimer{background:rgba(255,255,255,.045);bo
     <div class="search-wrap"><input id="search" class="field" type="search" placeholder="搜索节目、歌曲、人员、标签……" aria-label="搜索记录"><span class="search-hint">⌕</span></div>
     <select id="typeFilter" class="select" aria-label="按内容类型筛选"><option value="">全部类型</option></select>
     <select id="tagFilter" class="select" aria-label="按标签筛选"><option value="">全部标签</option></select>
-    <select id="yearFromFilter" class="select" aria-label="起始年份"><option value="">起始年份</option></select>
-    <select id="yearToFilter" class="select" aria-label="结束年份"><option value="">结束年份</option></select>
     <select id="sortFilter" class="select" aria-label="排序方式"><option value="desc">时间倒序</option><option value="asc">时间正序</option></select>
     <label class="link-only"><input id="onlyLinks" type="checkbox"><span>只看有外链</span></label>
     <button class="btn dark" id="addBtn" hidden>＋ 新增记录</button>
     <div class="scope-filter" role="group" aria-label="个人或团体筛选"><span>归属</span><button type="button" class="scope-choice active" data-scope-filter="">全部</button><button type="button" class="scope-choice" data-scope-filter="个人">个人</button><button type="button" class="scope-choice" data-scope-filter="团体">团体</button></div>
     <button class="clear-filters" id="clearFilters" type="button">清除筛选 ↺</button>
    </div>
-   <section class="date-navigator glass" aria-label="日期定位">
-    <div class="date-navigator-heading"><div><span class="date-nav-eyebrow">DATE NAVIGATION</span><h3>日期定位</h3><p>按年份、月份或具体日期快速跳转，也可以筛选一段时间内的档案。</p></div><span class="date-nav-mark" aria-hidden="true">◷</span></div>
-    <div class="date-nav-main">
-     <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpYear">快速定位月份</label><div class="date-nav-controls"><select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select><select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select><button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位月份 ↗</button></div></div>
-     <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpExact">精确日期</label><div class="date-nav-controls"><input class="field date-nav-date" id="dateJumpExact" type="date" aria-label="选择具体日期"><button class="btn date-nav-action" id="jumpExactDateBtn" type="button">查找日期 ↗</button></div></div>
-    </div>
-    <div class="date-nav-divider"></div>
-    <div class="date-nav-bottom">
-     <div class="date-range-group"><span class="date-nav-group-title">日期范围筛选</span><div class="date-nav-controls"><label class="date-range-field"><span>从</span><input class="field" id="dateRangeFrom" type="date" aria-label="开始日期"></label><label class="date-range-field"><span>至</span><input class="field" id="dateRangeTo" type="date" aria-label="结束日期"></label><button class="btn date-nav-action" id="applyDateRangeBtn" type="button">筛选范围</button></div></div>
-     <div class="date-nav-quick"><button class="btn ghost date-nav-unknown" id="unknownDateJumpBtn" type="button">未知日期 <span>↗</span></button><button class="text-btn" id="clearDateNavBtn" type="button">清除日期筛选</button></div>
-    </div>
-    <div class="date-nav-status" id="dateNavStatus" role="status" aria-live="polite"></div>
-   </section>
+   <details class="date-nav-disclosure" id="dateNavDetails">
+    <summary class="date-nav-disclosure-summary">
+     <span class="date-nav-disclosure-kicker">DATE NAVIGATION</span>
+     <strong>高级日期筛选</strong>
+     <span class="date-nav-disclosure-note">年份范围、月份定位、精确日期与未知日期</span>
+     <span class="date-nav-disclosure-arrow" aria-hidden="true">＋</span>
+    </summary>
+    <section class="date-navigator glass" aria-label="日期定位">
+     <div class="date-navigator-heading"><div><span class="date-nav-eyebrow">DATE NAVIGATION</span><h3>日期定位</h3><p>常用年份导航已固定在时间线侧边；更多日期选项可在此展开。</p></div><span class="date-nav-mark" aria-hidden="true">◷</span></div>
+     <div class="date-nav-main">
+      <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpYear">快速定位月份</label><div class="date-nav-controls"><select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select><select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select><button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位月份 ↗</button></div></div>
+      <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpExact">精确日期</label><div class="date-nav-controls"><input class="field date-nav-date" id="dateJumpExact" type="date" aria-label="选择具体日期"><button class="btn date-nav-action" id="jumpExactDateBtn" type="button">查找日期 ↗</button></div></div>
+     </div>
+     <div class="date-nav-secondary">
+      <div class="date-nav-group year-range-controls"><span class="date-nav-group-title">年份范围</span><div class="date-nav-controls"><select id="yearFromFilter" class="select" aria-label="起始年份"><option value="">起始年份</option></select><span class="date-range-separator">至</span><select id="yearToFilter" class="select" aria-label="结束年份"><option value="">结束年份</option></select></div></div>
+      <div class="date-nav-quick"><button class="btn ghost date-nav-unknown" id="unknownDateJumpBtn" type="button">未知日期 <span>↗</span></button><button class="text-btn" id="clearDateNavBtn" type="button">清除日期筛选</button></div>
+     </div>
+     <details class="date-range-details">
+      <summary>日期范围（可选）<span>＋</span></summary>
+      <div class="date-range-controls"><label class="date-range-field"><span>从</span><input class="field" id="dateRangeFrom" type="date" aria-label="开始日期"></label><label class="date-range-field"><span>至</span><input class="field" id="dateRangeTo" type="date" aria-label="结束日期"></label><button class="btn date-nav-action" id="applyDateRangeBtn" type="button">应用范围</button></div>
+     </details>
+     <div class="date-nav-status" id="dateNavStatus" role="status" aria-live="polite"></div>
+    </section>
+   </details>
    <div class="import-status" id="importStatus" role="status" aria-live="polite" hidden></div>
    <div class="timeline-titlebar"><h3>Collected by year</h3><div class="timeline-controls"><span id="filteredCount" role="status" aria-live="polite">CHRONOLOGICAL INDEX&nbsp; ✧</span><button class="text-btn" id="toggleYearsBtn" type="button">全部收起</button></div></div>
    <div class="year-index" id="yearIndex" aria-label="年份快速导航"></div>
@@ -803,6 +984,10 @@ body[data-theme="dark"] .archive-disclaimer{background:rgba(255,255,255,.045);bo
  </main>
 
 
+ <aside class="floating-year-island" id="floatingYearIsland" aria-label="年份快速导航" hidden>
+  <span class="floating-year-caption">YEAR</span>
+  <nav class="floating-year-list" id="floatingYearNavList" aria-label="跳转到年份"></nav>
+ </aside>
  <footer class="footer"><span>YUDIDOTHÈQUE · ALL FOR UJI</span><span id="storageStatus">THE UJI ARCHIVE&nbsp; · &nbsp;0102</span></footer>
 </div>
 <button class="back-to-top" id="backToTopBtn" type="button" aria-label="回到顶部" title="回到顶部">↑<span>回到顶部</span></button>
@@ -1079,19 +1264,43 @@ let urlFiltersInitialized=false;function restoreUrlFilters(){const u=new URL(loc
 function syncFilterUrl(){const u=new URL(location.href),p=u.searchParams;const fields=[['q',$('search').value.trim()],['type',$('typeFilter').value],['tag',$('tagFilter').value],['scope',activeScope],['year',$('yearFromFilter').value||$('yearToFilter').value],['from',activeDateFrom],['to',activeDateTo]];fields.forEach(([k,v])=>{if(v)p.set(k,v);else p.delete(k)});history.replaceState(history.state,'',u.pathname+(p.toString()?'?'+p.toString():'')+u.hash)}
 
 function updateStats(){
- const dated=entries.filter(e=>validDate(e.date));const yrs=[...new Set(dated.map(e=>e.date.slice(0,4)))];
- $('totalCount').textContent=entries.length;$('yearCount').textContent=yrs.length;$('typeCount').textContent=new Set(entries.map(e=>e.type).filter(Boolean)).size;$('groupCount').textContent=entries.filter(e=>e.scope==='团体').length;
- const yearSelects=['yearFromFilter','yearToFilter'];const prev=yearSelects.map(id=>$(id).value);const years=[...new Set(dated.map(e=>e.date.slice(0,4)))].sort().reverse();
- yearSelects.forEach((id,i)=>{$(id).innerHTML=(i===0?'<option value="">起始年份</option>':'<option value="">结束年份</option>')+years.map(y=>`<option value="${y}">${y}</option>`).join('');if(years.includes(prev[i]))$(id).value=prev[i]});
+ const dated=entries.filter(e=>validDate(e.date));const years=dated.map(e=>e.date.slice(0,4)).sort();
+ const span=years.length?(years[0]===years[years.length-1]?years[0]:`${years[0]}—${years[years.length-1]}`):'—';
+ $('totalCount').textContent=entries.length;
+ $('yearCount').textContent=span;
+ $('groupCount').textContent=entries.filter(e=>String(e.scope||'').trim()==='团体').length;
+ $('personalCount').textContent=entries.filter(e=>String(e.scope||'').trim()==='个人').length;
+ const yearSelects=['yearFromFilter','yearToFilter'];const prev=yearSelects.map(id=>$(id)?.value||'');const uniqueYears=[...new Set(dated.map(e=>e.date.slice(0,4)))].sort().reverse();
+ yearSelects.forEach((id,i)=>{const select=$(id);if(!select)return;select.innerHTML=(i===0?'<option value="">起始年份</option>':'<option value="">结束年份</option>')+uniqueYears.map(y=>`<option value="${y}">${y}</option>`).join('');if(uniqueYears.includes(prev[i]))select.value=prev[i]});
  const tagPrev=$('tagFilter').value;const allTags=[...new Set(entries.flatMap(e=>parseTags(e.tags)))].sort((a,b)=>a.localeCompare(b,'zh-CN'));$('tagFilter').innerHTML='<option value="">全部标签</option>'+allTags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(allTags.includes(tagPrev))$('tagFilter').value=tagPrev;
 }
 function highlight(text,q){const raw=String(text??'');if(!q)return esc(raw);const lower=raw.toLocaleLowerCase(),needle=q.toLocaleLowerCase();let out='',i=0,pos=0;while((pos=lower.indexOf(needle,i))!==-1){out+=esc(raw.slice(i,pos))+'<mark class="search-hit">'+esc(raw.slice(pos,pos+q.length))+'</mark>';i=pos+q.length}return out+esc(raw.slice(i))}
 let openYearIds=[];
 function persistOpenYearIds(ids){openYearIds=[...new Set(ids)];try{localStorage.setItem(YEAR_EXPANSION_KEY,JSON.stringify(openYearIds))}catch{}}
 function updateToggleYearsLabel(){const groups=[...document.querySelectorAll('#timeline .year-group')];const allOpen=groups.length>0&&groups.every(group=>group.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开'}
+function yearAnchorId(year){return `year-${String(year).replace(/[^\w\u4e00-\u9fff-]/g,'-')}`}
+function updateFloatingYearIsland(years=[]){
+ const island=$('floatingYearIsland'),list=$('floatingYearNavList');if(!island||!list)return;
+ list.innerHTML=years.map(y=>`<a href="#${esc(yearAnchorId(y))}" data-year-jump="${esc(y)}" title="跳转到 ${esc(y)}" aria-label="跳转到 ${esc(y)}">${y==='未知日期'?'未知':esc(y)}</a>`).join('');
+ island.hidden=currentView!=='timeline'||!years.length;
+ if(!island.hidden)updateFloatingYearActive();
+}
+function updateFloatingYearActive(){
+ const island=$('floatingYearIsland');if(!island||island.hidden)return;
+ const groups=[...document.querySelectorAll('#timeline .year-group')];if(!groups.length)return;
+ const line=window.innerHeight*.30;let current=groups[0];
+ for(const group of groups){const r=group.getBoundingClientRect();if(r.top<=line&&r.bottom>line){current=group;break}if(r.top>line){current=group;break}}
+ const activeYear=current?.dataset.year||'';
+ island.querySelectorAll('[data-year-jump]').forEach(a=>{const active=a.dataset.yearJump===activeYear;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+let floatingYearScrollQueued=false;
+window.addEventListener('scroll',()=>{if(floatingYearScrollQueued)return;floatingYearScrollQueued=true;requestAnimationFrame(()=>{floatingYearScrollQueued=false;updateFloatingYearActive()})},{passive:true});
+function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'});updateFloatingYearActive()})}
+$('floatingYearIsland').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(link){e.preventDefault();jumpToYearFromLink(link)}});
+
 function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
 function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0]}
-function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
+function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
 function flashDateTarget(element){if(!element)return;element.classList.remove('date-nav-highlight');void element.offsetWidth;element.classList.add('date-nav-highlight');setTimeout(()=>element.classList.remove('date-nav-highlight'),1500)}
 function scrollToDateTarget(element,message){if(!element){dateNavStatus(message||'没有找到对应的时间线位置。','warning');return}const yearGroup=element.closest('.year-group');if(yearGroup){yearGroup.open=true;populateYearGroup(yearGroup);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id))}requestAnimationFrame(()=>requestAnimationFrame(()=>{element.scrollIntoView({behavior:'smooth',block:'start'});flashDateTarget(element);dateNavStatus(message||'已定位到对应时间段。','success')}))}
 function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const group=$(`year-${year}`);if(group){group.open=true;populateYearGroup(group)}const target=$(`month-${year}-${month}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
@@ -1101,7 +1310,7 @@ $('jumpMonthBtn').addEventListener('click',()=>jumpToMonth($('dateJumpYear').val
 $('jumpExactDateBtn').addEventListener('click',()=>jumpToExactDate($('dateJumpExact').value));
 $('dateJumpExact').addEventListener('change',()=>{if($('dateJumpExact').value){$('dateJumpYear').value=$('dateJumpExact').value.slice(0,4);$('dateJumpMonth').value=$('dateJumpExact').value.slice(5,7)}});
 $('applyDateRangeBtn').addEventListener('click',()=>{const from=$('dateRangeFrom').value,to=$('dateRangeTo').value;if(!from&&!to){dateNavStatus('请选择开始日期或结束日期。','warning');return}if(from&&to&&from>to){dateNavStatus('开始日期不能晚于结束日期。','warning');return}activeDateFrom=from;activeDateTo=to;syncFilterUrl();render();const count=filtered().length;dateNavStatus(`已筛选 ${from||'不限'} 至 ${to||'不限'}，共 ${count} 条记录。`,'success');$('timeline').scrollIntoView({behavior:'smooth',block:'start'})});
-$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';syncFilterUrl();render();dateNavStatus('已清除日期范围筛选。','success')});
+$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';$('yearFromFilter').value='';$('yearToFilter').value='';syncFilterUrl();render();dateNavStatus('已清除日期筛选。','success')});
 $('unknownDateJumpBtn').addEventListener('click',jumpToUnknownDates);
 function checkDuplicateInput(input){const row=input?.closest?.('.video-link-item');if(!row)return;const warning=row.querySelector('.duplicate-warning');if(!warning)return;const key=canonicalLinkKey(input.value);if(!key){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const editingId=$('entryId').value;let existingMatch=null;for(const entry of entries){if(String(entry.id)===String(editingId))continue;for(const video of getVideoItems(entry)){for(const [kind,url] of [['视频来源',video.source],['中字链接',video.translationUrl]]){if(canonicalLinkKey(url)===key){existingMatch={entry,kind};break}}if(existingMatch)break}if(existingMatch)break}let formMatch=null;const allInputs=[...document.querySelectorAll('.video-link-item .video-source,.video-link-item .video-translation')];for(const other of allInputs){if(other===input)continue;if(canonicalLinkKey(other.value)===key){const otherRow=other.closest('.video-link-item');formMatch={index:Math.max(1,[...document.querySelectorAll('.video-link-item')].indexOf(otherRow)+1),kind:other.classList.contains('video-source')?'视频来源':'中字链接'};break}}if(!existingMatch&&!formMatch){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const messages=[];if(existingMatch)messages.push(`此链接已收录于「${existingMatch.entry.title||existingMatch.entry.program||'未命名记录'}」（${existingMatch.entry.date||'未知日期'}，已有${existingMatch.kind}）`);if(formMatch)messages.push(`当前表单第 ${formMatch.index} 条的${formMatch.kind}也使用了相同链接`);warning.textContent='⚠ 检测到重复链接：'+messages.join('；')+'。建议先检查已有档案。';warning.hidden=false;row.classList.add('has-duplicate')}
 let yearRenderData=new Map();
@@ -1114,17 +1323,17 @@ function populateYearGroup(group){if(!group||group.dataset.rendered==='1')return
 function render(){
  updateStats();if(!urlFiltersInitialized&&(cloudConnected||!SUPABASE_ENABLED)){restoreUrlFilters();urlFiltersInitialized=true}refreshDateNavigatorYears();refreshAllCustomSelects();updateStorageStatus();const root=$('timeline');
  const existingGroups=[...root.querySelectorAll('.year-group')];if(existingGroups.length)persistOpenYearIds(existingGroups.filter(group=>group.open).map(group=>group.id));
- if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError){$('filteredCount').textContent='正在加载档案…';root.innerHTML=`<div class="loading-state" role="status" aria-live="polite"><p class="loading-title">正在整理 Yudidothèque 的档案……</p><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;$('yearIndex').innerHTML='';updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
- if(SUPABASE_ENABLED&&cloudError&&!cloudConnected){$('filteredCount').textContent='档案暂时无法加载';root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>档案暂时无法加载</h3><p>云端连接出现问题，请检查网络后重试。</p><p class="empty-state-note">${esc(cloudError)}</p><button class="btn dark" id="retryCloudLoad" type="button">重新连接 ↻</button></div>`;$('retryCloudLoad').onclick=loadCloudEntries;$('yearIndex').innerHTML='';updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
+ if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError){$('filteredCount').textContent='正在加载档案…';root.innerHTML=`<div class="loading-state" role="status" aria-live="polite"><p class="loading-title">正在整理 Yudidothèque 的档案……</p><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;$('yearIndex').innerHTML='';updateFloatingYearIsland([]);updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
+ if(SUPABASE_ENABLED&&cloudError&&!cloudConnected){$('filteredCount').textContent='档案暂时无法加载';root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>档案暂时无法加载</h3><p>云端连接出现问题，请检查网络后重试。</p><p class="empty-state-note">${esc(cloudError)}</p><button class="btn dark" id="retryCloudLoad" type="button">重新连接 ↻</button></div>`;$('retryCloudLoad').onclick=loadCloudEntries;$('yearIndex').innerHTML='';updateFloatingYearIsland([]);updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
  const list=filtered();$('filteredCount').textContent=`${list.length} 条匹配记录 · CHRONOLOGICAL INDEX ✧`;const years=[...new Set(list.map(yearOf))].sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)});
- $('yearIndex').innerHTML=years.map(y=>`<a href="#year-${esc(y.replace(/[^\w\u4e00-\u9fff-]/g,'-'))}" data-year-jump="${esc(y)}">${esc(y)}</a>`).join('');
- if(!list.length){const fresh=!entries.length;root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>${fresh?'The archive is waiting for its first entry':'没有找到匹配的记录'}</h3><p>${fresh?'从一场舞台、一首歌，或一段珍贵的影像开始。':'试试更换关键词或筛选条件，也可以清除筛选后重新浏览。'}</p>${fresh?'<p class="empty-state-note">目前尚无已收录记录 · 统计数据将在添加真实记录后更新</p>':'<button class="btn ghost" id="emptyClear">清除筛选条件</button>'}<br>${canManageArchive()?`<button class="btn dark" id="emptyAdd">＋ ${fresh?'添加第一条记录':'新增记录'}</button>`:''}</div>`;if($('emptyAdd'))$('emptyAdd').onclick=openNew;if($('emptyClear'))$('emptyClear').onclick=clearFilters;updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
+ const yearNavHtml=years.map(y=>`<a href="#${esc(yearAnchorId(y))}" data-year-jump="${esc(y)}">${esc(y)}</a>`).join('');$('yearIndex').innerHTML=yearNavHtml;updateFloatingYearIsland(years);
+ if(!list.length){updateFloatingYearIsland([]);const fresh=!entries.length;root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>${fresh?'The archive is waiting for its first entry':'没有找到匹配的记录'}</h3><p>${fresh?'从一场舞台、一首歌，或一段珍贵的影像开始。':'试试更换关键词或筛选条件，也可以清除筛选后重新浏览。'}</p>${fresh?'<p class="empty-state-note">目前尚无已收录记录 · 统计数据将在添加真实记录后更新</p>':'<button class="btn ghost" id="emptyClear">清除筛选条件</button>'}<br>${canManageArchive()?`<button class="btn dark" id="emptyAdd">＋ ${fresh?'添加第一条记录':'新增记录'}</button>`:''}</div>`;if($('emptyAdd'))$('emptyAdd').onclick=openNew;if($('emptyClear'))$('emptyClear').onclick=clearFilters;updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
  const groups={};list.forEach(e=>{const year=yearOf(e),month=validDate(e.date)?e.date.slice(5,7):'unknown';if(!groups[year])groups[year]={entries:[],months:{}};groups[year].entries.push(e);if(!groups[year].months[month])groups[year].months[month]=[];groups[year].months[month].push(e)});
  yearRenderData=new Map(Object.entries(groups));
- root.innerHTML=Object.keys(groups).sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)}).map(y=>{const anchor=`year-${y.replace(/[^\w\u4e00-\u9fff-]/g,'-')}`;const opened=openYearIds.includes(anchor);const label=y==='未知日期'?'未知日期':y;return `<details class="year-group${y==='未知日期'?' unknown-date-group':''}" id="${esc(anchor)}" data-year="${esc(y)}"${opened?' open':''}><summary class="year-label"><span>${esc(label)}</span><small>${groups[y].entries.length} ENTRIES · 条记录</small></summary><div class="year-months"></div></details>`}).join('');
- root.querySelectorAll('.year-group').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)populateYearGroup(group);setTimeout(()=>{persistOpenYearIds([...root.querySelectorAll('.year-group[open]')].map(g=>g.id));updateToggleYearsLabel()},0)}));root.querySelectorAll('.year-group[open]').forEach(populateYearGroup);updateToggleYearsLabel();restoreScrollAfterInitialRender();
+ root.innerHTML=Object.keys(groups).sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)}).map(y=>{const anchor=yearAnchorId(y);const opened=openYearIds.includes(anchor);const label=y==='未知日期'?'未知日期':y;return `<details class="year-group${y==='未知日期'?' unknown-date-group':''}" id="${esc(anchor)}" data-year="${esc(y)}"${opened?' open':''}><summary class="year-label"><span>${esc(label)}</span><small>${groups[y].entries.length} 条记录</small></summary><div class="year-months"></div></details>`}).join('');
+ root.querySelectorAll('.year-group').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)populateYearGroup(group);setTimeout(()=>{persistOpenYearIds([...root.querySelectorAll('.year-group[open]')].map(g=>g.id));updateToggleYearsLabel()},0)}));root.querySelectorAll('.year-group[open]').forEach(populateYearGroup);updateToggleYearsLabel();requestAnimationFrame(updateFloatingYearActive);restoreScrollAfterInitialRender();
 }
-$('yearIndex').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(!link)return;e.preventDefault();const y=link.dataset.yearJump,group=$(`year-${y.replace(/[^\w\u4e00-\u9fff-]/g,'-')}`);if(group){group.open=true;populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));group.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('yearIndex').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(link){e.preventDefault();jumpToYearFromLink(link)}});
 function safeHttpUrl(value){
  try{const u=new URL(String(value||'').trim());return (u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch{return ''}
 }
@@ -1157,7 +1366,7 @@ function renderEntryThumbnails(e){
   const thumbnail=youtubeId?`https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/mqdefault.jpg`:'';
   return {url,info,thumbnail,subtitle:!!translation,index};
  }).filter(Boolean);
- if(!items.length)return '';
+ if(!items.length)return `<div class="entry-thumbnails entry-thumbnails-empty" aria-label="暂无视频缩略图"><div class="entry-thumb entry-thumb-placeholder" aria-hidden="true"><span class="placeholder-fox">✧</span><span class="placeholder-note">YUDI ARCHIVE</span><span class="placeholder-music">♫</span></div></div>`;
  const visible=items.slice(0,3);
  const thumbs=visible.map(item=>`<a class="entry-thumb" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
   <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small></span>
@@ -1173,12 +1382,12 @@ function card(e){
  const videoLinks=getVideoItems(e).flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(getVideoItems(e).length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
  const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
  const thumbnails=renderEntryThumbnails(e);
- return `<article class="entry${thumbnails?'':' entry-no-thumbs'}" data-entry-date="${esc(e.date||'')}">
+ return `<article class="entry" data-entry-date="${esc(e.date||'')}">
   <div class="entry-date"><div class="day">${d.day}</div><div class="month">${d.month}</div></div>
   <div class="entry-main">
    <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
    <div class="entry-secondary">${e.song?`<span class="entry-song">♫ ${highlight(e.song,q)}</span>`:''}${videoLinks?`<span class="entry-links">${videoLinks}</span>`:''}</div>
-   <div class="entry-meta"><span class="chip type-chip">${highlight(e.type||'未分类',q)}</span>${e.typeDetail?`<span class="chip format-chip">${highlight(e.typeDetail,q)}</span>`:''}<span class="chip scope-chip">${highlight(e.scope||'未注明',q)}</span>${e.format?`<span class="chip format-chip">${highlight(e.format,q)}</span>`:''}</div>
+   <div class="entry-meta"><span class="chip type-chip" data-type="${esc(e.type||'未分类')}">${highlight(e.type||'未分类',q)}</span>${e.typeDetail?`<span class="chip format-chip">${highlight(e.typeDetail,q)}</span>`:''}<span class="chip scope-chip" data-scope="${esc(e.scope||'未注明')}">${highlight(e.scope||'未注明',q)}</span>${e.format?`<span class="chip format-chip">${highlight(e.format,q)}</span>`:''}</div>
    ${tags.length?`<div class="chips">${tagHtml}</div>`:''}
    ${e.participants?`<div class="entry-sub participants-line">相关人员 · ${highlight(e.participants,q)}</div>`:''}
   </div>
@@ -1339,7 +1548,7 @@ let viewScrolls={timeline:0,about:0},currentView='about',initialScrollRestored=f
 try{const saved=JSON.parse(sessionStorage.getItem(VIEW_SCROLL_KEY)||'{}');if(saved&&typeof saved==='object')viewScrolls={...viewScrolls,...(saved.scrolls||{})}}catch{}
 viewScrolls.about=0;
 function saveViewState(){viewScrolls[currentView]=window.scrollY;try{sessionStorage.setItem(VIEW_SCROLL_KEY,JSON.stringify({view:currentView,scrolls:viewScrolls}))}catch{}}
-function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';$('timelineView').hidden=about;$('aboutView').hidden=!about;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));}
+function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';$('timelineView').hidden=about;$('aboutView').hidden=!about;const island=$('floatingYearIsland');if(island)island.hidden=about||!$('floatingYearNavList').children.length;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));}
 function restoreViewScroll(view=currentView){const y=Math.max(0,Number(viewScrolls[view]||0));requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'})))}
 function restoreScrollAfterInitialRender(){if(initialScrollRestored)return;if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError)return;initialScrollRestored=true;applyView(currentView);restoreViewScroll(currentView)}
 let scrollSaveTimer=null;window.addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(saveViewState,120)},{passive:true});
