@@ -903,8 +903,8 @@ body[data-theme="dark"] .placeholder-fox,body[data-theme="dark"] .placeholder-no
   .floating-year-caption{writing-mode:horizontal-tb;transform:none;padding:1px 0 5px;font-size:8px;letter-spacing:.19em;color:#747b81;font-weight:600}
   .floating-year-list{gap:6px;padding:3px 1px;scrollbar-width:thin;scrollbar-color:rgba(115,125,135,.22) transparent}
   .floating-year-list a{width:72px;min-height:36px;padding:0 5px;border-radius:13px;font:400 12px/1.1 var(--sans);letter-spacing:.025em;color:#535c64;background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(218,225,231,.28));border:1px solid rgba(255,255,255,.54);box-shadow:inset 0 1px rgba(255,255,255,.78);}
-  .floating-year-list a:hover{background:linear-gradient(145deg,rgba(245,248,251,.96),rgba(193,207,219,.68));border-color:rgba(170,190,205,.5);color:#46535e}
-  .floating-year-list a.is-active{background:linear-gradient(145deg,rgba(245,248,252,.98),rgba(174,198,219,.72));border-color:rgba(157,181,201,.58);color:#4c6171;box-shadow:0 4px 13px rgba(89,111,128,.12),inset 0 1px white}
+  .floating-year-list a:hover{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(220,222,224,.72));border-color:rgba(145,150,155,.34);color:#4f5459}
+  .floating-year-list a.is-active{background:linear-gradient(145deg,rgba(235,236,237,.98),rgba(190,193,196,.78));border-color:rgba(145,150,155,.48);color:#454a4f;box-shadow:0 4px 13px rgba(65,69,73,.12),inset 0 1px white}
   .year-group{scroll-margin-top:142px}
 }
 /* Laptop layout: keep a compact floating rail from 1200px upward. */
@@ -1010,6 +1010,54 @@ body[data-theme="dark"] .entry .entry-links .source-chip{padding:0;border:0;back
 body[data-theme="dark"] .entry .entry-links .source-chip:hover{background:transparent;border:0;box-shadow:none;color:#f0f3f5}
 body[data-theme="dark"] .entry .entry-links .translation-chip{color:#d2c8db}
 @media(max-width:600px){.archive-type-glass,.scope-indicator{font-size:7.5px}.archive-type-glass{padding:2px 7px}.archive-tag,.entry-format-note,.entry .entry-links .source-chip{font-size:7px}.archive-tags{gap:3px 6px}}
+
+
+/* Final neutral graphite treatment for the floating year island (no blue active state). */
+.floating-year-list a:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(222,223,224,.74)) !important;
+  border-color:rgba(130,135,140,.34) !important;
+  color:#4c5156 !important;
+}
+.floating-year-list a.is-active{
+  background:linear-gradient(145deg,rgba(232,233,234,.98),rgba(184,187,190,.78)) !important;
+  border-color:rgba(128,133,138,.48) !important;
+  color:#42474c !important;
+  box-shadow:0 4px 12px rgba(65,69,73,.13),inset 0 1px rgba(255,255,255,.96) !important;
+}
+body[data-theme="dark"] .floating-year-list a:hover{
+  background:linear-gradient(145deg,rgba(96,101,106,.72),rgba(65,70,75,.78)) !important;
+  border-color:rgba(220,224,227,.22) !important;
+  color:#f0f1f2 !important;
+}
+body[data-theme="dark"] .floating-year-list a.is-active{
+  background:linear-gradient(145deg,rgba(125,130,135,.88),rgba(78,83,88,.94)) !important;
+  border-color:rgba(235,238,240,.25) !important;
+  color:#fff !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.14) !important;
+}
+/* Use the supplied Yudidothèque fox-and-moon artwork as the unified missing-thumbnail cover. */
+.thumb-fallback-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;object-fit:cover;object-position:center 45%;
+  opacity:.98;pointer-events:none;
+}
+.entry-thumb-fallback{overflow:hidden}
+.entry-thumb.no-thumb .entry-thumb-fallback{
+  background:linear-gradient(145deg,rgba(245,245,245,.56),rgba(224,225,226,.40));
+}
+.entry-thumb.no-thumb .thumb-fallback-art,
+.entry-thumb-placeholder .thumb-fallback-art{display:block}
+.entry-thumb.no-thumb .entry-thumb-fallback .platform-icon,
+.entry-thumb.no-thumb .entry-thumb-fallback>small,
+.entry-thumb.no-thumb .entry-thumb-fallback .thumb-fox-watermark{display:none !important}
+.entry-thumb.no-thumb .entry-thumb-play,
+.entry-thumb.no-thumb .entry-thumb-label{display:none !important}
+.entry-thumb-placeholder{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(245,245,245,.64),rgba(221,223,224,.48)) !important}
+.entry-thumb-placeholder .thumb-fallback-art{object-fit:cover;object-position:center 45%}
+body[data-theme="dark"] .entry-thumb.no-thumb .entry-thumb-fallback{
+  background:linear-gradient(145deg,rgba(52,55,58,.52),rgba(35,38,41,.42));
+}
+body[data-theme="dark"] .entry-thumb-placeholder{background:linear-gradient(145deg,rgba(52,55,58,.64),rgba(35,38,41,.5)) !important}
 
 </style>
 </head>
@@ -1527,7 +1575,7 @@ function linkChip(url,label=''){
  return `<a class="source-chip platform-chip-link ${esc(info.kind)}" href="${esc(safe)}" target="_blank" rel="noopener noreferrer" title="打开${esc(info.name)}来源"><span class="platform-icon">${info.icon}</span><span>${esc(label||info.name)}</span><span class="external-mark">↗</span></a>`;
 }
 function archiveThumbWatermarkMarkup(){
- return `<span class="thumb-fox-watermark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M12 20 8 8l17 8q7-4 14 0l17-8-4 13q3 22-20 35Q9 42 12 20Z"/><path d="M19 29q4-5 9 0m8 0q5-5 9 0M27 39q5 5 10 0m-5 0v5"/></svg><span class="thumb-note-watermark">♫</span></span>`;
+ return `<img class="thumb-fallback-art" src="assets/yudidotheque-emblem.png" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
 }
 function renderEntryThumbnails(e){
  const videos=getVideoItems(e);
@@ -1538,7 +1586,7 @@ function renderEntryThumbnails(e){
   const thumbnail=youtubeId?`https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/mqdefault.jpg`:'';
   return {url,info,thumbnail,subtitle:!!translation,index};
  }).filter(Boolean);
- if(!items.length)return `<div class="entry-thumbnails entry-thumbnails-empty" aria-label="暂无视频缩略图"><div class="entry-thumb entry-thumb-placeholder" aria-hidden="true">${archiveThumbWatermarkMarkup()}<span class="placeholder-note">YUDIDOTHÈQUE</span></div></div>`;
+ if(!items.length)return `<div class="entry-thumbnails entry-thumbnails-empty" aria-label="暂无视频缩略图"><div class="entry-thumb entry-thumb-placeholder" aria-hidden="true">${archiveThumbWatermarkMarkup()}</div></div>`;
  const visible=items.slice(0,3);
  const thumbs=visible.map(item=>`<a class="entry-thumb${item.thumbnail?'':' no-thumb'}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
   <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small>${archiveThumbWatermarkMarkup()}<small class="thumb-archive-label">YUDIDOTHÈQUE</small></span>
