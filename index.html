@@ -966,6 +966,51 @@ body[data-theme="dark"] .entry-meta .type-chip[data-type="采访"],body[data-the
 body[data-theme="dark"] .entry-thumb.no-thumb,body[data-theme="dark"] .entry-thumb-placeholder{background:linear-gradient(145deg,rgba(63,75,86,.96),rgba(42,53,64,.94));border-color:rgba(255,255,255,.16)}
 body[data-theme="dark"] .thumb-fox-watermark,body[data-theme="dark"] .thumb-note-watermark,body[data-theme="dark"] .thumb-archive-label{color:rgba(222,230,236,.66)}
 
+
+
+/* Archive metadata: one calm glass category, lightweight scope/tags/source links. */
+.entry-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:2px}
+.archive-type-glass{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 10px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,249,250,.60));color:#626a72;font-size:8.5px;line-height:1.45;font-weight:500;letter-spacing:.015em;box-shadow:0 2px 7px rgba(80,87,94,.045),inset 0 1px rgba(255,255,255,.96);backdrop-filter:blur(16px) saturate(1.12);-webkit-backdrop-filter:blur(16px) saturate(1.12)}
+.archive-type-separator{color:rgba(105,112,119,.56);padding:0 1px}
+/* Very pale, low-chroma glass gradients inspired by Moon Bay Blue / Morning Lilac / Silver Mist. */
+.archive-type-glass[data-type="MV"]{background:linear-gradient(135deg,rgba(250,252,254,.82),rgba(239,246,251,.64) 55%,rgba(226,238,247,.48));border-color:rgba(255,255,255,.94);color:#637481}
+.archive-type-glass[data-type="舞台"],.archive-type-glass[data-type="直拍"],.archive-type-glass[data-type="练习室"],.archive-type-glass[data-type="Cover"]{background:linear-gradient(135deg,rgba(253,251,254,.84),rgba(247,241,250,.66) 55%,rgba(239,229,246,.48));border-color:rgba(255,255,255,.95);color:#716879}
+.archive-type-glass[data-type="Vlog"],.archive-type-glass[data-type="幕后花絮"],.archive-type-glass[data-type="直播"]{background:linear-gradient(135deg,rgba(251,253,252,.84),rgba(241,248,245,.66) 55%,rgba(229,241,235,.48));border-color:rgba(255,255,255,.95);color:#63746c}
+.archive-type-glass[data-type="节目"],.archive-type-glass[data-type="活动"],.archive-type-glass[data-type="Challenge"]{background:linear-gradient(135deg,rgba(254,253,250,.84),rgba(250,247,240,.66) 55%,rgba(242,236,225,.48));border-color:rgba(255,255,255,.95);color:#776f62}
+.archive-type-glass[data-type="采访"],.archive-type-glass[data-type="电台"],.archive-type-glass[data-type="其他"],.archive-type-glass[data-type="未分类"]{background:linear-gradient(135deg,rgba(252,253,254,.84),rgba(245,247,249,.66) 55%,rgba(234,238,242,.48));border-color:rgba(255,255,255,.95);color:#66717a}
+.scope-indicator{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:#626970;font-size:8.5px;line-height:1.5;white-space:nowrap}
+.scope-indicator i{display:inline-block;width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#92999e;box-shadow:0 0 0 2px rgba(150,157,163,.10)}
+.scope-indicator[data-scope="团体"] i{background:#a99e8e;box-shadow:0 0 0 2px rgba(169,158,142,.12)}
+.scope-indicator[data-scope="个人"] i{background:#818b94;box-shadow:0 0 0 2px rgba(129,139,148,.11)}
+.entry-format-note{font-size:8px;line-height:1.5;color:#858b90;padding-left:1px}
+.archive-tags{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:1px;min-width:0}
+.archive-tag{display:inline;color:#777f85;font-size:8px;line-height:1.55;letter-spacing:.01em;white-space:normal}
+.archive-tag-separator{color:#b0b5b9;font-size:8px;line-height:1}
+.entry .entry-links .source-chip{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#737a80;font-size:8.5px;line-height:1.4;text-decoration:none;white-space:nowrap;transition:color .16s,opacity .16s}
+.entry .entry-links .source-chip:hover{background:transparent;border-color:transparent;box-shadow:none;color:#454d54;transform:none;text-decoration:underline;text-underline-offset:2px}
+.entry .entry-links .source-chip svg{width:11px;height:11px;opacity:.76}
+.entry .entry-links .source-chip .platform-icon{display:inline-grid;place-items:center;width:12px;height:12px;color:#81878d;opacity:.84}
+.entry .entry-links .source-chip .platform-icon svg{width:12px;height:12px}
+.entry .entry-links .source-chip .external-mark{font-size:8px;color:#a0a6ab;margin-left:0}
+.entry .entry-links .translation-chip{color:#77727c}
+.entry .entry-links .translation-chip svg{stroke:#8a8490}
+body[data-theme="dark"] .archive-type-glass{color:#e0e3e7;border-color:rgba(255,255,255,.16);box-shadow:0 2px 8px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)}
+body[data-theme="dark"] .archive-type-glass[data-type="MV"]{background:linear-gradient(135deg,rgba(100,119,135,.28),rgba(68,86,101,.22));color:#d8e2e9}
+body[data-theme="dark"] .archive-type-glass[data-type="舞台"],body[data-theme="dark"] .archive-type-glass[data-type="直拍"],body[data-theme="dark"] .archive-type-glass[data-type="练习室"],body[data-theme="dark"] .archive-type-glass[data-type="Cover"]{background:linear-gradient(135deg,rgba(125,105,140,.27),rgba(86,72,101,.22));color:#e5ddec}
+body[data-theme="dark"] .archive-type-glass[data-type="Vlog"],body[data-theme="dark"] .archive-type-glass[data-type="幕后花絮"],body[data-theme="dark"] .archive-type-glass[data-type="直播"]{background:linear-gradient(135deg,rgba(93,126,113,.27),rgba(62,91,78,.22));color:#dce9e2}
+body[data-theme="dark"] .archive-type-glass[data-type="节目"],body[data-theme="dark"] .archive-type-glass[data-type="活动"],body[data-theme="dark"] .archive-type-glass[data-type="Challenge"]{background:linear-gradient(135deg,rgba(135,117,91,.26),rgba(91,78,60,.20));color:#eee5d7}
+body[data-theme="dark"] .archive-type-glass[data-type="采访"],body[data-theme="dark"] .archive-type-glass[data-type="电台"],body[data-theme="dark"] .archive-type-glass[data-type="其他"],body[data-theme="dark"] .archive-type-glass[data-type="未分类"]{background:linear-gradient(135deg,rgba(106,119,132,.26),rgba(69,80,91,.20));color:#e0e6eb}
+body[data-theme="dark"] .scope-indicator{color:#d1d7dc}
+body[data-theme="dark"] .scope-indicator i{background:#aab4bc;box-shadow:0 0 0 2px rgba(170,180,188,.12)}
+body[data-theme="dark"] .scope-indicator[data-scope="团体"] i{background:#c0b39f}
+body[data-theme="dark"] .scope-indicator[data-scope="个人"] i{background:#a1b0bb}
+body[data-theme="dark"] .entry-format-note,body[data-theme="dark"] .archive-tag{color:#b8c0c6}
+body[data-theme="dark"] .archive-tag-separator{color:#78838b}
+body[data-theme="dark"] .entry .entry-links .source-chip{padding:0;border:0;background:transparent;box-shadow:none;color:#c2cbd1}
+body[data-theme="dark"] .entry .entry-links .source-chip:hover{background:transparent;border:0;box-shadow:none;color:#f0f3f5}
+body[data-theme="dark"] .entry .entry-links .translation-chip{color:#d2c8db}
+@media(max-width:600px){.archive-type-glass,.scope-indicator{font-size:7.5px}.archive-type-glass{padding:2px 7px}.archive-tag,.entry-format-note,.entry .entry-links .source-chip{font-size:7px}.archive-tags{gap:3px 6px}}
+
 </style>
 </head>
 <body>
@@ -1505,17 +1550,23 @@ function renderEntryThumbnails(e){
 }
 function card(e){
  const d=dateParts(e.date),q=$('search').value.trim(),tags=parseTags(e.tags),title=e.title||e.program||'未命名记录';
- const tagHtml=tags.map(t=>`<span class="chip">#${highlight(t,q)}</span>`).join('');
- const videoLinks=getVideoItems(e).flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(getVideoItems(e).length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
+ const tagHtml=tags.map(t=>`<span class="archive-tag">#${highlight(t,q)}</span>`).join('<span class="archive-tag-separator" aria-hidden="true">·</span>');
+ const videos=getVideoItems(e);
+ const videoLinks=videos.flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(videos.length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
  const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
+ const typeLabel=e.type||'未分类';
+ const typeDetail=e.typeDetail?`<span class="archive-type-separator" aria-hidden="true">·</span><span>${highlight(e.typeDetail,q)}</span>`:'';
+ const typeMeta=`<span class="archive-type-glass" data-type="${esc(typeLabel)}">${highlight(typeLabel,q)}${typeDetail}</span>`;
+ const scopeMeta=e.scope?`<span class="scope-indicator" data-scope="${esc(e.scope)}"><i aria-hidden="true"></i>${highlight(e.scope,q)}</span>`:'';
+ const formatMeta=e.format?`<span class="entry-format-note">${highlight(e.format,q)}</span>`:'';
  const thumbnails=renderEntryThumbnails(e);
  return `<article class="entry" data-entry-date="${esc(e.date||'')}">
   <div class="entry-date"><div class="day">${d.day}</div><div class="month">${d.month}</div></div>
   <div class="entry-main">
    <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
    <div class="entry-secondary">${e.song?`<span class="entry-song">♫ ${highlight(e.song,q)}</span>`:''}${videoLinks?`<span class="entry-links">${videoLinks}</span>`:''}</div>
-   <div class="entry-meta"><span class="chip type-chip" data-type="${esc(e.type||'未分类')}">${highlight(e.type||'未分类',q)}</span>${e.typeDetail?`<span class="chip format-chip">${highlight(e.typeDetail,q)}</span>`:''}<span class="chip scope-chip" data-scope="${esc(e.scope||'未注明')}">${highlight(e.scope||'未注明',q)}</span>${e.format?`<span class="chip format-chip">${highlight(e.format,q)}</span>`:''}</div>
-   ${tags.length?`<div class="chips">${tagHtml}</div>`:''}
+   <div class="entry-meta">${typeMeta}${scopeMeta}${formatMeta}</div>
+   ${tags.length?`<div class="archive-tags">${tagHtml}</div>`:''}
    ${e.participants?`<div class="entry-sub participants-line">相关人员 · ${highlight(e.participants,q)}</div>`:''}
   </div>
   ${thumbnails}
