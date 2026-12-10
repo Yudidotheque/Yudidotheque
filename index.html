@@ -1060,47 +1060,108 @@ body[data-theme="dark"] .entry-thumb.no-thumb .entry-thumb-fallback{
 body[data-theme="dark"] .entry-thumb-placeholder{background:linear-gradient(145deg,rgba(52,55,58,.64),rgba(35,38,41,.5)) !important}
 
 
-/* Platform links: replace repeated plain text links with refined grouped glass controls. */
-.entry .entry-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
-.entry .entry-links .source-bundle{
- position:relative;display:inline-flex;align-items:center;gap:7px;min-height:29px;
- padding:4px 9px 4px 5px;border:1px solid rgba(255,255,255,.96);border-radius:999px;
- background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(241,242,243,.68) 58%,rgba(225,227,229,.42));
- color:#626970;text-decoration:none;box-shadow:0 3px 9px rgba(65,70,75,.055),inset 0 1px rgba(255,255,255,.98);
- backdrop-filter:blur(15px) saturate(1.08);-webkit-backdrop-filter:blur(15px) saturate(1.08);
- transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;vertical-align:middle;
+
+/* Yudidotheque responsive timeline pass: no floating year rail; use the inline year index. */
+.floating-year-island{display:none!important}
+#timelineView .archive-panel{margin-left:0!important;width:auto!important;max-width:100%}
+.year-index{
+  display:flex!important;position:static!important;z-index:auto!important;
+  align-items:center;flex-wrap:wrap;gap:7px 8px;
+  width:auto;margin:0 0 14px 26px;padding:4px 0;
+  overflow:visible;white-space:normal;border:0;border-radius:0;
+  background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
-.entry .entry-links .source-bundle:hover{transform:translateY(-1px);border-color:rgba(145,151,156,.38);background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(234,236,237,.78));box-shadow:0 5px 13px rgba(65,70,75,.08),inset 0 1px white;text-decoration:none}
-.source-bundle-icon{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border:1px solid rgba(150,156,161,.12);border-radius:7px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(220,223,225,.48));color:#7a8187;box-shadow:inset 0 1px white}
-.source-bundle-icon svg{display:block;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.source-bundle-icon.youtube svg{fill:#918a99;stroke:#918a99}.source-bundle-icon.youtube svg .icon-cut{fill:white;stroke:none}
-.source-bundle-name{font:500 9px/1.2 var(--body-font);letter-spacing:.035em;color:#60676d;white-space:nowrap}
-.source-bundle-external{font-size:9px;color:#a0a6ab;margin-left:1px}
-.entry .entry-links .source-bundle-group{display:block;flex:0 0 auto;min-width:0;max-width:100%;padding:0;overflow:hidden;border-radius:15px}
-.entry .entry-links .source-bundle-group[open]{flex-basis:min(100%,390px);width:min(100%,390px);}
-.source-bundle-summary{display:flex;align-items:center;gap:7px;min-height:29px;padding:4px 9px 4px 5px;cursor:pointer;list-style:none;outline:none}
-.source-bundle-summary::-webkit-details-marker{display:none}.source-bundle-summary::marker{content:""}
-.source-bundle-count{display:inline-grid;place-items:center;min-width:19px;height:18px;padding:0 5px;border-radius:8px;background:rgba(143,150,156,.13);color:#687078;font:500 8px/1 var(--body-font);font-variant-numeric:tabular-nums}
-.source-bundle-count-label{margin-left:-5px;color:#92999e;font-size:7px}
-.source-bundle-chevron{margin-left:2px;color:#9aa1a6;font-size:11px;transition:transform .18s}
-.source-bundle-group[open] .source-bundle-chevron{transform:rotate(180deg)}
-.source-bundle-panel{padding:7px 9px 9px;border-top:1px solid rgba(145,151,156,.14);background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(235,237,238,.30))}
-.source-bundle-panel-head{display:flex;justify-content:space-between;gap:10px;margin:0 1px 5px;color:#959da3;font-size:7px;letter-spacing:.14em}
-.source-bundle-list{display:grid;gap:4px;max-height:154px;overflow:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(140,146,151,.35) transparent}
-.source-bundle-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:24px;padding:3px 5px;border:1px solid rgba(255,255,255,.68);border-radius:8px;background:rgba(255,255,255,.48)}
-.source-bundle-index{color:#9aa1a6;font:8px/1 var(--body-font);font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.entry .entry-links .source-bundle-open,.entry .entry-links .source-bundle-subtitle{display:inline-flex;align-items:center;gap:4px;min-width:0;color:#666e74;font-size:8px;line-height:1.3;text-decoration:none;white-space:nowrap}
-.entry .entry-links .source-bundle-open:hover,.entry .entry-links .source-bundle-subtitle:hover{text-decoration:underline;text-underline-offset:2px;color:#41484e}
-.entry .entry-links .source-bundle-subtitle{padding:3px 6px;border:1px solid rgba(150,145,156,.14);border-radius:999px;background:rgba(248,247,249,.62);color:#77717e}
-.entry .entry-links .source-bundle:focus-visible,.source-bundle-summary:focus-visible,.source-bundle-open:focus-visible,.source-bundle-subtitle:focus-visible{outline:2px solid rgba(120,127,133,.5);outline-offset:2px}
-body[data-theme="dark"] .entry .entry-links .source-bundle{background:linear-gradient(135deg,rgba(67,73,80,.72),rgba(46,52,59,.78));border-color:rgba(225,232,237,.16);color:#e2e6e9;box-shadow:0 3px 10px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08)}
-body[data-theme="dark"] .source-bundle-icon{background:linear-gradient(145deg,rgba(120,127,134,.36),rgba(65,72,79,.52));border-color:rgba(230,235,239,.12);color:#d1d7dc;box-shadow:inset 0 1px rgba(255,255,255,.1)}
-body[data-theme="dark"] .source-bundle-name,body[data-theme="dark"] .entry .entry-links .source-bundle-open{color:#e0e5e9}
-body[data-theme="dark"] .source-bundle-count{background:rgba(220,226,231,.12);color:#e1e6e9}
-body[data-theme="dark"] .source-bundle-panel{background:linear-gradient(135deg,rgba(38,44,51,.94),rgba(31,37,43,.94));border-color:rgba(220,227,233,.12)}
-body[data-theme="dark"] .source-bundle-row{background:rgba(255,255,255,.045);border-color:rgba(230,235,240,.08)}
-body[data-theme="dark"] .entry .entry-links .source-bundle-subtitle{background:rgba(220,225,230,.08);border-color:rgba(230,235,240,.12);color:#d5d0da}
-@media(max-width:600px){.entry .entry-links .source-bundle{min-height:25px;padding:3px 7px 3px 4px;gap:5px}.source-bundle-icon{width:18px;height:18px;flex-basis:18px}.source-bundle-name{font-size:8px}.source-bundle-group[open]{flex-basis:100%}.source-bundle-panel{padding:6px}.source-bundle-row{grid-template-columns:23px minmax(0,1fr) auto}}
+.year-index a{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  min-height:31px;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(115,120,125,.19);
+  background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(224,226,228,.36));
+  color:#5c6268;font:400 11px/1 var(--sans);font-variant-numeric:tabular-nums;
+  text-decoration:none;box-shadow:inset 0 1px rgba(255,255,255,.92);
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.year-index a:hover,.year-index a:focus-visible{
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(212,215,218,.58));
+  border-color:rgba(100,106,112,.34);color:#41474d;transform:translateY(-1px);
+}
+.year-group{scroll-margin-top:26px}
+/* Date numerals: lighter, more lyrical editorial serif. */
+.year-label>span,.entry-date .day,#yearCount{
+  font-family:"Bodoni 72","Didot","Baskerville","Times New Roman",Georgia,serif!important;
+  font-style:italic!important;font-weight:400!important;letter-spacing:-.035em!important;
+  font-variant-numeric:oldstyle-nums proportional-nums;
+}
+.year-label>span{font-size:clamp(25px,2vw,29px)!important;line-height:1.02}
+.entry-date .day{font-size:clamp(28px,2.2vw,33px)!important;line-height:1}
+#yearCount{font-style:italic!important;font-size:clamp(42px,3.7vw,55px)!important}
+.metric-time-span .label{font-size:9px;letter-spacing:.1em;color:#777c81}
+
+/* Desktop: comfortable index-card proportion, keeping thumbnail and actions distinct. */
+@media (min-width: 1101px){
+  .entry{grid-template-columns:76px minmax(0,1fr) minmax(112px,164px) 34px;gap:13px}
+  .entry-thumbnails{grid-column:3;max-width:164px;justify-content:flex-end}
+}
+@media (min-width: 701px) and (max-width: 1100px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .year-index{margin-left:21px;gap:6px}
+  .entry{grid-template-columns:66px minmax(0,1fr) minmax(92px,128px) 30px;gap:9px;padding:12px 10px}
+  .entry-thumbnails{grid-column:3;max-width:128px;justify-content:flex-end}
+  .entry-thumb{width:54px;flex-basis:54px;height:42px}
+  .entry-title{font-size:16px;white-space:normal}
+  .source-chip{font-size:8px;padding:4px 7px}
+}
+@media (max-width: 700px){
+  .year-index{
+    position:sticky!important;top:7px!important;z-index:24!important;
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;
+    margin:2px 0 12px;padding:8px 9px;
+    border:1px solid rgba(255,255,255,.88);border-radius:14px;
+    background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(224,226,228,.56));
+    box-shadow:0 6px 17px rgba(65,69,73,.055),inset 0 1px white;
+    backdrop-filter:blur(16px) saturate(1.08);-webkit-backdrop-filter:blur(16px) saturate(1.08);
+    scrollbar-width:none;
+  }
+  .year-index::-webkit-scrollbar{display:none}
+  .year-index a{min-height:29px;padding:5px 10px;font-size:10px}
+  .entry,.entry.entry-no-thumbs{
+    position:relative;grid-template-columns:54px minmax(0,1fr);
+    grid-template-rows:auto auto;align-items:start;gap:7px 9px;
+    padding:12px 10px 11px;min-height:0;border-radius:15px;
+  }
+  .entry-date{grid-column:1;grid-row:1 / span 2;align-self:start;padding:6px 7px 6px 1px;min-width:0}
+  .entry-date .day{font-size:27px!important}
+  .entry-date .month{font-size:7px;letter-spacing:.07em}
+  .entry-main{grid-column:2;grid-row:1;min-width:0;padding-right:27px;gap:4px}
+  .entry-heading{align-items:flex-start;gap:3px 7px;flex-wrap:wrap}
+  .entry-title{display:block;overflow:visible;white-space:normal;text-overflow:clip;font-size:16px;line-height:1.3;-webkit-line-clamp:unset;padding-right:0}
+  .entry-program{font-size:8px;white-space:normal}
+  .entry-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:2px}
+  .entry-song{font-size:9px;white-space:normal}
+  .entry-links{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .entry-links .source-chip{min-height:25px;padding:4px 7px;font-size:8px}
+  .entry-meta{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}
+  .entry-meta .archive-type-glass,.entry-meta .scope-indicator,.entry-meta .entry-format-note{font-size:7.5px}
+  .entry-thumbnails{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:flex-start;gap:6px;
+    width:100%;max-width:100%;min-width:0;margin:0;padding:2px 0 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .entry-thumbnails::-webkit-scrollbar{display:none}
+  .entry-thumb,.entry-thumb:nth-child(n+2){display:inline-flex!important;flex:0 0 64px;width:64px;height:48px}
+  .entry-thumb-more{flex:0 0 26px}
+  .entry-actions{position:absolute;top:9px;right:8px;z-index:4;display:flex;flex-direction:column;gap:3px;opacity:1}
+  .entry-actions .icon-btn{min-width:24px;min-height:24px;padding:4px 5px;font-size:9px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .metric{min-width:0;padding:12px 13px;min-height:88px}
+  .metric .num{font-size:clamp(27px,8vw,34px)}
+  .metric-time-span .num,#yearCount{font-size:clamp(27px,8vw,34px)!important}
+  .metric-en{font-size:7px;letter-spacing:.12em}
+  .archive-panel{padding:18px 12px 20px}
+}
+@media (max-width: 380px){
+  .entry,.entry.entry-no-thumbs{grid-template-columns:47px minmax(0,1fr);gap:6px 8px;padding:10px 8px}
+  .entry-date .day{font-size:24px!important}
+  .entry-title{font-size:14px}
+  .entry-links .source-chip{font-size:7px;padding:3px 6px}
+  .entry-thumb,.entry-thumb:nth-child(n+2){flex-basis:57px;width:57px;height:43px}
+}
 
 </style>
 </head>
@@ -1173,7 +1234,7 @@ body[data-theme="dark"] .entry .entry-links .source-bundle-subtitle{background:r
  <main id="timelineView" hidden>
   <section class="metrics" aria-label="档案统计">
    <div class="metric glass"><div class="metric-top"><span class="metric-en">ARCHIVE TOTAL</span><span class="metric-mark">✧</span></div><div class="num" id="totalCount" aria-live="polite">0</div><div class="label">档案总量</div></div>
-   <div class="metric glass metric-time-span"><div class="metric-top"><span class="metric-en">TIME SPAN</span><span class="metric-mark">◷</span></div><div class="num" id="yearCount">—</div><div class="label">时间跨度 · 按最早与最近收录日期计算</div></div>
+   <div class="metric glass metric-time-span"><div class="metric-top"><span class="metric-en">YEARS COVERED</span><span class="metric-mark">◷</span></div><div class="num" id="yearCount">—</div><div class="label">涉及年份</div></div>
    <div class="metric glass"><div class="metric-top"><span class="metric-en">GROUP RECORDS</span><span class="metric-mark">✦</span></div><div class="num" id="groupCount">0</div><div class="label">团体记录</div></div>
    <div class="metric glass"><div class="metric-top"><span class="metric-en">PERSONAL RECORDS</span><span class="metric-mark">◌</span></div><div class="num" id="personalCount">0</div><div class="label">个人记录</div></div>
   </section>
@@ -1231,13 +1292,7 @@ body[data-theme="dark"] .entry .entry-links .source-bundle-subtitle{background:r
    <div class="storage-note"><span class="storage-note-icon">ⓘ</span><span id="localStorageNotice">档案仅保存在当前浏览器，不会自动同步到其他设备。建议定期导出 CSV 或备份 JSON。</span><button type="button" class="text-btn" id="storageBackupBtn">立即备份</button></div>
   </section>
  </main>
-
-
- <aside class="floating-year-island" id="floatingYearIsland" aria-label="年份快速导航" hidden>
-  <span class="floating-year-caption">ARCHIVE YEARS</span>
-  <nav class="floating-year-list" id="floatingYearNavList" aria-label="跳转到年份"></nav>
- </aside>
- <footer class="footer"><span>YUDIDOTHÈQUE · ALL FOR UJI</span><span id="storageStatus">THE UJI ARCHIVE&nbsp; · &nbsp;0102</span></footer>
+<footer class="footer"><span>YUDIDOTHÈQUE · ALL FOR UJI</span><span id="storageStatus">THE UJI ARCHIVE&nbsp; · &nbsp;0102</span></footer>
 </div>
 <button class="back-to-top" id="backToTopBtn" type="button" aria-label="回到顶部" title="回到顶部">↑<span>回到顶部</span></button>
 
@@ -1513,13 +1568,13 @@ let urlFiltersInitialized=false;function restoreUrlFilters(){const u=new URL(loc
 function syncFilterUrl(){const u=new URL(location.href),p=u.searchParams;const fields=[['q',$('search').value.trim()],['type',$('typeFilter').value],['tag',$('tagFilter').value],['scope',activeScope],['year',$('yearFromFilter').value||$('yearToFilter').value],['from',activeDateFrom],['to',activeDateTo]];fields.forEach(([k,v])=>{if(v)p.set(k,v);else p.delete(k)});history.replaceState(history.state,'',u.pathname+(p.toString()?'?'+p.toString():'')+u.hash)}
 
 function updateStats(){
- const dated=entries.filter(e=>validDate(e.date));const years=dated.map(e=>e.date.slice(0,4)).sort();
- const span=years.length?(years[0]===years[years.length-1]?years[0]:`${years[0]}—${years[years.length-1]}`):'—';
+ const dated=entries.filter(e=>validDate(e.date));
+ const uniqueYears=[...new Set(dated.map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));
  $('totalCount').textContent=entries.length;
- $('yearCount').textContent=span;
+ $('yearCount').textContent=uniqueYears.length;
  $('groupCount').textContent=entries.filter(e=>String(e.scope||'').trim()==='团体').length;
  $('personalCount').textContent=entries.filter(e=>String(e.scope||'').trim()==='个人').length;
- const yearSelects=['yearFromFilter','yearToFilter'];const prev=yearSelects.map(id=>$(id)?.value||'');const uniqueYears=[...new Set(dated.map(e=>e.date.slice(0,4)))].sort().reverse();
+ const yearSelects=['yearFromFilter','yearToFilter'];const prev=yearSelects.map(id=>$(id)?.value||'');
  yearSelects.forEach((id,i)=>{const select=$(id);if(!select)return;select.innerHTML=(i===0?'<option value="">起始年份</option>':'<option value="">结束年份</option>')+uniqueYears.map(y=>`<option value="${y}">${y}</option>`).join('');if(uniqueYears.includes(prev[i]))select.value=prev[i]});
  const tagPrev=$('tagFilter').value;const allTags=[...new Set(entries.flatMap(e=>parseTags(e.tags)))].sort((a,b)=>a.localeCompare(b,'zh-CN'));$('tagFilter').innerHTML='<option value="">全部标签</option>'+allTags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(allTags.includes(tagPrev))$('tagFilter').value=tagPrev;
 }
@@ -1528,35 +1583,10 @@ let openYearIds=[];
 function persistOpenYearIds(ids){openYearIds=[...new Set(ids)];try{localStorage.setItem(YEAR_EXPANSION_KEY,JSON.stringify(openYearIds))}catch{}}
 function updateToggleYearsLabel(){const groups=[...document.querySelectorAll('#timeline .year-group')];const allOpen=groups.length>0&&groups.every(group=>group.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开'}
 function yearAnchorId(year){return `year-${String(year).replace(/[^\w\u4e00-\u9fff-]/g,'-')}`}
-function syncFloatingYearIslandVisibility(){
- const island=$('floatingYearIsland'),list=$('floatingYearNavList'),panel=document.querySelector('#timelineView .archive-panel');
- if(!island||!list)return;
- const desktop=window.matchMedia('(min-width: 1200px)').matches;
- const rect=panel?panel.getBoundingClientRect():null;
- // Keep the island out of the statistics/header area; show it only when the archive panel is being browsed.
- const alongsideArchive=!!rect&&rect.top<=148&&rect.bottom>170;
- island.hidden=currentView!=='timeline'||!desktop||!list.children.length||!alongsideArchive;
-}
-function updateFloatingYearIsland(years=[]){
- const island=$('floatingYearIsland'),list=$('floatingYearNavList');if(!island||!list)return;
- list.innerHTML=years.map(y=>`<a href="#${esc(yearAnchorId(y))}" data-year-jump="${esc(y)}" title="跳转到 ${esc(y)}" aria-label="跳转到 ${esc(y)}">${y==='未知日期'?'未知日期':esc(y)}</a>`).join('');
- syncFloatingYearIslandVisibility();
- if(!island.hidden)updateFloatingYearActive();
-}
-function updateFloatingYearActive(){
- const island=$('floatingYearIsland');if(!island)return;
- syncFloatingYearIslandVisibility();if(island.hidden)return;
- const groups=[...document.querySelectorAll('#timeline .year-group')];if(!groups.length)return;
- const line=Math.max(160,Math.min(230,window.innerHeight*.27));let current=groups[0];
- for(const group of groups){const r=group.getBoundingClientRect();if(r.top<=line&&r.bottom>line){current=group;break}if(r.top>line){current=group;break}}
- const activeYear=current?.dataset.year||'';
- island.querySelectorAll('[data-year-jump]').forEach(a=>{const active=a.dataset.yearJump===activeYear;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-}
-let floatingYearScrollQueued=false;
-window.addEventListener('scroll',()=>{if(floatingYearScrollQueued)return;floatingYearScrollQueued=true;requestAnimationFrame(()=>{floatingYearScrollQueued=false;updateFloatingYearActive()})},{passive:true});
-window.addEventListener('resize',()=>{syncFloatingYearIslandVisibility();updateFloatingYearActive()},{passive:true});
-function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'});updateFloatingYearActive()})}
-$('floatingYearIsland').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(link){e.preventDefault();jumpToYearFromLink(link)}});
+function syncFloatingYearIslandVisibility(){}
+function updateFloatingYearIsland(){}
+function updateFloatingYearActive(){}
+function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'})})}
 
 function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
 function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0]}
@@ -1617,45 +1647,6 @@ function linkChip(url,label=''){
  const info=platformInfo(safe);
  return `<a class="source-chip platform-chip-link ${esc(info.kind)}" href="${esc(safe)}" target="_blank" rel="noopener noreferrer" title="打开${esc(info.name)}来源"><span class="platform-icon">${info.icon}</span><span>${esc(label||info.name)}</span><span class="external-mark">↗</span></a>`;
 }
-function renderVideoSourceGroups(videos){
- const groups=new Map();
- const add=(key,info,label,item,isTranslationOnly=false)=>{
-  if(!groups.has(key))groups.set(key,{info,label,items:[],isTranslationOnly});
-  groups.get(key).items.push(item);
- };
- videos.forEach((video,index)=>{
-  const source=safeHttpUrl(video.source),translation=safeHttpUrl(video.translationUrl);
-  if(source){
-   const info=platformInfo(source);
-   add(info.kind,info,info.name,{index,source,translation},false);
-  }else if(translation){
-   const info=platformInfo(translation);
-   add('translation:'+info.kind,info,'中字链接',{index,source:'',translation},true);
-  }
- });
- const translationIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3z"/><path d="M8 9h8M8 12.5h6"/></svg>';
- return [...groups.values()].map(group=>{
-  const count=group.items.length;
-  const single= count===1 && !group.items[0].translation && !group.isTranslationOnly;
-  const icon=group.isTranslationOnly?translationIcon:group.info.icon;
-  const kind=group.isTranslationOnly?'translation':group.info.kind;
-  const label=group.label;
-  if(single){
-   const item=group.items[0];
-   return `<a class="source-bundle source-bundle-single ${esc(kind)}" href="${esc(item.source)}" target="_blank" rel="noopener noreferrer" title="打开${esc(label)}视频来源"><span class="source-bundle-icon">${icon}</span><span class="source-bundle-name">${esc(label)}</span><span class="source-bundle-external">↗</span></a>`;
-  }
-  const rows=group.items.map(item=>{
-   const number=String(item.index+1).padStart(2,'0');
-   const primary=item.source
-    ? `<a class="source-bundle-open" href="${esc(item.source)}" target="_blank" rel="noopener noreferrer"><span>打开视频</span><span aria-hidden="true">↗</span></a>`
-    : `<a class="source-bundle-open" href="${esc(item.translation)}" target="_blank" rel="noopener noreferrer"><span>打开中字链接</span><span aria-hidden="true">↗</span></a>`;
-   const subtitle=item.source&&item.translation
-    ? `<a class="source-bundle-subtitle" href="${esc(item.translation)}" target="_blank" rel="noopener noreferrer">中字 ↗</a>`:'';
-   return `<div class="source-bundle-row"><span class="source-bundle-index">${number}</span>${primary}${subtitle}</div>`;
-  }).join('');
-  return `<details class="source-bundle source-bundle-group ${esc(kind)}${group.isTranslationOnly?' is-translation-only':''}"><summary class="source-bundle-summary"><span class="source-bundle-icon">${icon}</span><span class="source-bundle-name">${esc(label)}</span><span class="source-bundle-count">${count}</span><span class="source-bundle-count-label">${group.isTranslationOnly?'条':'个'}</span><span class="source-bundle-chevron" aria-hidden="true">⌄</span></summary><div class="source-bundle-panel"><div class="source-bundle-panel-head"><span>${group.isTranslationOnly?'SUBTITLE LINKS':'VIDEO LINKS'}</span><span>${count} ${group.isTranslationOnly?'LINKS':'VIDEOS'}</span></div><div class="source-bundle-list">${rows}</div></div></details>`;
- }).join('');
-}
 function archiveThumbWatermarkMarkup(){
  return `<img class="thumb-fallback-art" src="assets/yudidotheque-emblem.png" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
 }
@@ -1679,10 +1670,9 @@ function renderEntryThumbnails(e){
  return `<div class="entry-thumbnails" aria-label="视频缩略图">${thumbs}${more}</div>`;
 }
 function card(e){
- const d=dateParts(e.date),q=$('search').value.trim(),tags=parseTags(e.tags),title=e.title||e.program||'未命名记录';
- const tagHtml=tags.map(t=>`<span class="archive-tag">#${highlight(t,q)}</span>`).join('<span class="archive-tag-separator" aria-hidden="true">·</span>');
+ const d=dateParts(e.date),q=$('search').value.trim(),title=e.title||e.program||'未命名记录';
  const videos=getVideoItems(e);
- const videoLinks=renderVideoSourceGroups(videos);
+ const videoLinks=videos.flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(videos.length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
  const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
  const typeLabel=e.type||'未分类';
  const typeDetail=e.typeDetail?`<span class="archive-type-separator" aria-hidden="true">·</span><span>${highlight(e.typeDetail,q)}</span>`:'';
@@ -1696,9 +1686,7 @@ function card(e){
    <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
    <div class="entry-secondary">${e.song?`<span class="entry-song">♫ ${highlight(e.song,q)}</span>`:''}${videoLinks?`<span class="entry-links">${videoLinks}</span>`:''}</div>
    <div class="entry-meta">${typeMeta}${scopeMeta}${formatMeta}</div>
-   ${tags.length?`<div class="archive-tags">${tagHtml}</div>`:''}
-   ${e.participants?`<div class="entry-sub participants-line">相关人员 · ${highlight(e.participants,q)}</div>`:''}
-  </div>
+</div>
   ${thumbnails}
   <div class="entry-actions"><button class="icon-btn" title="查看详情" aria-label="查看详情" data-open="${esc(e.id)}">↗</button>${canManageArchive()?`<button class="icon-btn" title="编辑" aria-label="编辑记录" data-edit="${esc(e.id)}">✎</button>`:''}</div>
  </article>`
