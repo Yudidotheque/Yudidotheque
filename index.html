@@ -586,6 +586,30 @@ body[data-theme="dark"] .entry-thumb-more{background:rgba(39,47,58,.7);border-co
  .entry-secondary{gap:5px}
 }
 
+
+/* Date navigation: quiet silver-glass controls, responsive on narrow screens. */
+.date-navigator{margin:18px 0 20px;padding:18px 20px 13px;border-radius:17px;overflow:visible}
+.date-navigator-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.date-nav-eyebrow{display:block;color:#9a9da1;font-size:8px;letter-spacing:.24em;font-weight:700}
+.date-navigator-heading h3{margin:3px 0 2px;font:italic 18px var(--serif);color:#5e6266}
+.date-navigator-heading p{margin:0;color:#929599;font-size:11px}
+.date-nav-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.48);color:#898d91;font:20px var(--serif);box-shadow:0 5px 16px rgba(70,70,70,.06)}
+.date-nav-main{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.date-nav-group-title{display:block;margin-bottom:7px;color:#777b80;font-size:10px;letter-spacing:.05em}
+.date-nav-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.date-nav-controls > .custom-select-host{flex:1 1 100px;width:auto;min-width:0}.date-nav-controls .custom-select-trigger{height:37px;min-height:37px;padding:0 11px;border-radius:10px;font-size:11px}.date-nav-controls .select,.date-nav-controls .field{min-width:0;height:37px;border:1px solid rgba(255,255,255,.9);border-radius:10px;background:rgba(255,255,255,.48);box-shadow:inset 0 1px 2px rgba(90,90,90,.035);color:#65696e;padding:0 11px;font-size:11px}
+.date-nav-controls .select{flex:1 1 95px}.date-nav-controls .date-nav-date{flex:1 1 155px}.date-nav-action{height:37px;min-height:37px;padding:0 13px;border:1px solid rgba(255,255,255,.9);border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(218,220,222,.62));color:#63676c;font-size:10px;white-space:nowrap;box-shadow:0 4px 12px rgba(70,70,70,.055),inset 0 1px rgba(255,255,255,.9)}
+.date-nav-action:hover,.date-nav-unknown:hover{transform:translateY(-1px);box-shadow:0 7px 17px rgba(70,70,70,.09)}
+.date-nav-divider{height:1px;margin:15px 0 12px;background:linear-gradient(90deg,transparent,rgba(150,153,157,.25),transparent)}
+.date-nav-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.date-range-group{min-width:0;flex:1}.date-range-field{display:flex;align-items:center;gap:6px;color:#9a9da1;font-size:10px}.date-range-field .field{width:145px;padding:0 8px}
+.date-nav-quick{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.date-nav-unknown{height:35px;padding:0 12px;border:1px solid rgba(255,255,255,.9);border-radius:10px;background:rgba(255,255,255,.47);color:#777b80;font-size:10px}.date-nav-unknown span{margin-left:5px;color:#a0a3a6}.date-nav-status{min-height:16px;padding-top:6px;color:#909499;font-size:10px}.date-nav-status.is-warning{color:#987d69}.date-nav-status.is-success{color:#75877d}
+.date-nav-highlight{animation:dateNavPulse 1.35s ease 1;border-radius:12px;outline:1px solid rgba(151,155,160,.42);outline-offset:5px}
+@keyframes dateNavPulse{0%,100%{background:transparent}30%,65%{background:rgba(255,255,255,.58)}}
+.duplicate-warning{margin:9px 0 0;padding:8px 11px;border:1px solid rgba(174,145,119,.3);border-radius:10px;background:rgba(255,249,241,.75);color:#8a705a;font-size:11px;line-height:1.55}
+.video-link-item.has-duplicate{border-color:rgba(174,145,119,.48);box-shadow:0 0 0 2px rgba(174,145,119,.08),0 8px 22px rgba(85,70,55,.035)}
+@media(max-width:760px){.date-navigator{padding:15px 13px 11px}.date-nav-main{grid-template-columns:1fr;gap:13px}.date-nav-bottom{align-items:stretch;flex-direction:column;gap:12px}.date-range-group .date-nav-controls{align-items:stretch}.date-range-field{flex:1;min-width:0}.date-range-field .field{width:100%;min-width:0}.date-nav-quick{justify-content:space-between}.date-nav-controls > .custom-select-host{flex:1 1 calc(50% - 6px)}.date-nav-controls .select{flex:1 1 calc(50% - 6px)}.date-nav-controls .date-nav-action{flex:0 0 auto}}
+
 </style>
 </head>
 <body>
@@ -657,6 +681,19 @@ body[data-theme="dark"] .entry-thumb-more{background:rgba(39,47,58,.7);border-co
     <div class="scope-filter" role="group" aria-label="个人或团体筛选"><span>归属</span><button type="button" class="scope-choice active" data-scope-filter="">全部</button><button type="button" class="scope-choice" data-scope-filter="个人">个人</button><button type="button" class="scope-choice" data-scope-filter="团体">团体</button></div>
     <button class="clear-filters" id="clearFilters" type="button">清除筛选 ↺</button>
    </div>
+   <section class="date-navigator glass" aria-label="日期定位">
+    <div class="date-navigator-heading"><div><span class="date-nav-eyebrow">DATE NAVIGATION</span><h3>日期定位</h3><p>按年份、月份或具体日期快速跳转，也可以筛选一段时间内的档案。</p></div><span class="date-nav-mark" aria-hidden="true">◷</span></div>
+    <div class="date-nav-main">
+     <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpYear">快速定位月份</label><div class="date-nav-controls"><select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select><select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select><button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位月份 ↗</button></div></div>
+     <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpExact">精确日期</label><div class="date-nav-controls"><input class="field date-nav-date" id="dateJumpExact" type="date" aria-label="选择具体日期"><button class="btn date-nav-action" id="jumpExactDateBtn" type="button">查找日期 ↗</button></div></div>
+    </div>
+    <div class="date-nav-divider"></div>
+    <div class="date-nav-bottom">
+     <div class="date-range-group"><span class="date-nav-group-title">日期范围筛选</span><div class="date-nav-controls"><label class="date-range-field"><span>从</span><input class="field" id="dateRangeFrom" type="date" aria-label="开始日期"></label><label class="date-range-field"><span>至</span><input class="field" id="dateRangeTo" type="date" aria-label="结束日期"></label><button class="btn date-nav-action" id="applyDateRangeBtn" type="button">筛选范围</button></div></div>
+     <div class="date-nav-quick"><button class="btn ghost date-nav-unknown" id="unknownDateJumpBtn" type="button">未知日期 <span>↗</span></button><button class="text-btn" id="clearDateNavBtn" type="button">清除日期筛选</button></div>
+    </div>
+    <div class="date-nav-status" id="dateNavStatus" role="status" aria-live="polite"></div>
+   </section>
    <div class="import-status" id="importStatus" role="status" aria-live="polite"></div>
    <div class="timeline-titlebar"><h3>Collected by year</h3><div class="timeline-controls"><span>CHRONOLOGICAL INDEX&nbsp; ✧</span><button class="text-btn" id="toggleYearsBtn" type="button">全部收起</button></div></div>
    <div class="year-index" id="yearIndex" aria-label="年份快速导航"></div>
@@ -759,7 +796,7 @@ body[data-theme="dark"] .entry-thumb-more{background:rgba(39,47,58,.7);border-co
 
     <div class="form-group full video-links-form-group">
      <div class="video-links-heading"><label>视频链接组</label><button type="button" class="add-video-link-btn" id="addVideoLinkBtn">＋ 添加另一个视频</button></div>
-     <p class="field-note video-links-note">同一个行程可以收录多个视频；每条视频都可以单独填写原视频链接和中字翻译链接。保存时会自动检查重复链接，并在发现重复时先提醒你。</p>
+     <p class="field-note video-links-note">同一个行程可以收录多个视频；每条视频都可以单独填写原视频链接和中字翻译链接。粘贴或输入链接后会立即检查是否已收录，保存前也会再次核对。</p>
      <div class="video-links-list" id="videoLinksList"></div>
      <div class="yt-assist glass">
       <div class="yt-assist-head"><div><b>YOUTUBE QUICK IMPORT</b><span>对每条 YouTube 原视频链接单独解析，自动填入可识别的档案字段</span></div><button type="button" class="text-btn" id="ytApiToggle">API Key 设置</button></div>
@@ -834,7 +871,7 @@ let authUser=null,isArchiveAdmin=false,cloudConnected=false,cloudError='';
 let volatileBackup='[]';let persistentStorage=true;
 const localEntriesForMigration=loadEntries();
 let entries=SUPABASE_ENABLED?[]:localEntriesForMigration.slice();
-let activeDetailId=null;let activeScope='';let sortDirection='desc';
+let activeDetailId=null;let activeScope='';let sortDirection='desc';let activeDateFrom='';let activeDateTo='';
 function normaliseEntry(e){
  const legacyType=String(e.type||'');
  const legacyMap={'综艺':['节目','综艺'],'电台':['节目','电台'],'采访':['节目','采访'],'访谈':['节目','采访'],'音乐剧':['舞台','音乐剧'],'发布会':['活动','发布会'],'粉丝见面会':['活动','粉丝见面会'],'幕后':['幕后花絮','']};
@@ -935,8 +972,8 @@ function filtered(){
  const filteredEntries=entries.filter(e=>{
   const videoText=getVideoItems(e).flatMap(v=>[v.source,v.translationUrl]).join(' ');
   const hay=[e.title,e.program,e.song,e.type,e.typeDetail,e.scope,e.format,e.participants,e.notes,videoText,e.tags].join(' ').toLocaleLowerCase();
-  const y=yearOf(e);const inRange=y==='未知日期'?(!from&&!to):((!from||Number(y)>=Number(from))&&(!to||Number(y)<=Number(to)));
-  return (!q||hay.includes(q))&&(!t||e.type===t)&&(!tag||parseTags(e.tags).includes(tag))&&(!activeScope||e.scope===activeScope)&&inRange&&(!onlyLinks||entryHasLinks(e));
+  const y=yearOf(e);const inRange=y==='未知日期'?(!from&&!to):((!from||Number(y)>=Number(from))&&(!to||Number(y)<=Number(to)));const inDateRange=validDate(e.date)&&(!activeDateFrom||e.date>=activeDateFrom)&&(!activeDateTo||e.date<=activeDateTo)&&(!activeDateFrom||!activeDateTo||activeDateFrom<=activeDateTo);
+  return (!activeDateFrom&&!activeDateTo||inDateRange)&&(!q||hay.includes(q))&&(!t||e.type===t)&&(!tag||parseTags(e.tags).includes(tag))&&(!activeScope||e.scope===activeScope)&&inRange&&(!onlyLinks||entryHasLinks(e));
  });
  filteredEntries.sort((a,b)=>{const cmp=(a.date||'').localeCompare(b.date||'');return sort==='asc'?cmp:-cmp});return filteredEntries;
 }
@@ -951,8 +988,23 @@ function highlight(text,q){const raw=String(text??'');if(!q)return esc(raw);cons
 let openYearIds=(()=>{try{const value=JSON.parse(localStorage.getItem(YEAR_EXPANSION_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return []}})();
 function persistOpenYearIds(ids){openYearIds=[...new Set(ids)];try{localStorage.setItem(YEAR_EXPANSION_KEY,JSON.stringify(openYearIds))}catch{}}
 function updateToggleYearsLabel(){const groups=[...document.querySelectorAll('#timeline .year-group')];const allOpen=groups.length>0&&groups.every(group=>group.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开'}
+function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
+function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0]}
+function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter==='')); }
+function flashDateTarget(element){if(!element)return;element.classList.remove('date-nav-highlight');void element.offsetWidth;element.classList.add('date-nav-highlight');setTimeout(()=>element.classList.remove('date-nav-highlight'),1500)}
+function scrollToDateTarget(element,message){if(!element){dateNavStatus(message||'没有找到对应的时间线位置。','warning');return}const yearGroup=element.closest('.year-group');if(yearGroup){yearGroup.open=true;persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id))}requestAnimationFrame(()=>requestAnimationFrame(()=>{element.scrollIntoView({behavior:'smooth',block:'start'});flashDateTarget(element);dateNavStatus(message||'已定位到对应时间段。','success')}))}
+function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const target=$(`month-${year}-${month}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
+function jumpToExactDate(date){if(!validDate(date)){dateNavStatus('请先选择一个有效日期。','warning');return}resetFiltersForDateNavigation();render();const [year,month]=date.split('-');const matches=[...document.querySelectorAll('#timeline .entry[data-entry-date]')].filter(card=>card.dataset.entryDate===date);if(matches.length){const yearGroup=matches[0].closest('.year-group');if(yearGroup)yearGroup.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{matches[0].scrollIntoView({behavior:'smooth',block:'center'});matches.forEach(flashDateTarget);dateNavStatus(`${date}：找到 ${matches.length} 条档案记录。`,'success')}));return}const target=$(`month-${year}-${month}`);if(target)scrollToDateTarget(target,`${date} 当天没有记录，已定位到该月份。`);else dateNavStatus(`${date} 所在月份暂无档案记录。`,'warning')}
+function jumpToUnknownDates(){resetFiltersForDateNavigation();render();const target=$('year-未知日期');if(target)scrollToDateTarget(target,`已定位到未知日期，共 ${entries.filter(e=>!validDate(e.date)).length} 条记录。`);else dateNavStatus('目前没有未知日期的档案记录。','warning')}
+$('jumpMonthBtn').addEventListener('click',()=>jumpToMonth($('dateJumpYear').value,$('dateJumpMonth').value));
+$('jumpExactDateBtn').addEventListener('click',()=>jumpToExactDate($('dateJumpExact').value));
+$('dateJumpExact').addEventListener('change',()=>{if($('dateJumpExact').value){$('dateJumpYear').value=$('dateJumpExact').value.slice(0,4);$('dateJumpMonth').value=$('dateJumpExact').value.slice(5,7)}});
+$('applyDateRangeBtn').addEventListener('click',()=>{const from=$('dateRangeFrom').value,to=$('dateRangeTo').value;if(!from&&!to){dateNavStatus('请选择开始日期或结束日期。','warning');return}if(from&&to&&from>to){dateNavStatus('开始日期不能晚于结束日期。','warning');return}activeDateFrom=from;activeDateTo=to;render();const count=filtered().length;dateNavStatus(`已筛选 ${from||'不限'} 至 ${to||'不限'}，共 ${count} 条记录。`,'success');$('timeline').scrollIntoView({behavior:'smooth',block:'start'})});
+$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';render();dateNavStatus('已清除日期范围筛选。','success')});
+$('unknownDateJumpBtn').addEventListener('click',jumpToUnknownDates);
+function checkDuplicateInput(input){const row=input?.closest?.('.video-link-item');if(!row)return;const warning=row.querySelector('.duplicate-warning');if(!warning)return;const key=canonicalLinkKey(input.value);if(!key){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const editingId=$('entryId').value;let existingMatch=null;for(const entry of entries){if(String(entry.id)===String(editingId))continue;for(const video of getVideoItems(entry)){for(const [kind,url] of [['视频来源',video.source],['中字链接',video.translationUrl]]){if(canonicalLinkKey(url)===key){existingMatch={entry,kind};break}}if(existingMatch)break}if(existingMatch)break}let formMatch=null;const allInputs=[...document.querySelectorAll('.video-link-item .video-source,.video-link-item .video-translation')];for(const other of allInputs){if(other===input)continue;if(canonicalLinkKey(other.value)===key){const otherRow=other.closest('.video-link-item');formMatch={index:Math.max(1,[...document.querySelectorAll('.video-link-item')].indexOf(otherRow)+1),kind:other.classList.contains('video-source')?'视频来源':'中字链接'};break}}if(!existingMatch&&!formMatch){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const messages=[];if(existingMatch)messages.push(`此链接已收录于「${existingMatch.entry.title||existingMatch.entry.program||'未命名记录'}」（${existingMatch.entry.date||'未知日期'}，已有${existingMatch.kind}）`);if(formMatch)messages.push(`当前表单第 ${formMatch.index} 条的${formMatch.kind}也使用了相同链接`);warning.textContent='⚠ 检测到重复链接：'+messages.join('；')+'。建议先检查已有档案。';warning.hidden=false;row.classList.add('has-duplicate')}
 function render(){
- updateStats();refreshAllCustomSelects();updateStorageStatus();const list=filtered(),root=$('timeline');
+ updateStats();refreshDateNavigatorYears();refreshAllCustomSelects();updateStorageStatus();const list=filtered(),root=$('timeline');
  const existingGroups=[...root.querySelectorAll('.year-group')];
  if(existingGroups.length)persistOpenYearIds(existingGroups.filter(group=>group.open).map(group=>group.id));
  const years=[...new Set(list.map(yearOf))].sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)});
@@ -985,7 +1037,7 @@ function render(){
    const monthNumber=key==='unknown'?0:Number(key);
    const monthTitle=monthNumber?`${monthNumber}月`:'未注明月份';
    const monthCaption=monthNumber?monthNames[monthNumber-1]:'DATE NOT SET';
-   return `<section class="month-group"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div><div class="entries">${items.map(e=>card(e)).join('')}</div></section>`;
+   return `<section class="month-group" id="month-${esc(y)}-${esc(key)}"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div><div class="entries">${items.map(e=>card(e)).join('')}</div></section>`;
   }).join('');
   return `<details class="year-group" id="${esc(anchor)}"><summary class="year-label"><span>${esc(y)}</span><small>${groups[y].entries.length} ENTRIES · 条记录</small></summary><div class="year-months">${monthMarkup}</div></details>`;
  }).join('');
@@ -1041,7 +1093,7 @@ function card(e){
  const videoLinks=getVideoItems(e).flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(getVideoItems(e).length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
  const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
  const thumbnails=renderEntryThumbnails(e);
- return `<article class="entry${thumbnails?'':' entry-no-thumbs'}">
+ return `<article class="entry${thumbnails?'':' entry-no-thumbs'}" data-entry-date="${esc(e.date||'')}">
   <div class="entry-date"><div class="day">${d.day}</div><div class="month">${d.month}</div></div>
   <div class="entry-main">
    <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
@@ -1109,15 +1161,16 @@ function autoPasteClipboardOnNewEntry(){
 }
 function addVideoLinkRow(video={}){
  const container=$('videoLinksList'),row=document.createElement('section');row.className='video-link-item glass';
- row.innerHTML=`<div class="video-link-row-head"><strong class="video-link-number">VIDEO 01</strong><button type="button" class="remove-video-link" aria-label="移除这条视频链接">移除 ×</button></div><div class="video-link-fields"><div class="video-input-group"><label>视频来源链接</label><div class="video-source-line"><input class="video-source" type="url" placeholder="粘贴 YouTube / Bilibili / 其他平台链接"><button type="button" class="btn ghost paste-row-btn">粘贴</button><button type="button" class="btn parse-row-btn">解析 YouTube ↗</button></div></div><div class="video-input-group"><label>中字翻译链接</label><input class="video-translation" type="url" placeholder="粘贴该视频对应的中字翻译链接"></div></div>`;
+ row.innerHTML=`<div class="video-link-row-head"><strong class="video-link-number">VIDEO 01</strong><button type="button" class="remove-video-link" aria-label="移除这条视频链接">移除 ×</button></div><div class="video-link-fields"><div class="video-input-group"><label>视频来源链接</label><div class="video-source-line"><input class="video-source" type="url" placeholder="粘贴 YouTube / Bilibili / 其他平台链接"><button type="button" class="btn ghost paste-row-btn">粘贴</button><button type="button" class="btn parse-row-btn">解析 YouTube ↗</button></div></div><div class="video-input-group"><label>中字翻译链接</label><input class="video-translation" type="url" placeholder="粘贴该视频对应的中字翻译链接"></div></div><div class="duplicate-warning" hidden role="status" aria-live="polite"></div>`;
  row.querySelector('.video-source').value=video.source||'';row.querySelector('.video-translation').value=video.translationUrl||'';
  const input=row.querySelector('.video-source');
  input.addEventListener('focus',()=>{activeVideoInput=input});
+ row.querySelectorAll('.video-source,.video-translation').forEach(linkInput=>{linkInput.addEventListener('input',()=>checkDuplicateInput(linkInput));linkInput.addEventListener('change',()=>checkDuplicateInput(linkInput))});
  row.querySelector('.paste-row-btn').addEventListener('click',()=>pasteClipboardToVideo(input));
  row.querySelector('.parse-row-btn').addEventListener('click',()=>parseYouTube(input));
  input.addEventListener('paste',()=>{activeVideoInput=input;setTimeout(()=>{if(extractYouTubeId(input.value))parseYouTube(input)},180)});
  row.querySelector('.remove-video-link').addEventListener('click',()=>{if(document.querySelectorAll('.video-link-item').length>1){row.remove();renumberVideoRows()}});
- container.appendChild(row);renumberVideoRows();return row;
+ container.appendChild(row);renumberVideoRows();if(input.value.trim())checkDuplicateInput(input);const translationInput=row.querySelector('.video-translation');if(translationInput.value.trim())checkDuplicateInput(translationInput);return row;
 }
 function renderVideoLinkRows(videos){$('videoLinksList').innerHTML='';const items=Array.isArray(videos)&&videos.length?videos:[{source:'',translationUrl:''}];items.forEach(v=>addVideoLinkRow(v))}
 function collectVideoLinkRows(){return [...document.querySelectorAll('.video-link-item')].map(row=>({source:row.querySelector('.video-source').value.trim(),translationUrl:row.querySelector('.video-translation').value.trim()})).filter(v=>v.source||v.translationUrl)}
@@ -1190,7 +1243,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.
 let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,120)});
 ['typeFilter','tagFilter','yearFromFilter','yearToFilter','sortFilter','onlyLinks'].forEach(id=>$(id).addEventListener('change',render));
 document.querySelectorAll('[data-scope-filter]').forEach(b=>b.addEventListener('click',()=>{activeScope=b.dataset.scopeFilter;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
-function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));render()}
+function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));render()}
 $('clearFilters').onclick=clearFilters;
 $('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('#timeline .year-group')];const shouldOpen=groups.some(d=>!d.open);groups.forEach(d=>d.open=shouldOpen);persistOpenYearIds(shouldOpen?groups.map(d=>d.id):[]);updateToggleYearsLabel()};
 let viewScrolls={timeline:0,about:0},currentView='timeline',initialScrollRestored=false;
