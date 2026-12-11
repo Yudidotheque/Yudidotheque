@@ -1229,17 +1229,15 @@ body[data-theme="dark"] .date-segment input::placeholder,body[data-theme="dark"]
 
 /* Progressive archive rendering: quiet silver-glass continuation control. */
 .progressive-entry-wrap{display:flex;flex-direction:column;gap:12px;min-width:0}
-
-.archive-progress{display:flex;align-items:center;justify-content:center;gap:5px;margin:12px 0 8px;color:rgba(92,96,101,.72);font:10px/1.5 Inter,"Noto Sans SC",sans-serif;letter-spacing:.025em}
-.archive-progress strong{font:500 11px/1.3 Inter,"Noto Sans SC",sans-serif;color:rgba(75,79,84,.9);font-variant-numeric:tabular-nums}
-.progressive-controls{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0 7px}
-.archive-load-more{display:inline-flex;align-items:center;justify-content:center;align-self:center;min-height:36px;padding:8px 18px;border:1px solid rgba(124,132,140,.24);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(224,228,232,.56));color:rgba(67,72,78,.88);font:500 11px/1.2 Inter,"Noto Sans SC",sans-serif;letter-spacing:.025em;box-shadow:0 4px 14px rgba(64,72,80,.045),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.archive-load-more:hover{border-color:rgba(112,120,128,.38);background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(215,220,225,.72));transform:translateY(-1px)}
-.archive-load-more:disabled{opacity:.7;cursor:progress}
-@media(prefers-reduced-motion:reduce){.archive-load-more{transition:none}}
-
+.archive-load-more{align-self:center;min-height:34px;padding:7px 16px;border:1px solid rgba(124,132,140,.20);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(224,228,232,.52));color:rgba(67,72,78,.82);font:500 11px/1.2 Inter,"Noto Sans SC",sans-serif;letter-spacing:.035em;box-shadow:0 4px 14px rgba(64,72,80,.045),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.archive-load-more:hover{border-color:rgba(112,120,128,.34);background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(215,220,225,.68));transform:translateY(-1px)}
 .archive-load-more:focus-visible{outline:2px solid rgba(103,111,119,.46);outline-offset:3px}
 .archive-load-more.is-loading{opacity:.72;cursor:progress;transform:none}
+@media(prefers-reduced-motion:reduce){.archive-load-more{transition:none}}
+
+.year-loading-state,.year-load-error{margin:12px 0;padding:16px 18px;border:1px solid rgba(130,130,130,.14);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(224,224,224,.30));color:#686868;font-size:12px;}
+.year-load-error{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+body[data-theme="dark"] .year-loading-state,body[data-theme="dark"] .year-load-error{background:rgba(35,39,45,.72);border-color:rgba(255,255,255,.1);color:#d2d5d9;}
 </style>
 </head>
 <body>
@@ -1510,6 +1508,16 @@ let authUser=null,isArchiveAdmin=false,cloudConnected=false,cloudError='';
 let volatileBackup='[]';let persistentStorage=true;
 const localEntriesForMigration=loadEntries();
 let entries=SUPABASE_ENABLED?[]:localEntriesForMigration.slice();
+// Cloud pagination: the directory keeps searchable metadata only; full records are fetched by year or ID.
+const DIRECTORY_PAGE_SIZE=500;
+const YEAR_PAGE_SIZE=50;
+const LINK_INDEX_PAGE_SIZE=250;
+const DIRECTORY_COLUMNS='id,entry_date,title,program,song,primary_type,secondary_type,scope,format,tags,participants,notes,created_at,updated_at';
+let fullYearCache=new Map();
+let fullYearPromises=new Map();
+let videoLinkIndexEntries=null;
+let videoLinkIndexMap=null;
+let videoLinkIndexPromise=null;
 let activeDetailId=null;let activeScope='';let sortDirection='desc';let activeDateFrom='';let activeDateTo='';
 function normaliseEntry(e){
  const legacyType=String(e.type||'');
@@ -1647,10 +1655,12 @@ function canonicalLinkKey(value){
   return host+path+query;
  }catch{return safe.toLowerCase().replace(/\/$/,'')}
 }
+function linkIndexFor(id){return videoLinkIndexMap?.get(String(id))||null}
 function findDuplicateLinks(videos,editingId=''){
  const seenInForm=new Map(),matches=[];
  const existing=new Map();
- entries.filter(e=>String(e.id)!==String(editingId)).forEach(entry=>{
+ const sourceRows=videoLinkIndexEntries||entries;
+ sourceRows.filter(e=>String(e.id)!==String(editingId)).forEach(entry=>{
   getVideoItems(entry).forEach((video,index)=>[['视频来源',video.source],['中字链接',video.translationUrl]].forEach(([kind,url])=>{
    const key=canonicalLinkKey(url);if(!key)return;
    if(!existing.has(key))existing.set(key,[]);
@@ -1665,13 +1675,32 @@ function findDuplicateLinks(videos,editingId=''){
  }));
  return matches;
 }
-function entryHasLinks(e){return getVideoItems(e).some(v=>safeHttpUrl(v.source)||safeHttpUrl(v.translationUrl))}
-function getSelectedScope(){return activeScope}
+function entryHasLinks(e){const indexed=linkIndexFor(e.id);return getVideoItems(indexed||e).some(v=>safeHttpUrl(v.source)||safeHttpUrl(v.translationUrl))}
+function needsVideoLinkIndex(query){return /https?:\/\/|youtube|youtu\.be|bilibili|b23\.tv|douyin|instagram|weibo|\bBV[0-9A-Za-z]{10}\b/i.test(String(query||''))}
+async function ensureVideoLinkIndex(){
+ if(!SUPABASE_ENABLED||!supabaseClient)return entries;
+ if(videoLinkIndexEntries)return videoLinkIndexEntries;
+ if(videoLinkIndexPromise)return videoLinkIndexPromise;
+ videoLinkIndexPromise=(async()=>{
+  const rows=[];
+  for(let offset=0;;offset+=LINK_INDEX_PAGE_SIZE){
+   const {data,error}=await supabaseClient.from('archive_entries').select('id,entry_date,title,program,videos').order('entry_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).order('id',{ascending:true}).range(offset,offset+LINK_INDEX_PAGE_SIZE-1);
+   if(error)throw error;
+   const page=data||[];rows.push(...page);
+   if(page.length<LINK_INDEX_PAGE_SIZE)break;
+  }
+  videoLinkIndexEntries=rows.map(row=>cloudRowToEntry(row,true));
+  videoLinkIndexMap=new Map(videoLinkIndexEntries.map(entry=>[String(entry.id),entry]));
+  return videoLinkIndexEntries;
+ })();
+ try{return await videoLinkIndexPromise}catch(error){videoLinkIndexPromise=null;throw error}
+}
 function filtered(){
  const q=$('search').value.trim().toLocaleLowerCase();const t=$('typeFilter').value;const tag=$('tagFilter').value;
  const from=$('yearFromFilter').value;const to=$('yearToFilter').value;const onlyLinks=$('onlyLinks').checked;const sort=$('sortFilter').value;
  const filteredEntries=entries.filter(e=>{
-  const videoText=getVideoItems(e).flatMap(v=>[v.source,v.translationUrl]).join(' ');
+  const indexed=linkIndexFor(e.id);
+  const videoText=getVideoItems(indexed||e).flatMap(v=>[v.source,v.translationUrl]).join(' ');
   const hay=[e.title,e.program,e.song,e.type,e.typeDetail,e.scope,e.format,e.participants,e.notes,videoText,e.tags].join(' ').toLocaleLowerCase();
   const y=yearOf(e);const inRange=y==='未知日期'?(!from&&!to):((!from||Number(y)>=Number(from))&&(!to||Number(y)<=Number(to)));const inDateRange=validDate(e.date)&&(!activeDateFrom||e.date>=activeDateFrom)&&(!activeDateTo||e.date<=activeDateTo)&&(!activeDateFrom||!activeDateTo||activeDateFrom<=activeDateTo);
   return (!activeDateFrom&&!activeDateTo||inDateRange)&&(!q||hay.includes(q))&&(!t||e.type===t)&&(!tag||parseTags(e.tags).includes(tag))&&(!activeScope||e.scope===activeScope)&&inRange&&(!onlyLinks||entryHasLinks(e));
@@ -1701,85 +1730,93 @@ function yearAnchorId(year){return `year-${String(year).replace(/[^\w\u4e00-\u9f
 function syncFloatingYearIslandVisibility(){}
 function updateFloatingYearIsland(){}
 function updateFloatingYearActive(){}
-function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'})})}
+async function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;await populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'})})}
 
 function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
 function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0]}
 function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
 function flashDateTarget(element){if(!element)return;element.classList.remove('date-nav-highlight');void element.offsetWidth;element.classList.add('date-nav-highlight');setTimeout(()=>element.classList.remove('date-nav-highlight'),1500)}
 function scrollToDateTarget(element,message){if(!element){dateNavStatus(message||'没有找到对应的时间线位置。','warning');return}const yearGroup=element.closest('.year-group');if(yearGroup){yearGroup.open=true;populateYearGroup(yearGroup);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id))}requestAnimationFrame(()=>requestAnimationFrame(()=>{element.scrollIntoView({behavior:'smooth',block:'start'});flashDateTarget(element);dateNavStatus(message||'已定位到对应时间段。','success')}))}
-function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const group=$(`year-${year}`);if(group){group.open=true;populateYearGroup(group)}const target=$(`month-${year}-${month}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
-function jumpToExactDate(date){if(!validDate(date)){dateNavStatus('请先选择一个有效日期。','warning');return}resetFiltersForDateNavigation();render();const [year,month]=date.split('-');const yearGroup=$(`year-${year}`);if(yearGroup){yearGroup.open=true;populateYearGroup(yearGroup)}const matches=[...document.querySelectorAll('#timeline .entry[data-entry-date]')].filter(card=>card.dataset.entryDate===date);if(matches.length){const yearGroup=matches[0].closest('.year-group');if(yearGroup)yearGroup.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{matches[0].scrollIntoView({behavior:'smooth',block:'center'});matches.forEach(flashDateTarget);dateNavStatus(`${date}：找到 ${matches.length} 条档案记录。`,'success')}));return}const target=$(`month-${year}-${month}`);if(target)scrollToDateTarget(target,`${date} 当天没有记录，已定位到该月份。`);else dateNavStatus(`${date} 所在月份暂无档案记录。`,'warning')}
-function jumpToUnknownDates(){resetFiltersForDateNavigation();render();const target=$('year-未知日期');if(target){target.open=true;populateYearGroup(target)}if(target)scrollToDateTarget(target,`已定位到未知日期，共 ${entries.filter(e=>!validDate(e.date)).length} 条记录。`);else dateNavStatus('目前没有未知日期的档案记录。','warning')}
+async function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const group=$(`year-${year}`);if(group){group.open=true;await populateYearGroup(group)}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
+async function jumpToExactDate(date){if(!validDate(date)){dateNavStatus('请先选择一个有效日期。','warning');return}resetFiltersForDateNavigation();render();const [year,month]=date.split('-');const yearGroup=$(`year-${year}`);if(yearGroup){yearGroup.open=true;await populateYearGroup(yearGroup)}const matches=[...document.querySelectorAll('#timeline .entry[data-entry-date]')].filter(card=>card.dataset.entryDate===date);if(matches.length){requestAnimationFrame(()=>requestAnimationFrame(()=>{matches[0].scrollIntoView({behavior:'smooth',block:'center'});matches.forEach(flashDateTarget);dateNavStatus(`${date}：找到 ${matches.length} 条档案记录。`,'success')}));return}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(target)scrollToDateTarget(target,`${date} 当天没有记录，已定位到该月份。`);else dateNavStatus(`${date} 所在月份暂无档案记录。`,'warning')}
+async function jumpToUnknownDates(){resetFiltersForDateNavigation();render();const target=$('year-未知日期');if(target){target.open=true;await populateYearGroup(target)}if(target)scrollToDateTarget(target,`已定位到未知日期，共 ${entries.filter(e=>!validDate(e.date)).length} 条记录。`);else dateNavStatus('目前没有未知日期的档案记录。','warning')}
 $('jumpMonthBtn').addEventListener('click',()=>jumpToMonth($('dateJumpYear').value,$('dateJumpMonth').value));
 $('jumpExactDateBtn').addEventListener('click',()=>jumpToExactDate($('dateJumpExact').value));
 $('dateJumpExact').addEventListener('change',()=>{if($('dateJumpExact').value){$('dateJumpYear').value=$('dateJumpExact').value.slice(0,4);$('dateJumpMonth').value=$('dateJumpExact').value.slice(5,7)}});
 $('applyDateRangeBtn').addEventListener('click',()=>{const from=$('dateRangeFrom').value,to=$('dateRangeTo').value;if(!from&&!to){dateNavStatus('请选择开始日期或结束日期。','warning');return}if(from&&to&&from>to){dateNavStatus('开始日期不能晚于结束日期。','warning');return}activeDateFrom=from;activeDateTo=to;syncFilterUrl();render();const count=filtered().length;dateNavStatus(`已筛选 ${from||'不限'} 至 ${to||'不限'}，共 ${count} 条记录。`,'success');$('timeline').scrollIntoView({behavior:'smooth',block:'start'})});
 $('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';$('yearFromFilter').value='';$('yearToFilter').value='';syncFilterUrl();render();dateNavStatus('已清除日期筛选。','success')});
 $('unknownDateJumpBtn').addEventListener('click',jumpToUnknownDates);
-function checkDuplicateInput(input){const row=input?.closest?.('.video-link-item');if(!row)return;const warning=row.querySelector('.duplicate-warning');if(!warning)return;const key=canonicalLinkKey(input.value);if(!key){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const editingId=$('entryId').value;let existingMatch=null;for(const entry of entries){if(String(entry.id)===String(editingId))continue;for(const video of getVideoItems(entry)){for(const [kind,url] of [['视频来源',video.source],['中字链接',video.translationUrl]]){if(canonicalLinkKey(url)===key){existingMatch={entry,kind};break}}if(existingMatch)break}if(existingMatch)break}let formMatch=null;const allInputs=[...document.querySelectorAll('.video-link-item .video-source,.video-link-item .video-translation')];for(const other of allInputs){if(other===input)continue;if(canonicalLinkKey(other.value)===key){const otherRow=other.closest('.video-link-item');formMatch={index:Math.max(1,[...document.querySelectorAll('.video-link-item')].indexOf(otherRow)+1),kind:other.classList.contains('video-source')?'视频来源':'中字链接'};break}}if(!existingMatch&&!formMatch){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const messages=[];if(existingMatch)messages.push(`此链接已收录于「${existingMatch.entry.title||existingMatch.entry.program||'未命名记录'}」（${existingMatch.entry.date||'未知日期'}，已有${existingMatch.kind}）`);if(formMatch)messages.push(`当前表单第 ${formMatch.index} 条的${formMatch.kind}也使用了相同链接`);warning.textContent='⚠ 检测到重复链接：'+messages.join('；')+'。建议先检查已有档案。';warning.hidden=false;row.classList.add('has-duplicate')}
+async function checkDuplicateInput(input){
+ const row=input?.closest?.('.video-link-item');if(!row)return;
+ const warning=row.querySelector('.duplicate-warning');if(!warning)return;
+ const key=canonicalLinkKey(input.value);
+ if(!key){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}
+ const keyAtStart=key,editingId=$('entryId').value;
+ if(SUPABASE_ENABLED&&!videoLinkIndexEntries){warning.hidden=false;warning.textContent='正在检查云端全部档案中的重复链接…';}
+ try{await ensureVideoLinkIndex()}catch(error){warning.hidden=false;warning.textContent='暂时无法完成全库查重，请确认网络连接后再试。';row.classList.add('has-duplicate');return}
+ if(canonicalLinkKey(input.value)!==keyAtStart)return;
+ let existingMatch=null;
+ const sourceRows=videoLinkIndexEntries||entries;
+ for(const entry of sourceRows){if(String(entry.id)===String(editingId))continue;for(const video of getVideoItems(entry)){for(const [kind,url] of [['视频来源',video.source],['中字链接',video.translationUrl]]){if(canonicalLinkKey(url)===keyAtStart){existingMatch={entry,kind};break}}if(existingMatch)break}if(existingMatch)break}
+ let formMatch=null;
+ const allInputs=[...document.querySelectorAll('.video-link-item .video-source,.video-link-item .video-translation')];
+ for(const other of allInputs){if(other===input)continue;if(canonicalLinkKey(other.value)===keyAtStart){const otherRow=other.closest('.video-link-item');formMatch={index:Math.max(1,[...document.querySelectorAll('.video-link-item')].indexOf(otherRow)+1),kind:other.classList.contains('video-source')?'视频来源':'中字链接'};break}}
+ if(!existingMatch&&!formMatch){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}
+ const messages=[];
+ if(existingMatch)messages.push(`此链接已收录于「${existingMatch.entry.title||existingMatch.entry.program||'未命名记录'}」（${existingMatch.entry.date||'未知日期'}，已有${existingMatch.kind}）`);
+ if(formMatch)messages.push(`当前表单第 ${formMatch.index} 条的${formMatch.kind}也使用了相同链接`);
+ warning.textContent='⚠ 检测到重复链接：'+messages.join('；')+'。建议先检查已有档案。';warning.hidden=false;row.classList.add('has-duplicate');
+}
+
 let yearRenderData=new Map();
 function bindRenderedCards(container){container.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showDetail(b.dataset.open));container.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit))}
-// Progressive rendering prevents large expanded months from creating every card and
-// thumbnail node in one synchronous operation. Data and archive records stay unchanged.
-const ARCHIVE_RENDER_BATCH_SIZE = 12;
-let progressiveListData = new Map();
-let progressiveLoadObserver = null;
-function progressiveEntriesMarkup(items, key, extraClass=''){
- const safeKey=String(key);
- progressiveListData.set(safeKey, items.slice());
- const initial=items.slice(0,ARCHIVE_RENDER_BATCH_SIZE);
- const hasMore=items.length>initial.length;
- const progress=`<div class="archive-progress" data-progress-for="${esc(safeKey)}" aria-live="polite">已显示 <strong>${initial.length}</strong> / <strong>${items.length}</strong> 条档案</div>`;
- const more=hasMore?`<button class="archive-load-more" type="button" data-progressive-more="${esc(safeKey)}" aria-live="polite">加载下一批 ${Math.min(ARCHIVE_RENDER_BATCH_SIZE,items.length-initial.length)} 条 · 还剩 ${items.length-initial.length} 条</button>`:'';
- return `<div class="progressive-entry-wrap"><div class="entries ${extraClass}" data-progressive-key="${esc(safeKey)}" data-rendered-count="${initial.length}">${initial.map(e=>card(e)).join('')}</div><div class="progressive-controls">${progress}${more}</div></div>`;
+function yearDataFromEntries(year){
+ const items=filtered().filter(entry=>yearOf(entry)===year);
+ const months={};
+ items.forEach(entry=>{const key=validDate(entry.date)?entry.date.slice(5,7):'unknown';(months[key]??=[]).push(entry)});
+ return {entries:items,months};
 }
-function appendProgressiveBatch(button){
- if(!button||button.dataset.loading==='1')return;
- const key=button.dataset.progressiveMore,items=progressiveListData.get(key),wrap=button.closest('.progressive-entry-wrap'),list=wrap?.querySelector('.entries[data-progressive-key]');
- if(!items||!list){button.remove();return}
- const start=Number(list.dataset.renderedCount)||0;
- if(start>=items.length){button.remove();return}
- button.dataset.loading='1';button.disabled=true;button.classList.add('is-loading');button.textContent='正在载入档案…';
- requestAnimationFrame(()=>{
-  const next=items.slice(start,start+ARCHIVE_RENDER_BATCH_SIZE);
-  list.insertAdjacentHTML('beforeend',next.map(e=>card(e)).join(''));
-  const rendered=start+next.length;list.dataset.renderedCount=String(rendered);
-  const progress=wrap.querySelector('[data-progress-for]');
-  if(progress)progress.innerHTML=`已显示 <strong>${rendered}</strong> / <strong>${items.length}</strong> 条档案`;
-  bindRenderedCards(list);updateResponsiveThumbnails(list);
-  if(rendered>=items.length){button.remove()}
-  else{const remaining=items.length-rendered;button.dataset.loading='0';button.disabled=false;button.classList.remove('is-loading');button.textContent=`加载下一批 ${Math.min(ARCHIVE_RENDER_BATCH_SIZE,remaining)} 条 · 还剩 ${remaining} 条`}
- });
-}
-function bindProgressiveLoading(root){
- // Loading is deliberately manual: the visible counter makes the batch size
- // transparent and prevents IntersectionObserver from silently appending items.
- root.querySelectorAll('[data-progressive-more]').forEach(button=>{
-  if(button.dataset.bound==='1')return;
-  button.dataset.bound='1';
-  button.addEventListener('click',()=>appendProgressiveBatch(button));
- });
-}
-function populateYearGroup(group){
- if(!group||group.dataset.rendered==='1')return;
- const year=group.dataset.year,data=yearRenderData.get(year);if(!data)return;
- const host=group.querySelector('.year-months');if(!host)return;
+function renderYearContent(host,year,data){
  if(year==='未知日期'){
-  host.innerHTML=progressiveEntriesMarkup(data.entries,'unknown-date','unknown-date-entries');
+  host.innerHTML=`<div class="entries unknown-date-entries">${data.entries.map(entry=>card(entry)).join('')}</div>`;
  }else{
-  const sortDirection=$('sortFilter').value==='asc'?'asc':'desc';
+  const direction=$('sortFilter').value==='asc'?'asc':'desc';
   const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-  const monthKeys=Object.keys(data.months).sort((a,b)=>{if(a==='unknown')return sortDirection==='asc'?-1:1;if(b==='unknown')return sortDirection==='asc'?1:-1;return sortDirection==='asc'?Number(a)-Number(b):Number(b)-Number(a)});
+  const monthKeys=Object.keys(data.months).sort((a,b)=>{if(a==='unknown')return direction==='asc'?-1:1;if(b==='unknown')return direction==='asc'?1:-1;return direction==='asc'?Number(a)-Number(b):Number(b)-Number(a)});
   host.innerHTML=monthKeys.map(key=>{
    const items=data.months[key],monthNumber=key==='unknown'?0:Number(key),monthTitle=monthNumber?`${monthNumber}月`:'未注明月份',monthCaption=monthNumber?monthNames[monthNumber-1]:'DATE NOT SET';
-   return `<section class="month-group" id="month-${esc(year)}-${esc(key)}"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div>${progressiveEntriesMarkup(items,`${year}::${key}`)}</section>`;
+   return `<section class="month-group" id="month-${esc(year)}-${esc(key)}"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div><div class="entries">${items.map(entry=>card(entry)).join('')}</div></section>`;
   }).join('');
  }
- group.dataset.rendered='1';bindRenderedCards(host);updateResponsiveThumbnails(host);bindProgressiveLoading(host);
+ host.dataset.loadedYear=year;
+ bindRenderedCards(host);updateResponsiveThumbnails(host);
 }
+async function populateYearGroup(group,force=false){
+ if(!group)return;
+ if(group.dataset.rendered==='1'&&!force)return;
+ if(group.dataset.loading==='1'&&group._populatePromise)return group._populatePromise;
+ const year=group.dataset.year,host=group.querySelector('.year-months');if(!host)return;
+ group.dataset.loading='1';
+ const needsFetch=SUPABASE_ENABLED&&!fullYearCache.has(year);
+ if(needsFetch)host.innerHTML=`<div class="year-loading-state" role="status">正在从云端读取 ${esc(year)} 年档案…</div>`;
+ group._populatePromise=(async()=>{
+  try{
+   if(needsFetch)await loadFullYear(year);
+   const data=yearDataFromEntries(year);
+   yearRenderData.set(year,data);
+   renderYearContent(host,year,data);
+   group.dataset.rendered='1';group.dataset.loading='0';
+  }catch(error){
+   group.dataset.loading='0';group.dataset.rendered='0';
+   host.innerHTML=`<div class="year-load-error"><span>暂时无法加载这一年的档案：${esc(error.message||'网络连接错误')}</span><button type="button" class="btn ghost" data-retry-year>重试</button></div>`;
+   host.querySelector('[data-retry-year]')?.addEventListener('click',()=>{group.dataset.rendered='0';group.dataset.loading='0';group._populatePromise=null;populateYearGroup(group,true)});
+  }
+ })();
+ return group._populatePromise;
+}
+
+
 function render(){
- progressiveListData=new Map();
  updateStats();if(!urlFiltersInitialized&&(cloudConnected||!SUPABASE_ENABLED)){restoreUrlFilters();urlFiltersInitialized=true}refreshDateNavigatorYears();refreshAllCustomSelects();updateStorageStatus();const root=$('timeline');
  const existingGroups=[...root.querySelectorAll('.year-group')];if(existingGroups.length)persistOpenYearIds(existingGroups.filter(group=>group.open).map(group=>group.id));
  if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError){$('filteredCount').textContent='正在加载档案…';root.innerHTML=`<div class="loading-state" role="status" aria-live="polite"><p class="loading-title">正在整理 Yudidothèque 的档案……</p><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;$('yearIndex').innerHTML='';updateFloatingYearIsland([]);updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
@@ -1793,6 +1830,7 @@ function render(){
  root.querySelectorAll('.year-group').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)populateYearGroup(group);setTimeout(()=>{persistOpenYearIds([...root.querySelectorAll('.year-group[open]')].map(g=>g.id));updateToggleYearsLabel()},0)}));root.querySelectorAll('.year-group[open]').forEach(populateYearGroup);updateToggleYearsLabel();requestAnimationFrame(updateFloatingYearActive);restoreScrollAfterInitialRender();
 }
 $('yearIndex').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(link){e.preventDefault();jumpToYearFromLink(link)}});
+
 function safeHttpUrl(value){
  try{const u=new URL(String(value||'').trim());return (u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch{return ''}
 }
@@ -1858,6 +1896,7 @@ function updateResponsiveThumbnails(root=document){
  });
 }
 window.addEventListener('resize',()=>requestAnimationFrame(()=>updateResponsiveThumbnails()),{passive:true});
+
 
 function card(e){
  const d=dateParts(e.date),q=$('search').value.trim(),title=e.title||e.program||'未命名记录';
@@ -1955,27 +1994,37 @@ function openNew(){
  if(!canManageArchive()){alert('只有登录并通过授权的管理员才能新增档案。');return}
  $('entryForm').reset();$('entryId').value='';$('formTitle').textContent='Add an entry';setEntryDate('');setUnknownDateMode(false);syncTagPresetButtons();
  setEntryType('');setScopeChoice('');renderVideoLinkRows([]);refreshAllCustomSelects();resetYtForm('粘贴 YouTube 链接后会自动解析；也可以点击「解析 YouTube」手动解析。');
- $('formBackdrop').classList.add('open');$('title').focus();autoPasteClipboardOnNewEntry();
+ $('formBackdrop').classList.add('open');$('title').focus();void ensureVideoLinkIndex().catch(()=>{});autoPasteClipboardOnNewEntry();
 }
-function openEdit(id){
+async function openEdit(id){
  lastModalTrigger=document.activeElement;
- if(!canManageArchive()){alert('只有管理员可以编辑档案。');return}
- const e=entries.find(x=>x.id===id);if(!e)return;$('entryForm').reset();$('entryId').value=e.id;
+ if(!canManageArchive()){alert('只有登录并通过授权的管理员才能编辑档案。');return}
+ let e;
+ try{e=await ensureFullEntry(id)}catch(error){alert('无法读取完整档案：'+error.message);return}
+ if(!e)return;
+ $('entryForm').reset();$('entryId').value=e.id;
  ['title','program','song','format','tags','participants','notes'].forEach(k=>$(k).value=e[k]||'');setEntryDate(e.date||'');setUnknownDateMode(!validDate(e.date));syncTagPresetButtons();
  setEntryType(e.type||'',e.typeDetail||'');setScopeChoice(e.scope||'');renderVideoLinkRows(getVideoItems(e));
- $('formTitle').textContent='Edit this entry';refreshAllCustomSelects();resetYtForm('可以为这条行程添加多个视频链接；每一条视频都可以单独填写中字链接。');$('formBackdrop').classList.add('open');
+ $('formTitle').textContent='Edit this entry';refreshAllCustomSelects();resetYtForm('可以为这条记录添加多个视频链接；每一条视频都可以单独填写中字链接。');$('formBackdrop').classList.add('open');
+ void ensureVideoLinkIndex().catch(()=>{});
 }
-function showDetail(id,options={}){
+async function showDetail(id,options={}){
  lastModalTrigger=document.activeElement;
- const e=entries.find(x=>x.id===id);if(!e)return;activeDetailId=id;if(options.syncUrl!==false)history.pushState({entry:id},'',location.pathname+location.search+'#entry/'+encodeURIComponent(id));$('detailTitle').textContent=e.title||e.program||'Archive entry';$('editEntryBtn').hidden=!canManageArchive();$('deleteEntryBtn').hidden=!canManageArchive();
+ if(options.syncUrl!==false)history.pushState({entry:id},'',location.pathname+location.search+'#entry/'+encodeURIComponent(id));
+ $('detailTitle').textContent='Archive entry';$('detailGrid').innerHTML='<dt>档案详情</dt><dd>正在从云端读取完整记录…</dd>';$('editEntryBtn').hidden=!canManageArchive();$('deleteEntryBtn').hidden=!canManageArchive();$('detailBackdrop').classList.add('open');
+ let e;try{e=await ensureFullEntry(id)}catch(error){$('detailGrid').innerHTML=`<dt>加载失败</dt><dd>${esc(error.message||'无法读取档案')}</dd>`;return}
+ if(!e){$('detailGrid').innerHTML='<dt>未找到档案</dt><dd>这条记录可能已被删除。</dd>';return}
+ activeDetailId=id;$('detailTitle').textContent=e.title||e.program||'Archive entry';$('editEntryBtn').hidden=!canManageArchive();$('deleteEntryBtn').hidden=!canManageArchive();
  const videos=getVideoItems(e);const linkRows=videos.map((v,i)=>`<div class="detail-video-row"><span>视频 ${i+1}</span><div>${v.source?linkChip(v.source):''}${v.translationUrl?linkChip(v.translationUrl,'中字'):''}</div></div>`).join('');
  const rows=[['自定义标题',e.title],['日期',e.date||'未知日期'],['节目名称',e.program],['歌曲名称',e.song],['一级类型',e.type],['二级分类',e.typeDetail],['个人 / 团体',e.scope],['补充说明',e.format],['自定义标签',e.tags],['合作成员 / 相关人员',e.participants],['视频链接组',linkRows],['档案备注',e.notes]];
- $('detailGrid').innerHTML=rows.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='视频链接组'?v:esc(v)}</dd>`).join('')||'<dt>暂无信息</dt><dd>这条记录还没有填写详细内容。</dd>';$('detailBackdrop').classList.add('open');$('copyEntryLinkBtn').onclick=async()=>{const url=location.href.replace(/#entry\/.+$/,'')+'#entry/'+encodeURIComponent(id);try{await navigator.clipboard.writeText(url);$('copyEntryLinkBtn').textContent='已复制档案链接 ✓'}catch{prompt('复制这条档案链接：',url)}}
+ $('detailGrid').innerHTML=rows.filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='视频链接组'?v:esc(v)}</dd>`).join('')||'<dt>暂无信息</dt><dd>这条记录还没有填写详细信息。</dd>';
+ $('copyEntryLinkBtn').onclick=async()=>{const url=location.href.replace(/#entry\/.+$/,'')+'#entry/'+encodeURIComponent(id);try{await navigator.clipboard.writeText(url);$('copyEntryLinkBtn').textContent='已复制档案链接 ✓'}catch{prompt('复制这条档案链接：',url)}}
 }
+
 function closeModal(id){const box=$(id);if(box)box.classList.remove('open');if(id==='detailBackdrop'&&location.hash.startsWith('#entry/'))history.replaceState({},'',location.pathname+location.search);const focusTarget=lastModalTrigger;lastModalTrigger=null;if(focusTarget&&focusTarget.isConnected)requestAnimationFrame(()=>focusTarget.focus({preventScroll:true}))}
 document.addEventListener('keydown',e=>{const open=document.querySelector('.modal-backdrop.open');if(!open)return;if(e.key==='Escape'){e.preventDefault();closeModal(open.id);return}if(e.key==='Tab'){const items=[...open.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&el.offsetParent!==null);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 
-function syncEntryRoute(){const match=location.hash.match(/^#entry\/(.+)$/);if(!match){if($('detailBackdrop').classList.contains('open'))$('detailBackdrop').classList.remove('open');return}let id='';try{id=decodeURIComponent(match[1])}catch{id=match[1]}if(entries.some(e=>String(e.id)===String(id)))showDetail(id,{syncUrl:false});}
+function syncEntryRoute(){const match=location.hash.match(/^#entry\/(.+)$/);if(!match){if($('detailBackdrop').classList.contains('open'))$('detailBackdrop').classList.remove('open');return}let id='';try{id=decodeURIComponent(match[1])}catch{id=match[1]}if(id)showDetail(id,{syncUrl:false});}
 window.addEventListener('popstate',syncEntryRoute);window.addEventListener('hashchange',syncEntryRoute);
 
 async function deleteEntry(id){
@@ -1983,7 +2032,7 @@ async function deleteEntry(id){
  if(!canManageArchive()){alert('当前账号没有管理员权限。');return}
  const {error}=await supabaseClient.from('archive_entries').delete().eq('id',String(id));
  if(error){alert('删除失败：'+error.message);return}
- entries=entries.filter(x=>x.id!==id);closeModal('detailBackdrop');render();setImportStatus('档案已从云端删除。','success');
+ entries=entries.filter(x=>x.id!==id);fullYearCache=new Map();fullYearPromises=new Map();videoLinkIndexEntries=null;videoLinkIndexMap=null;videoLinkIndexPromise=null;closeModal('detailBackdrop');render();setImportStatus('档案已从云端删除。','success');
 }
 const TITLE_PREFIXES=['BESTie - ','郑有智 - '];
 function applyTitlePrefix(prefix){
@@ -2013,6 +2062,7 @@ $('entryForm').addEventListener('submit',async ev=>{
  if(!record.type){alert('请选择视频内容类型。');document.querySelector('.type-category-btn')?.focus();return}
  if(record.date&&!validDate(record.date)){alert('日期格式无效，请重新选择日期。');return}
  for(const video of record.videos){if(video.source&&!safeHttpUrl(video.source)){alert('有一条视频来源链接格式不正确，请检查链接。');return}if(video.translationUrl&&!safeHttpUrl(video.translationUrl)){alert('有一条中字翻译链接格式不正确，请检查链接。');return}}
+  try{await ensureVideoLinkIndex()}catch(error){const proceed=confirm('暂时无法从云端读取全库链接索引，无法确认是否与未加载年份重复。仍要继续保存吗？');if(!proceed)return}
   const duplicateMatches=findDuplicateLinks(record.videos,id);
   if(duplicateMatches.length){const lines=duplicateMatches.slice(0,4).map(match=>match.withinForm?`本次输入：第 ${match.index+1} 条的${match.kind}与第 ${match.firstIndex+1} 条链接重复`:`「${match.entry.title||match.entry.program||'未命名记录'}」${match.entry.date||'未知日期'}（已有${match.existingKind}）`);const extra=duplicateMatches.length>4?`\n另有 ${duplicateMatches.length-4} 处重复匹配。`:'';const proceed=confirm(`发现疑似重复链接（${duplicateMatches.length} 处）：\n\n${[...new Set(lines)].join('\n')}${extra}\n\n仍要保存这条记录吗？`);if(!proceed)return}
  record.createdAt=entries.find(e=>e.id===id)?.createdAt||new Date().toISOString();
@@ -2021,17 +2071,19 @@ $('entryForm').addEventListener('submit',async ev=>{
  const {error}=await supabaseClient.from('archive_entries').upsert(row,{onConflict:'id'});
  submitButton.disabled=false;submitButton.textContent='保存记录';
  if(error){alert('云端保存失败：'+error.message);return}
- const index=entries.findIndex(e=>e.id===id);if(index>=0)entries[index]=normalized;else entries.push(normalized);
+ normalized._fullLoaded=true;const index=entries.findIndex(e=>e.id===id);if(index>=0)entries[index]=normalized;else entries.push(normalized);
+ fullYearCache=new Map();fullYearPromises=new Map();videoLinkIndexEntries=null;videoLinkIndexMap=null;videoLinkIndexPromise=null;
  closeModal('formBackdrop');render();setImportStatus('档案已成功保存到云端。','success');
 });
 $('addBtn').onclick=openNew;$('navAddBtn').onclick=openNew;$('exploreBtn').onclick=()=>{saveViewState();applyView('timeline');viewScrolls.timeline=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('timelineView').scrollIntoView({behavior:'smooth',block:'start'});saveViewState(); }));};$('editEntryBtn').onclick=()=>{closeModal('detailBackdrop');openEdit(activeDetailId)};$('deleteEntryBtn').onclick=()=>deleteEntry(activeDetailId);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeModal(b.id)}));
-let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{syncFilterUrl();render()},120)});
-['typeFilter','tagFilter','yearFromFilter','yearToFilter','sortFilter','onlyLinks'].forEach(id=>$(id).addEventListener('change',()=>{syncFilterUrl();render()}));
+let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(async()=>{const q=$('search').value.trim();if(needsVideoLinkIndex(q)){try{await ensureVideoLinkIndex()}catch(error){dateNavStatus('视频链接索引暂时无法加载，当前搜索将匹配档案文字信息。','warning')}}syncFilterUrl();render()},180)});
+['typeFilter','tagFilter','yearFromFilter','yearToFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',()=>{syncFilterUrl();render()}));
+$('onlyLinks').addEventListener('change',async()=>{if($('onlyLinks').checked){try{await ensureVideoLinkIndex()}catch(error){alert('暂时无法读取全库视频链接索引，请检查网络后再试。');$('onlyLinks').checked=false}}syncFilterUrl();render()});
 document.querySelectorAll('[data-scope-filter]').forEach(b=>b.addEventListener('click',()=>{activeScope=b.dataset.scopeFilter;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x===b));syncFilterUrl();render()}));
 function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl();render()}
 $('clearFilters').onclick=clearFilters;
-$('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('#timeline .year-group')];const shouldOpen=groups.some(d=>!d.open);groups.forEach(d=>d.open=shouldOpen);persistOpenYearIds(shouldOpen?groups.map(d=>d.id):[]);updateToggleYearsLabel()};
+$('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('#timeline .year-group')];const shouldOpen=groups.some(d=>!d.open);if(shouldOpen&&SUPABASE_ENABLED&&!confirm('展开全部年份会逐年从云端加载完整档案，可能产生多次请求。仍要继续吗？'))return;groups.forEach(d=>d.open=shouldOpen);persistOpenYearIds(shouldOpen?groups.map(d=>d.id):[]);updateToggleYearsLabel()};
 let viewScrolls={timeline:0,about:0},currentView='about',initialScrollRestored=false;
 try{const saved=JSON.parse(sessionStorage.getItem(VIEW_SCROLL_KEY)||'{}');if(saved&&typeof saved==='object')viewScrolls={...viewScrolls,...(saved.scrolls||{})}}catch{}
 viewScrolls.about=0;
@@ -2054,10 +2106,37 @@ const COLS=[['date','日期'],['title','自定义标题'],['program','节目名�
 function fileDate(){return new Date().toISOString().slice(0,10)}
 function download(name,content,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function setImportStatus(msg,kind=''){const el=$('importStatus');el.textContent=msg;el.style.color=kind==='error'?'#986d6d':kind==='success'?'#687c71':'';el.hidden=!canManageArchive()}
-$('exportBtn').onclick=()=>{download('Yudidotheque_Content_Log_'+fileDate()+'.csv','\ufeff'+[COLS.map(c=>csvEscape(c[1])).join(','),...entries.map(e=>COLS.map(c=>csvEscape(c[0]==='videos'?JSON.stringify(getVideoItems(e)):e[c[0]])).join(','))].join('\r\n'),'text/csv;charset=utf-8');setImportStatus(`已导出 ${entries.length} 条 CSV 记录。`,'success')};
+async function fetchAllCloudEntries(){
+ if(!SUPABASE_ENABLED||!supabaseClient)return entries.slice();
+ const all=[];const pageSize=100;
+ for(let offset=0;;offset+=pageSize){
+  const {data,error}=await supabaseClient.from('archive_entries').select('*').order('entry_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).order('id',{ascending:true}).range(offset,offset+pageSize-1);
+  if(error)throw error;const page=data||[];all.push(...page.map(row=>{const entry=cloudRowToEntry(row,true);delete entry._fullLoaded;return entry}));if(page.length<pageSize)break;
+ }
+ return all;
+}
+async function exportAllRecords(format='json'){
+ if(!canManageArchive())return;
+ const button=format==='csv'?$('exportBtn'):null;
+ if(button){button.disabled=true;button.textContent='正在准备…'}
+ setImportStatus('正在从云端分页读取完整档案…','');
+ try{
+  const records=await fetchAllCloudEntries();
+  if(format==='csv'){
+   download('Yudidotheque_Content_Log_'+fileDate()+'.csv','\ufeff'+[COLS.map(c=>csvEscape(c[1])).join(','),...records.map(e=>COLS.map(c=>csvEscape(c[0]==='videos'?JSON.stringify(getVideoItems(e)):e[c[0]])).join(','))].join('\r\n'),'text/csv;charset=utf-8');
+   setImportStatus(`已导出 ${records.length} 条完整 CSV 记录。`,'success');
+  }else{
+   const payload={schemaVersion:BACKUP_VERSION,archive:'Yudidothèque',exportedAt:new Date().toISOString(),entries:records};
+   download('Yudidotheque_Backup_v'+BACKUP_VERSION+'_'+fileDate()+'.json',JSON.stringify(payload,null,2),'application/json');
+   setImportStatus(`JSON v${BACKUP_VERSION} 完整备份已下载，共 ${records.length} 条记录。`,'success');
+  }
+ }catch(error){setImportStatus('导出失败：'+error.message,'error')}
+ finally{if(button){button.disabled=false;button.textContent='导出 CSV'}}
+}
+$('exportBtn').onclick=()=>exportAllRecords('csv');
 $('templateBtn').onclick=()=>{download('Yudidotheque_CSV_Template.csv','\ufeff'+COLS.map(c=>csvEscape(c[1])).join(',')+'\r\n','text/csv;charset=utf-8');setImportStatus('CSV 模板已下载。','success')};
-function exportBackup(){const payload={schemaVersion:BACKUP_VERSION,archive:'Yudidothèque',exportedAt:new Date().toISOString(),entries};download('Yudidotheque_Backup_v'+BACKUP_VERSION+'_'+fileDate()+'.json',JSON.stringify(payload,null,2),'application/json');setImportStatus(`JSON v${BACKUP_VERSION} 备份已下载，共 ${entries.length} 条记录。`,'success')}
-$('backupBtn').onclick=exportBackup;$('storageBackupBtn').onclick=exportBackup;$('importBtn').onclick=()=>$('fileInput').click();
+$('backupBtn').onclick=()=>exportAllRecords('json');$('storageBackupBtn').onclick=()=>exportAllRecords('json');
+$('importBtn').onclick=()=>$('fileInput').click();
 function parseCSV(text){const rows=[];let row=[],v='',q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&q&&n==='"'){v+='"';i++}else if(c==='"'){q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v);rows.push(row)}return rows}
 $('fileInput').onchange=async ev=>{
  const file=ev.target.files[0];if(!file)return;if(!canManageArchive()){setImportStatus('只有管理员可以导入记录。','error');ev.target.value='';return}let added=0,skipped=0,errors=[];const beforeImport=entries.slice();
@@ -2072,7 +2151,8 @@ $('fileInput').onchange=async ev=>{
    for(let ri=1;ri<rows.length;ri++){const row=rows[ri],e={id:newId()};COLS.forEach((c,i)=>e[c[0]]=map[i]>=0?(row[map[i]]||'').trim():'');if(!e.date&&!e.title&&!e.program){skipped++;errors.push(`第 ${ri+1} 行缺少日期和标题/节目名称`);continue}if(e.date&&!validDate(e.date)){skipped++;errors.push(`第 ${ri+1} 行日期格式无效：${e.date}`);continue}if(!e.scope)e.scope='个人';e.createdAt=new Date().toISOString();entries.push(normaliseEntry(e));added++}
   }
   if(added){
-   const {error}=await supabaseClient.from('archive_entries').upsert(entries.map(entryToCloudRow),{onConflict:'id'});
+   const newlyImported=entries.slice(beforeImport.length);
+   const {error}=await supabaseClient.from('archive_entries').upsert(newlyImported.map(entryToCloudRow),{onConflict:'id'});
    if(error){entries=beforeImport;throw new Error('云端导入失败：'+error.message)}
    await loadCloudEntries();render();
   }
@@ -2261,15 +2341,66 @@ function entryToCloudRow(entry){
   created_at:e.createdAt||new Date().toISOString(),updated_at:new Date().toISOString()
  };
 }
-function cloudRowToEntry(row){
- return normaliseEntry({id:row.id,date:row.entry_date||'',title:row.title||'',program:row.program||'',song:row.song||'',type:row.primary_type||'其他',typeDetail:row.secondary_type||'',scope:row.scope||'个人',format:row.format||'',tags:row.tags||[],participants:row.participants||'',notes:row.notes||'',videos:Array.isArray(row.videos)?row.videos:[],createdAt:row.created_at||''});
+function cloudRowToEntry(row,isFull=true){
+ const entry=normaliseEntry({id:row.id,date:row.entry_date||'',title:row.title||'',program:row.program||'',song:row.song||'',type:row.primary_type||'其他',typeDetail:row.secondary_type||'',scope:row.scope||'个人',format:row.format||'',tags:row.tags||[],participants:row.participants||'',notes:row.notes||'',videos:Array.isArray(row.videos)?row.videos:[],createdAt:row.created_at||''});
+ entry._fullLoaded=!!isFull;
+ return entry;
+}
+function mergeFullRecords(records){
+ const map=new Map(entries.map((entry,index)=>[String(entry.id),index]));
+ for(const record of records){const index=map.get(String(record.id));if(index!==undefined)entries[index]=record;else{map.set(String(record.id),entries.length);entries.push(record)}}
+}
+async function fetchCloudDirectory(){
+ const all=[];
+ for(let offset=0;;offset+=DIRECTORY_PAGE_SIZE){
+  const {data,error}=await supabaseClient.from('archive_entries').select(DIRECTORY_COLUMNS).order('entry_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).order('id',{ascending:true}).range(offset,offset+DIRECTORY_PAGE_SIZE-1);
+  if(error)throw error;const page=data||[];all.push(...page.map(row=>cloudRowToEntry(row,false)));if(page.length<DIRECTORY_PAGE_SIZE)break;
+ }
+ return all;
+}
+async function loadFullYear(year){
+ if(fullYearCache.has(year))return fullYearCache.get(year);
+ if(fullYearPromises.has(year))return fullYearPromises.get(year);
+ const promise=(async()=>{
+  const rows=[];
+  for(let offset=0;;offset+=YEAR_PAGE_SIZE){
+   let query=supabaseClient.from('archive_entries').select('*');
+   if(year==='未知日期')query=query.is('entry_date',null);
+   else query=query.gte('entry_date',`${year}-01-01`).lt('entry_date',`${Number(year)+1}-01-01`);
+   query=query.order('entry_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}).order('id',{ascending:true}).range(offset,offset+YEAR_PAGE_SIZE-1);
+   const {data,error}=await query;if(error)throw error;
+   const page=data||[];rows.push(...page.map(row=>cloudRowToEntry(row,true)));if(page.length<YEAR_PAGE_SIZE)break;
+  }
+  fullYearCache.set(year,rows);mergeFullRecords(rows);return rows;
+ })();
+ fullYearPromises.set(year,promise);
+ try{return await promise}finally{fullYearPromises.delete(year)}
+}
+async function ensureFullEntry(id){
+ const current=entries.find(entry=>String(entry.id)===String(id));
+ if(current&&current._fullLoaded!==false)return current;
+ if(!SUPABASE_ENABLED||!supabaseClient)return current||null;
+ const {data,error}=await supabaseClient.from('archive_entries').select('*').eq('id',String(id)).maybeSingle();
+ if(error)throw error;if(!data)return null;
+ const full=cloudRowToEntry(data,true);mergeFullRecords([full]);
+ const year=yearOf(full);if(fullYearCache.has(year)){const rows=fullYearCache.get(year).filter(entry=>String(entry.id)!==String(full.id));rows.push(full);fullYearCache.set(year,rows)}
+ return full;
 }
 async function loadCloudEntries(){
- if(!supabaseClient)return;
- const {data,error}=await supabaseClient.from('archive_entries').select('*').order('entry_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});
- if(error){cloudConnected=false;cloudError=error.message;entries=[];updateAccessUI();updateStorageStatus();setImportStatus('无法读取云端档案：'+error.message,'error');render();return false}
- entries=(data||[]).map(cloudRowToEntry);cloudConnected=true;cloudError='';updateAccessUI();render();syncEntryRoute();return true;
+ if(!supabaseClient)return false;
+ cloudConnected=false;cloudError='';updateAccessUI();
+ try{
+  entries=await fetchCloudDirectory();
+  fullYearCache=new Map();fullYearPromises=new Map();videoLinkIndexEntries=null;videoLinkIndexMap=null;videoLinkIndexPromise=null;
+  cloudConnected=true;cloudError='';updateAccessUI();render();syncEntryRoute();
+  const q=$('search')?.value||'';
+  if(needsVideoLinkIndex(q)||$('onlyLinks')?.checked){try{await ensureVideoLinkIndex();render()}catch(error){console.warn('Video URL index unavailable',error)}}
+  return true;
+ }catch(error){
+  cloudConnected=false;cloudError=error.message||String(error);entries=[];updateAccessUI();updateStorageStatus();setImportStatus('无法读取云端档案：'+cloudError,'error');render();return false;
+ }
 }
+
 async function refreshAdminState(){
  if(!supabaseClient){authUser=null;isArchiveAdmin=false;updateAccessUI();return}
  const {data,error}=await supabaseClient.auth.getUser();
