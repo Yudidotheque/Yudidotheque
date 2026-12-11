@@ -1332,6 +1332,68 @@ body[data-theme="dark"] .entry-actions .icon-btn[data-open]{
  .back-to-top{position:fixed!important;left:auto!important;top:auto!important;right:calc(14px + env(safe-area-inset-right,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;z-index:9999!important;padding:9px 11px}
 }
 
+
+
+/* 2026-12-12: compact mobile header — keep admin login beside the brand. */
+@media (max-width:700px){
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:8px 10px;
+    padding:10px 12px;
+    min-height:0;
+  }
+  .topbar .brand{
+    order:1;
+    flex:0 1 auto;
+    min-width:0;
+    max-width:100%;
+  }
+  .topbar .brand-name,
+  .topbar .brand-sub{
+    white-space:nowrap;
+  }
+  .topbar .top-actions{
+    order:2;
+    display:flex;
+    align-items:center;
+    flex:0 0 auto;
+    width:auto;
+    min-width:0;
+    margin-left:8px;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    gap:6px;
+  }
+  .topbar .top-actions .admin-login-control{
+    order:-1;
+    flex:0 0 auto;
+    margin:0;
+    min-height:36px;
+    padding:7px 10px;
+    font-size:9px;
+  }
+  .topbar .top-actions .cloud-controls{
+    order:1;
+    flex:0 0 auto;
+    width:auto;
+    gap:5px;
+  }
+  .topbar .top-actions .cloud-status-pill{
+    font-size:7px;
+    padding:6px 7px;
+  }
+  .topbar .nav{
+    order:3;
+    flex:1 0 100%;
+    width:100%;
+    justify-content:center;
+    margin:0;
+  }
+}
+
 </style>
 </head>
 <body>
