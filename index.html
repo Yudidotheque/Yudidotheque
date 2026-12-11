@@ -1368,8 +1368,6 @@ body[data-theme="dark"] .entry-actions .icon-btn[data-open]{
    <div class="section-head"><div><h2>About this archive</h2><p>关于 Yudidothèque</p></div></div>
    <div class="about-grid">
     <div class="about-copy glass">
-     <div class="eyebrow">LES FRAGMENTS DE YUDI, LES ÉCHOS D'UJI</div>
-     <p class="about-intro">Yudidothèque 是一份关于郑有智的个人数字档案，以时间为线索，整理她的舞台、音乐剧、综艺、电台、采访、幕后花絮与影像片段。</p>
      <div class="about-meaning">
       <div class="meaning-block">
        <h3 class="meaning-title">Yudidothèque</h3>
@@ -2173,7 +2171,7 @@ let viewScrolls={timeline:0,about:0},currentView='about',initialScrollRestored=f
 try{const saved=JSON.parse(sessionStorage.getItem(VIEW_SCROLL_KEY)||'{}');if(saved&&typeof saved==='object')viewScrolls={...viewScrolls,...(saved.scrolls||{})}}catch{}
 viewScrolls.about=0;
 function saveViewState(){viewScrolls[currentView]=window.scrollY;try{sessionStorage.setItem(VIEW_SCROLL_KEY,JSON.stringify({view:currentView,scrolls:viewScrolls}))}catch{}}
-function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';$('timelineView').hidden=about;$('aboutView').hidden=!about;const island=$('floatingYearIsland');if(island)island.hidden=about||!$('floatingYearNavList').children.length;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));if(typeof syncFloatingYearIslandVisibility==='function')syncFloatingYearIslandVisibility();}
+function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';$('top').style.display=about?'':'none';$('timelineView').hidden=about;$('aboutView').hidden=!about;const island=$('floatingYearIsland');if(island)island.hidden=about||!$('floatingYearNavList').children.length;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));if(typeof syncFloatingYearIslandVisibility==='function')syncFloatingYearIslandVisibility();}
 function restoreViewScroll(view=currentView){const y=Math.max(0,Number(viewScrolls[view]||0));requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'})))}
 function restoreScrollAfterInitialRender(){if(initialScrollRestored)return;if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError)return;initialScrollRestored=true;applyView(currentView);restoreViewScroll(currentView)}
 let scrollSaveTimer=null;window.addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(saveViewState,120)},{passive:true});
