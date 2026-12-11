@@ -1226,6 +1226,14 @@ body[data-theme="dark"] .date-segment input::placeholder,body[data-theme="dark"]
 }
 @media(max-width:380px){.entry-thumb,.entry-thumb:nth-child(n+2){width:62px;height:47px;flex-basis:62px}}
 
+
+/* Progressive archive rendering: quiet silver-glass continuation control. */
+.progressive-entry-wrap{display:flex;flex-direction:column;gap:12px;min-width:0}
+.archive-load-more{align-self:center;min-height:34px;padding:7px 16px;border:1px solid rgba(124,132,140,.20);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(224,228,232,.52));color:rgba(67,72,78,.82);font:500 11px/1.2 Inter,"Noto Sans SC",sans-serif;letter-spacing:.035em;box-shadow:0 4px 14px rgba(64,72,80,.045),inset 0 1px 0 rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.archive-load-more:hover{border-color:rgba(112,120,128,.34);background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(215,220,225,.68));transform:translateY(-1px)}
+.archive-load-more:focus-visible{outline:2px solid rgba(103,111,119,.46);outline-offset:3px}
+.archive-load-more.is-loading{opacity:.72;cursor:progress;transform:none}
+@media(prefers-reduced-motion:reduce){.archive-load-more{transition:none}}
 </style>
 </head>
 <body>
@@ -1706,12 +1714,65 @@ $('unknownDateJumpBtn').addEventListener('click',jumpToUnknownDates);
 function checkDuplicateInput(input){const row=input?.closest?.('.video-link-item');if(!row)return;const warning=row.querySelector('.duplicate-warning');if(!warning)return;const key=canonicalLinkKey(input.value);if(!key){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const editingId=$('entryId').value;let existingMatch=null;for(const entry of entries){if(String(entry.id)===String(editingId))continue;for(const video of getVideoItems(entry)){for(const [kind,url] of [['视频来源',video.source],['中字链接',video.translationUrl]]){if(canonicalLinkKey(url)===key){existingMatch={entry,kind};break}}if(existingMatch)break}if(existingMatch)break}let formMatch=null;const allInputs=[...document.querySelectorAll('.video-link-item .video-source,.video-link-item .video-translation')];for(const other of allInputs){if(other===input)continue;if(canonicalLinkKey(other.value)===key){const otherRow=other.closest('.video-link-item');formMatch={index:Math.max(1,[...document.querySelectorAll('.video-link-item')].indexOf(otherRow)+1),kind:other.classList.contains('video-source')?'视频来源':'中字链接'};break}}if(!existingMatch&&!formMatch){warning.hidden=true;warning.textContent='';row.classList.remove('has-duplicate');return}const messages=[];if(existingMatch)messages.push(`此链接已收录于「${existingMatch.entry.title||existingMatch.entry.program||'未命名记录'}」（${existingMatch.entry.date||'未知日期'}，已有${existingMatch.kind}）`);if(formMatch)messages.push(`当前表单第 ${formMatch.index} 条的${formMatch.kind}也使用了相同链接`);warning.textContent='⚠ 检测到重复链接：'+messages.join('；')+'。建议先检查已有档案。';warning.hidden=false;row.classList.add('has-duplicate')}
 let yearRenderData=new Map();
 function bindRenderedCards(container){container.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showDetail(b.dataset.open));container.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit))}
-function populateYearGroup(group){if(!group||group.dataset.rendered==='1')return;const year=group.dataset.year,data=yearRenderData.get(year);if(!data)return;const host=group.querySelector('.year-months');if(!host)return;
- if(year==='未知日期'){host.innerHTML=`<div class="entries unknown-date-entries">${data.entries.map(e=>card(e)).join('')}</div>`}
- else{const sortDirection=$('sortFilter').value==='asc'?'asc':'desc';const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];const monthKeys=Object.keys(data.months).sort((a,b)=>{if(a==='unknown')return sortDirection==='asc'?-1:1;if(b==='unknown')return sortDirection==='asc'?1:-1;return sortDirection==='asc'?Number(a)-Number(b):Number(b)-Number(a)});host.innerHTML=monthKeys.map(key=>{const items=data.months[key],monthNumber=key==='unknown'?0:Number(key),monthTitle=monthNumber?`${monthNumber}月`:'未注明月份',monthCaption=monthNumber?monthNames[monthNumber-1]:'DATE NOT SET';return `<section class="month-group" id="month-${esc(year)}-${esc(key)}"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div><div class="entries">${items.map(e=>card(e)).join('')}</div></section>`}).join('')}
- group.dataset.rendered='1';bindRenderedCards(host);updateResponsiveThumbnails(host);
+// Progressive rendering prevents large expanded months from creating every card and
+// thumbnail node in one synchronous operation. Data and archive records stay unchanged.
+const ARCHIVE_RENDER_BATCH_SIZE = 12;
+let progressiveListData = new Map();
+let progressiveLoadObserver = null;
+function progressiveEntriesMarkup(items, key, extraClass=''){
+ const safeKey=String(key);
+ progressiveListData.set(safeKey, items.slice());
+ const initial=items.slice(0,ARCHIVE_RENDER_BATCH_SIZE);
+ const hasMore=items.length>initial.length;
+ return `<div class="progressive-entry-wrap"><div class="entries ${extraClass}" data-progressive-key="${esc(safeKey)}" data-rendered-count="${initial.length}">${initial.map(e=>card(e)).join('')}</div>${hasMore?`<button class="archive-load-more" type="button" data-progressive-more="${esc(safeKey)}" aria-live="polite">继续浏览 · 还剩 ${items.length-initial.length} 条</button>`:''}</div>`;
+}
+function appendProgressiveBatch(button){
+ if(!button||button.dataset.loading==='1')return;
+ const key=button.dataset.progressiveMore,items=progressiveListData.get(key),list=button.previousElementSibling;
+ if(!items||!list){button.remove();return}
+ const start=Number(list.dataset.renderedCount)||0;
+ if(start>=items.length){button.remove();return}
+ button.dataset.loading='1';
+ if(progressiveLoadObserver)progressiveLoadObserver.unobserve(button);
+ button.classList.add('is-loading');button.textContent='正在载入档案…';
+ requestAnimationFrame(()=>{
+  const next=items.slice(start,start+ARCHIVE_RENDER_BATCH_SIZE);
+  list.insertAdjacentHTML('beforeend',next.map(e=>card(e)).join(''));
+  const rendered=start+next.length;list.dataset.renderedCount=String(rendered);
+  bindRenderedCards(list);updateResponsiveThumbnails(list);
+  if(rendered>=items.length){button.remove()}
+  else{button.dataset.loading='0';button.classList.remove('is-loading');button.textContent=`继续浏览 · 还剩 ${items.length-rendered} 条`;if(progressiveLoadObserver)progressiveLoadObserver.observe(button)}
+ });
+}
+function bindProgressiveLoading(root){
+ const buttons=[...root.querySelectorAll('[data-progressive-more]')];
+ if(!buttons.length)return;
+ if('IntersectionObserver' in window){
+  if(!progressiveLoadObserver)progressiveLoadObserver=new IntersectionObserver(records=>records.forEach(record=>{if(record.isIntersecting)appendProgressiveBatch(record.target)}),{root:null,rootMargin:'480px 0px',threshold:0});
+  buttons.forEach(button=>{if(button.dataset.bound==='1')return;button.dataset.bound='1';button.addEventListener('click',()=>appendProgressiveBatch(button));progressiveLoadObserver.observe(button)});
+ }else{
+  buttons.forEach(button=>{if(button.dataset.bound==='1')return;button.dataset.bound='1';button.addEventListener('click',()=>appendProgressiveBatch(button))});
+ }
+}
+function populateYearGroup(group){
+ if(!group||group.dataset.rendered==='1')return;
+ const year=group.dataset.year,data=yearRenderData.get(year);if(!data)return;
+ const host=group.querySelector('.year-months');if(!host)return;
+ if(year==='未知日期'){
+  host.innerHTML=progressiveEntriesMarkup(data.entries,'unknown-date','unknown-date-entries');
+ }else{
+  const sortDirection=$('sortFilter').value==='asc'?'asc':'desc';
+  const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  const monthKeys=Object.keys(data.months).sort((a,b)=>{if(a==='unknown')return sortDirection==='asc'?-1:1;if(b==='unknown')return sortDirection==='asc'?1:-1;return sortDirection==='asc'?Number(a)-Number(b):Number(b)-Number(a)});
+  host.innerHTML=monthKeys.map(key=>{
+   const items=data.months[key],monthNumber=key==='unknown'?0:Number(key),monthTitle=monthNumber?`${monthNumber}月`:'未注明月份',monthCaption=monthNumber?monthNames[monthNumber-1]:'DATE NOT SET';
+   return `<section class="month-group" id="month-${esc(year)}-${esc(key)}"><div class="month-label"><span class="month-name">${monthTitle}</span><small>${monthCaption} <i>·</i> ${items.length} ENTRIES</small></div>${progressiveEntriesMarkup(items,`${year}::${key}`)}</section>`;
+  }).join('');
+ }
+ group.dataset.rendered='1';bindRenderedCards(host);updateResponsiveThumbnails(host);bindProgressiveLoading(host);
 }
 function render(){
+ progressiveListData=new Map();
  updateStats();if(!urlFiltersInitialized&&(cloudConnected||!SUPABASE_ENABLED)){restoreUrlFilters();urlFiltersInitialized=true}refreshDateNavigatorYears();refreshAllCustomSelects();updateStorageStatus();const root=$('timeline');
  const existingGroups=[...root.querySelectorAll('.year-group')];if(existingGroups.length)persistOpenYearIds(existingGroups.filter(group=>group.open).map(group=>group.id));
  if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError){$('filteredCount').textContent='正在加载档案…';root.innerHTML=`<div class="loading-state" role="status" aria-live="polite"><p class="loading-title">正在整理 Yudidothèque 的档案……</p><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;$('yearIndex').innerHTML='';updateFloatingYearIsland([]);updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
