@@ -1238,6 +1238,85 @@ body[data-theme="dark"] .date-segment input::placeholder,body[data-theme="dark"]
 .year-loading-state,.year-load-error{margin:12px 0;padding:16px 18px;border:1px solid rgba(130,130,130,.14);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(224,224,224,.30));color:#686868;font-size:12px;}
 .year-load-error{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 body[data-theme="dark"] .year-loading-state,body[data-theme="dark"] .year-load-error{background:rgba(35,39,45,.72);border-color:rgba(255,255,255,.1);color:#d2d5d9;}
+
+
+/* 2026-12 About & header responsive refinement: one light theme, clear admin action, quiet editorial typography. */
+.theme-toggle{display:none!important}
+#adminLoginBtn,#adminLogoutBtn{
+  min-height:38px;padding:9px 14px;border:1px solid rgba(104,110,116,.27);
+  border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(224,225,226,.72));
+  color:#52585e;font-size:10px;letter-spacing:.08em;
+  box-shadow:0 5px 14px rgba(65,70,75,.08),inset 0 1px rgba(255,255,255,.98);
+}
+#adminLoginBtn:hover,#adminLogoutBtn:hover{background:linear-gradient(145deg,#fff,rgba(216,218,220,.82));border-color:rgba(90,96,102,.42);color:#3e454b}
+.about-grid{grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);align-items:center;gap:clamp(20px,4vw,54px)}
+.about-copy{min-width:0}
+.about-meaning{margin:0;padding:clamp(24px,3.3vw,38px);}
+.meaning-title{
+  font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif SC","SimSun",serif!important;
+  font-weight:400!important;font-style:normal;letter-spacing:.01em;color:#55595e;
+}
+.meaning-title-fr{
+  font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif SC","SimSun",serif!important;
+  font-size:clamp(23px,2.45vw,31px)!important;line-height:1.55!important;
+  font-style:italic!important;font-weight:400!important;letter-spacing:.012em;
+}
+.about-meaning .meaning-block p,
+.about-meaning .meaning-poem p{
+  font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif SC","SimSun",serif!important;
+  font-size:clamp(14px,1.25vw,16px)!important;line-height:2.05!important;
+  font-weight:400!important;letter-spacing:.025em;color:#666b70;
+}
+.meaning-motto{margin-top:0}
+.meaning-poem{margin-top:25px;padding-left:19px;border-left:1px solid rgba(125,130,135,.38)}
+.about-meaning .meaning-poem p{margin:0 0 18px!important}
+.about-meaning .meaning-poem p:last-child{margin-bottom:0!important}
+.archive-disclaimer{font-family:var(--body-font);font-weight:400;line-height:1.9}
+/* Keep the same editorial serif family on desktop and mobile; only scale size for fit. */
+.entry-title{
+  font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif SC","SimSun",serif!important;
+  font-weight:400!important;
+}
+.year-label{
+  font-family:"Times New Roman",Georgia,"Bodoni 72","Didot","Songti SC","STSong","Noto Serif SC",serif!important;
+  font-style:normal!important;font-weight:400!important;
+}
+.entry-date .day{
+  font-family:"Times New Roman",Georgia,"Bodoni 72","Didot","Songti SC","STSong","Noto Serif SC",serif!important;
+  font-style:normal!important;font-weight:400!important;
+}
+@media(max-width:980px){
+  .topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "nav nav";align-items:center;gap:10px 12px;padding:11px 13px}
+  .topbar .brand{grid-area:brand;order:0;min-width:0}
+  .topbar .top-actions{grid-area:actions;order:0;width:auto;max-width:100%;margin:0;justify-self:end;display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:0}
+  .topbar .cloud-controls{order:0;width:auto;display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:0}
+  .topbar .cloud-status-pill{display:none!important}
+  .topbar .nav{grid-area:nav;order:0;width:100%;margin:2px 0 0;justify-content:center;overflow-x:auto;overflow-y:hidden}
+  .topbar .nav button{flex:0 0 auto;white-space:nowrap}
+  #adminLoginBtn,#adminLogoutBtn{min-height:37px;padding:8px 13px;font-size:10px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(218,220,222,.82));border-color:rgba(95,101,107,.34);color:#484f55;box-shadow:0 5px 13px rgba(65,70,75,.11),inset 0 1px white}
+}
+@media(max-width:700px){
+  .about-grid{grid-template-columns:1fr;gap:16px}
+  .about-copy{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .about-meaning{margin:0;padding:23px 20px 22px;border-radius:18px}
+  .meaning-title{font-size:21px!important;line-height:1.5!important}
+  .meaning-title-fr{font-size:clamp(21px,6vw,25px)!important;line-height:1.55!important}
+  .about-meaning .meaning-block p,.about-meaning .meaning-poem p{font-size:14px!important;line-height:2.05!important}
+  .meaning-divider{margin:17px 0 19px}
+  .meaning-poem{margin-top:22px;padding-left:14px}
+  .about-visual{min-height:190px}
+  .entry-title{font-size:16px!important;line-height:1.34!important}
+  .year-label{font-size:25px!important}
+  .entry-date .day{font-size:27px!important}
+}
+@media(max-width:390px){
+  .brand-name{font-size:15px}
+  .brand-sub{font-size:7px;letter-spacing:.18em}
+  #adminLoginBtn,#adminLogoutBtn{padding:7px 10px;font-size:9px}
+  .topbar .nav button{padding:8px 10px;font-size:10px}
+  .about-meaning{padding:20px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -1253,7 +1332,7 @@ body[data-theme="dark"] .year-loading-state,body[data-theme="dark"] .year-load-e
   </nav>
   <div class="top-actions">
    <div class="cloud-controls"><span class="cloud-status-pill" id="cloudStatusPill">云端连接检查中</span><button class="btn ghost cloud-action" id="adminLoginBtn" type="button">管理员登录</button><button class="btn ghost cloud-action" id="adminMigrateBtn" type="button" hidden>迁移本机记录</button><button class="btn ghost cloud-action" id="adminLogoutBtn" type="button" hidden>退出登录</button></div>
-   <button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="切换暗色模式">☾ 夜间</button><button class="btn dark" id="navAddBtn" hidden>＋ 新增记录</button>
+   <button class="btn dark" id="navAddBtn" hidden>＋ 新增记录</button>
   </div>
  </header>
 
@@ -1280,24 +1359,21 @@ body[data-theme="dark"] .year-loading-state,body[data-theme="dark"] .year-load-e
 
  <main id="aboutView">
   <section class="archive-panel glass">
-   <div class="section-head"><div><h2>About this archive</h2><p>关于 Yudidothèque</p></div></div>
    <div class="about-grid">
     <div class="about-copy glass">
-     <div class="eyebrow">LES FRAGMENTS DE YUDI, LES ÉCHOS D'UJI</div>
-     <p class="about-intro">Yudidothèque 是一份关于郑有智的个人数字档案，以时间为线索，整理她的舞台、音乐剧、综艺、电台、采访、幕后花絮与影像片段。</p>
      <div class="about-meaning">
       <div class="meaning-block">
        <h3 class="meaning-title">Yudidothèque</h3>
        <p>一个以 Yudi 为名的收藏之所</p>
       </div>
       <div class="meaning-divider"></div>
-      <div class="meaning-block">
-       <h3 class="meaning-title meaning-title-fr">Les fragments de Yudi, les échos d’Uji.</h3>
-       <p>「Yudi 的碎片 Uji 的回响」</p>
+      <div class="meaning-block meaning-motto">
+       <h3 class="meaning-title meaning-title-fr">Les fragments de Yudi<br>Les échos d'Uji</h3>
+       <p>「Yudi 的碎片Uji 的回响」</p>
       </div>
       <div class="meaning-poem">
        <p>让散落的碎片有迹可循<br>让远去的回响永不落幕</p>
-       <p>愿所有关于 Yudi 的碎片 都能在此相逢<br>愿所有属于 Uji 的回响 永远有人聆听</p>
+       <p>愿所有关于Yudi的碎片都能在此相逢<br>愿所有属于Uji的回响永远有人聆听</p>
       </div>
      </div>
      <div class="notice archive-disclaimer">本网站为非官方个人整理档案，仅用于资料整理与交流。视频及相关内容版权归原平台与原权利人所有；如涉及权利问题，请联系档案整理者处理。</div>
@@ -1491,7 +1567,6 @@ const TYPE_CONFIG={
  '其他':{icon:'⋯',label:'附加信息',options:[],hint:'用于暂时无法归入其他内容性质的影像记录。'}
 };
 const STORAGE_KEY='yudidotheque_entries_v1';
-const THEME_KEY='yudidotheque_theme_v2';
 const YEAR_EXPANSION_KEY='yudidotheque_year_expansion_v2';
 const VIEW_SCROLL_KEY='yudidotheque_view_scroll_v1';
 const BACKUP_VERSION=3;
@@ -2099,8 +2174,6 @@ $('timeline').addEventListener('toggle',event=>{if(event.target?.matches?.('.yea
 
 const backToTopBtn=$('backToTopBtn');function updateBackToTop(){if(backToTopBtn)backToTopBtn.classList.toggle('is-visible',window.scrollY>420)}window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop();backToTopBtn?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
-function applyTheme(theme){document.body.dataset.theme=theme;$('themeToggle').textContent=theme==='dark'?'☼ 日间':'☾ 夜间';$('themeToggle').setAttribute('aria-label',theme==='dark'?'切换浅色模式':'切换暗色模式');try{localStorage.setItem(THEME_KEY,theme)}catch{}}
-let savedTheme='light';try{savedTheme=localStorage.getItem(THEME_KEY)||'light'}catch{}applyTheme(savedTheme);$('themeToggle').onclick=()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
 function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 const COLS=[['date','日期'],['title','自定义标题'],['program','节目名称'],['song','歌曲名称'],['type','一级类型'],['typeDetail','二级分类'],['scope','个人/团体'],['source','首条视频来源链接'],['translationUrl','首条中字翻译链接'],['videos','全部视频链接组 JSON'],['format','补充说明'],['tags','自定义标签'],['participants','合作成员/相关人员'],['notes','备注']];
 function fileDate(){return new Date().toISOString().slice(0,10)}
