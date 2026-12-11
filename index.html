@@ -104,7 +104,7 @@ main{margin-top:23px}.metrics{display:grid;grid-template-columns:repeat(4,minmax
 @media(max-width:700px){.yt-link-row{grid-template-columns:1fr}.yt-link-row button{width:100%}.yt-key-row{flex-wrap:wrap}.yt-key-row input{flex-basis:100%}.yt-key-row button{flex:1}.yt-assist-head{align-items:flex-start}.yt-assist-head span{max-width:240px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
-/* Yudidothèque refinement pass: hierarchy, accessibility, filters and night theme */
+/* Yudidothèque refinement pass: hierarchy, accessibility and filters */
 :root{
  --accent:#74869d;--accent-strong:#596e87;--accent-soft:#e9eef5;--accent-line:rgba(116,134,157,.34);
  --body-font:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
@@ -114,7 +114,7 @@ body{font-family:var(--body-font)}
 .hero h1,.section-head h2,.entry-title,.metric .num,.modal-head h2{font-family:var(--serif)}
 .hero-tagline{font-family:var(--serif);font-size:17px;line-height:1.7;margin-bottom:24px}
 .top-actions{display:flex;align-items:center;gap:8px}
-.theme-toggle{min-height:40px;color:var(--accent-strong);border-color:var(--accent-line);background:rgba(255,255,255,.52)}
+.admin-login-control{min-height:40px;color:#5f5f5f;border-color:rgba(95,95,95,.22);background:rgba(255,255,255,.62);box-shadow:0 5px 15px rgba(70,70,70,.055),inset 0 1px rgba(255,255,255,.94)}
 .btn.dark{background:linear-gradient(135deg,#7e91aa,#61758e);border-color:rgba(255,255,255,.86);box-shadow:0 9px 20px rgba(88,111,140,.2),inset 0 1px rgba(255,255,255,.5)}
 .btn.dark:hover{background:linear-gradient(135deg,#7085a0,#536982)}
 .nav button.active{color:var(--accent-strong);border-color:rgba(116,134,157,.22);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(232,238,246,.86))}
@@ -268,7 +268,7 @@ body:after{opacity:.32;mix-blend-mode:screen}
  box-shadow:0 10px 24px rgba(95,95,95,.17),inset 0 1px rgba(255,255,255,.48);
 }
 .btn.dark:hover,.tool-btn.tool-primary:hover{background:linear-gradient(135deg,#999,#666)}
-.theme-toggle{color:#5f5f5f;border-color:rgba(95,95,95,.22);background:rgba(255,255,255,.62)}
+.admin-login-control{color:#5f5f5f;border-color:rgba(95,95,95,.22);background:rgba(255,255,255,.72)}
 .nav button.active{color:#5f5f5f;border-color:rgba(95,95,95,.18);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(223,223,223,.62));box-shadow:0 6px 18px rgba(70,70,70,.07),inset 0 1px white}
 .metric,.metric:nth-child(even),.metric:nth-child(3){
  background:linear-gradient(135deg,rgba(255,255,255,.83),rgba(239,239,239,.60));
@@ -515,7 +515,7 @@ body[data-theme="dark"] .entry-program{color:#b8c1cc}
 .admin-login-status.error{color:#986d6d;border-color:rgba(170,110,110,.24)}
 .admin-login-status.success{color:#687c71;border-color:rgba(120,150,125,.24)}
 body[data-theme="dark"] .cloud-status-pill,body[data-theme="dark"] .admin-login-status{background:rgba(31,37,46,.72);color:#d0d7e0;border-color:rgba(222,231,241,.18)}
-@media(max-width:700px){.cloud-controls{order:2;width:100%;gap:5px}.cloud-status-pill{font-size:7px;padding:7px 8px}.cloud-action{font-size:8px;padding:7px 8px}.top-actions{width:100%;flex-wrap:wrap;justify-content:flex-end}.top-actions .theme-toggle{margin-left:auto}}
+@media(max-width:700px){.cloud-controls{order:2;width:100%;gap:5px}.cloud-status-pill{font-size:7px;padding:7px 8px}.cloud-action{font-size:8px;padding:7px 8px}.top-actions{width:100%;flex-wrap:wrap;justify-content:flex-end}.top-actions .admin-login-control{margin-left:auto;order:0}}
 
 
 /* Custom tag shortcuts: soft glass chips, multi-selectable without limiting free-text tags. */
@@ -1323,6 +1323,15 @@ body[data-theme="dark"] .entry-actions .icon-btn[data-open]{
   .entry-main{padding-right:44px !important}
 }
 
+
+/* Mobile controls requested: administrator access at the upper right; back-to-top pinned to the lower-right safe area. */
+.admin-login-control{min-height:40px;border-radius:13px;padding:9px 13px;letter-spacing:.045em}
+@media(max-width:700px){
+ .top-actions .admin-login-control{margin-left:auto;order:0;min-height:40px;padding:9px 13px;font-size:9px}
+ .cloud-controls{order:2;width:100%;gap:5px}
+ .back-to-top{position:fixed!important;left:auto!important;top:auto!important;right:calc(14px + env(safe-area-inset-right,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;z-index:9999!important;padding:9px 11px}
+}
+
 </style>
 </head>
 <body>
@@ -1337,8 +1346,9 @@ body[data-theme="dark"] .entry-actions .icon-btn[data-open]{
    <button data-view="timeline">时间线 <span>Timeline</span></button>
   </nav>
   <div class="top-actions">
-   <div class="cloud-controls"><span class="cloud-status-pill" id="cloudStatusPill">云端连接检查中</span><button class="btn ghost cloud-action" id="adminLoginBtn" type="button">管理员登录</button><button class="btn ghost cloud-action" id="adminMigrateBtn" type="button" hidden>迁移本机记录</button><button class="btn ghost cloud-action" id="adminLogoutBtn" type="button" hidden>退出登录</button></div>
-   <button class="btn ghost theme-toggle" id="themeToggle" type="button" aria-label="切换暗色模式">☾ 夜间</button><button class="btn dark" id="navAddBtn" hidden>＋ 新增记录</button>
+   <div class="cloud-controls"><span class="cloud-status-pill" id="cloudStatusPill">云端连接检查中</span><button class="btn ghost cloud-action" id="adminMigrateBtn" type="button" hidden>迁移本机记录</button><button class="btn ghost cloud-action" id="adminLogoutBtn" type="button" hidden>退出登录</button></div>
+   <button class="btn ghost cloud-action admin-login-control" id="adminLoginBtn" type="button">管理员登录</button>
+   <button class="btn dark" id="navAddBtn" hidden>＋ 新增记录</button>
   </div>
  </header>
 
@@ -1574,7 +1584,6 @@ const TYPE_CONFIG={
  '其他':{icon:'⋯',label:'附加信息',options:[],hint:'用于暂时无法归入其他内容性质的影像记录。'}
 };
 const STORAGE_KEY='yudidotheque_entries_v1';
-const THEME_KEY='yudidotheque_theme_v2';
 const YEAR_EXPANSION_KEY='yudidotheque_year_expansion_v2';
 const VIEW_SCROLL_KEY='yudidotheque_view_scroll_v1';
 const BACKUP_VERSION=3;
@@ -2182,8 +2191,8 @@ $('timeline').addEventListener('toggle',event=>{if(event.target?.matches?.('.yea
 
 const backToTopBtn=$('backToTopBtn');function updateBackToTop(){if(backToTopBtn)backToTopBtn.classList.toggle('is-visible',window.scrollY>420)}window.addEventListener('scroll',updateBackToTop,{passive:true});updateBackToTop();backToTopBtn?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
-function applyTheme(theme){document.body.dataset.theme=theme;$('themeToggle').textContent=theme==='dark'?'☼ 日间':'☾ 夜间';$('themeToggle').setAttribute('aria-label',theme==='dark'?'切换浅色模式':'切换暗色模式');try{localStorage.setItem(THEME_KEY,theme)}catch{}}
-let savedTheme='light';try{savedTheme=localStorage.getItem(THEME_KEY)||'light'}catch{}applyTheme(savedTheme);$('themeToggle').onclick=()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+// Night mode removed: keep the archive in its standard light appearance and clear an old saved theme.
+document.body.removeAttribute('data-theme');try{localStorage.removeItem('yudidotheque_theme_v2')}catch{}
 function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 const COLS=[['date','日期'],['title','自定义标题'],['program','节目名称'],['song','歌曲名称'],['type','一级类型'],['typeDetail','二级分类'],['scope','个人/团体'],['source','首条视频来源链接'],['translationUrl','首条中字翻译链接'],['videos','全部视频链接组 JSON'],['format','补充说明'],['tags','自定义标签'],['participants','合作成员/相关人员'],['notes','备注']];
 function fileDate(){return new Date().toISOString().slice(0,10)}
