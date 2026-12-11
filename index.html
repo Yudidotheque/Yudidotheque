@@ -1390,6 +1390,41 @@ html, body, button, input, select, textarea,
   }
 }
 
+
+
+/* Final visual corrections: a clean Explore arrow, About-only hero, and subtle subject-name emphasis. */
+.hero[hidden]{display:none!important}
+.hero-cta #exploreBtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#9a9a9a 0%,#737373 100%)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 10px 22px rgba(75,75,75,.16),inset 0 1px rgba(255,255,255,.48)!important;
+  font-weight:400!important;
+}
+.hero-cta #exploreBtn:hover{background:linear-gradient(135deg,#8c8c8c 0%,#666 100%)!important}
+#exploreBtn .explore-arrow{width:13px;height:13px;flex:0 0 13px;display:block;overflow:visible}
+#exploreBtn .explore-arrow path{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.entry-thumb-play{
+  width:22px;height:22px;left:50%;top:47%;
+  border:1px solid rgba(255,255,255,.94);
+  background:rgba(255,255,255,.82);color:#666d73;
+  box-shadow:0 2px 9px rgba(35,42,48,.18),inset 0 1px rgba(255,255,255,.98);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:0;
+}
+.entry-thumb-play svg{width:12px;height:12px;display:block;fill:currentColor}
+.entry-title{font-weight:400!important}
+.entry-title .entry-title-prefix{
+  display:inline;font-size:inherit!important;line-height:inherit!important;
+  font-family:inherit!important;font-weight:500!important;letter-spacing:inherit!important;
+}
+@media(max-width:700px){
+  .hero-cta{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+  .hero-cta #exploreBtn{min-height:42px;padding:10px 17px;border-radius:16px;font-size:12px}
+  .entry-title{font-weight:400!important}
+  .entry-title .entry-title-prefix{font-size:inherit!important;font-weight:500!important}
+}
+
 </style>
 </head>
 <body>
@@ -1409,7 +1444,7 @@ html, body, button, input, select, textarea,
   </div>
  </header>
 
- <section class="hero glass" id="top">
+ <section class="hero glass" id="top" aria-label="Yudidothèque 首页介绍">
   <div class="hero-copy">
    <div class="eyebrow">A PERSONAL DIGITAL ARCHIVE · 0102</div>
    <h1>Yudidothèque</h1>
@@ -1421,7 +1456,7 @@ html, body, button, input, select, textarea,
     <span class="meta-pill">EST. 0102</span>
    </div>
    <div class="hero-cta">
-    <button class="btn dark" id="exploreBtn">探索档案 <span>↗</span></button>
+    <button class="btn dark" id="exploreBtn">探索档案 <svg class="explore-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" /></svg></button>
     <span class="micro-note">A collection in time.</span>
    </div>
   </div>
@@ -1871,6 +1906,13 @@ function updateStats(){
  const tagPrev=$('tagFilter').value;const allTags=[...new Set(entries.flatMap(e=>parseTags(e.tags)))].sort((a,b)=>a.localeCompare(b,'zh-CN'));$('tagFilter').innerHTML='<option value="">全部标签</option>'+allTags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(allTags.includes(tagPrev))$('tagFilter').value=tagPrev;
 }
 function highlight(text,q){const raw=String(text??'');if(!q)return esc(raw);const lower=raw.toLocaleLowerCase(),needle=q.toLocaleLowerCase();let out='',i=0,pos=0;while((pos=lower.indexOf(needle,i))!==-1){out+=esc(raw.slice(i,pos))+'<mark class="search-hit">'+esc(raw.slice(pos,pos+q.length))+'</mark>';i=pos+q.length}return out+esc(raw.slice(i))}
+function formatEntryTitle(title,q){
+ const raw=String(title??'');
+ const match=/^(BESTie|郑有智)(?=\s*[-—–－:：])/u.exec(raw);
+ if(!match)return highlight(raw,q);
+ const prefix=match[1];
+ return `<span class="entry-title-prefix">${highlight(prefix,q)}</span>${highlight(raw.slice(prefix.length),q)}`;
+}
 let openYearIds=[];
 function persistOpenYearIds(ids){openYearIds=[...new Set(ids)];try{localStorage.setItem(YEAR_EXPANSION_KEY,JSON.stringify(openYearIds))}catch{}}
 function updateToggleYearsLabel(){const groups=[...document.querySelectorAll('#timeline .year-group')];const allOpen=groups.length>0&&groups.every(group=>group.open);$('toggleYearsBtn').textContent=allOpen?'全部收起':'全部展开'}
@@ -2019,7 +2061,7 @@ function renderEntryThumbnails(e){
  const thumbs=visible.map(item=>`<a class="entry-thumb${item.thumbnail?'':' no-thumb'}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
   <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small>${archiveThumbWatermarkMarkup()}<small class="thumb-archive-label">YUDIDOTHÈQUE</small></span>
   ${item.thumbnail?`<img src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('no-thumb')">`:''}
-  <span class="entry-thumb-play" aria-hidden="true">▶</span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
+  <span class="entry-thumb-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5.2 3.5v9l7-4.5z" /></svg></span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
  </a>`).join('');
  const more=`<span class="entry-thumb-more" data-thumb-more hidden></span>`;
  return `<div class="entry-thumbnails" data-total-items="${items.length}" aria-label="视频缩略图">${thumbs}${more}</div>`;
@@ -2060,7 +2102,7 @@ function card(e){
  return `<article class="entry" data-entry-date="${esc(e.date||'')}">
   <div class="entry-date"><div class="day">${d.day}</div><div class="month">${d.month}</div></div>
   <div class="entry-main">
-   <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
+   <div class="entry-heading"><div class="entry-title">${formatEntryTitle(title,q)}</div>${programMeta}</div>
    <div class="entry-secondary">${e.song?`<span class="entry-song">♫ ${highlight(e.song,q)}</span>`:''}${videoLinks?`<span class="entry-links">${videoLinks}</span>`:''}</div>
    <div class="entry-meta">${typeMeta}${scopeMeta}${formatMeta}</div>
 </div>
@@ -2236,7 +2278,7 @@ let viewScrolls={timeline:0,about:0},currentView='about',initialScrollRestored=f
 try{const saved=JSON.parse(sessionStorage.getItem(VIEW_SCROLL_KEY)||'{}');if(saved&&typeof saved==='object')viewScrolls={...viewScrolls,...(saved.scrolls||{})}}catch{}
 viewScrolls.about=0;
 function saveViewState(){viewScrolls[currentView]=window.scrollY;try{sessionStorage.setItem(VIEW_SCROLL_KEY,JSON.stringify({view:currentView,scrolls:viewScrolls}))}catch{}}
-function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';$('timelineView').hidden=about;$('aboutView').hidden=!about;const island=$('floatingYearIsland');if(island)island.hidden=about||!$('floatingYearNavList').children.length;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));if(typeof syncFloatingYearIslandVisibility==='function')syncFloatingYearIslandVisibility();}
+function applyView(view){currentView=view==='about'?'about':'timeline';const about=currentView==='about';const hero=$('top');if(hero)hero.hidden=!about;$('timelineView').hidden=about;$('aboutView').hidden=!about;const island=$('floatingYearIsland');if(island)island.hidden=about||!$('floatingYearNavList').children.length;document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.view===currentView));if(typeof syncFloatingYearIslandVisibility==='function')syncFloatingYearIslandVisibility();}
 function restoreViewScroll(view=currentView){const y=Math.max(0,Number(viewScrolls[view]||0));requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'})))}
 function restoreScrollAfterInitialRender(){if(initialScrollRestored)return;if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError)return;initialScrollRestored=true;applyView(currentView);restoreViewScroll(currentView)}
 let scrollSaveTimer=null;window.addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(saveViewState,120)},{passive:true});
