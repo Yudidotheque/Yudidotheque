@@ -1317,6 +1317,79 @@ body[data-theme="dark"] .year-loading-state,body[data-theme="dark"] .year-load-e
   .about-meaning{padding:20px 16px}
 }
 
+
+
+/* 2026-12 Chinese typography unification:
+   Keep Latin UI fonts as designed, but route Chinese glyphs to the same
+   Song-style serif family on desktop and mobile. */
+:root{
+  --cjk-serif: "SimSun", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "AR PL SungtiL GB", serif;
+  --sans: Inter, "Segoe UI", Arial, var(--cjk-serif), sans-serif;
+  --body-font: Inter, "Segoe UI", Arial, var(--cjk-serif), sans-serif;
+  --serif: Georgia, "Times New Roman", "Bodoni 72", Didot, var(--cjk-serif);
+}
+
+/* Reuse one CJK serif fallback for every editorial and interface area. */
+html, body, button, input, select, textarea,
+.brand, .nav, .btn, .meta-pill,
+.section-head, .section-head p, .timeline-titlebar,
+.year-label, .year-label small, .month-label, .month-name, .month-label small,
+.entry-title, .entry-program, .entry-sub, .entry-song, .entry-meta,
+.entry-meta *, .entry-secondary, .entry-secondary *, .participants-line,
+.archive-type-glass, .scope-chip, .format-chip,
+.metric .label, .metric-en, .notice, .archive-disclaimer,
+.about-meaning, .about-meaning *,
+.form-group, .form-group *, .modal-head, .modal-head *,
+.date-segment, .date-segment *, .date-nav-disclosure-summary,
+.date-navigator, .date-navigator *, .toolbar, .toolbar *,
+.search-wrap, .search-wrap *, .filter-group, .filter-group *,
+.text-btn, .icon-btn, .source-chip, .archive-load-more,
+.empty, .empty *, .detail-grid, .detail-grid *,
+#adminLoginBtn, #adminLogoutBtn, #exploreBtn {
+  font-family: var(--body-font);
+}
+
+/* These headings keep their Latin editorial faces; their Chinese glyphs use
+   the same SimSun / Songti / Noto Serif CJK fallback as the rest of the site. */
+.brand-name, .brand-mark, .hero h1, .hero-tagline, .hero-cta .micro-note,
+.section-head h2, .timeline-titlebar h3, .year-label:before,
+.entry-date .day, .metric .num, .metric .mini, .modal-head h2,
+.meaning-title, .meaning-title-fr, .about-meaning .meaning-block p,
+.about-meaning .meaning-poem p, .date-nav-disclosure-summary strong,
+.date-navigator-heading h3, .date-nav-mark, .placeholder-fox, .placeholder-music,
+.empty .star, .empty h3 {
+  font-family: Georgia, "Times New Roman", "Bodoni 72", Didot, var(--cjk-serif) !important;
+}
+
+/* Keep Chinese characters airy like the desktop reference; avoid synthetic bold. */
+.entry-title, .entry-program, .entry-sub, .entry-song,
+.entry-meta, .entry-meta *, .participants-line,
+.year-label, .year-label small, .month-name, .month-label small,
+.section-head p, .timeline-titlebar span,
+.metric .label, .notice, .archive-disclaimer,
+.about-meaning .meaning-block p, .about-meaning .meaning-poem p,
+.form-group label, .date-entry-hint,
+.nav button, .btn, .text-btn, .source-chip,
+#adminLoginBtn, #adminLogoutBtn {
+  font-weight: 400 !important;
+}
+
+/* Mobile changes only sizing and spacing, never the Chinese font family. */
+@media (max-width: 700px){
+  .entry-title, .entry-program, .entry-song, .entry-meta,
+  .year-label, .year-label small, .month-name, .month-label small,
+  .about-meaning, .about-meaning *, .archive-disclaimer,
+  .nav button, #adminLoginBtn, #adminLogoutBtn {
+    font-family: var(--body-font) !important;
+    font-weight: 400 !important;
+  }
+  .entry-title, .meaning-title, .meaning-title-fr,
+  .about-meaning .meaning-block p, .about-meaning .meaning-poem p {
+    font-family: Georgia, "Times New Roman", "Bodoni 72", Didot, var(--cjk-serif) !important;
+    font-weight: 400 !important;
+  }
+}
+
 </style>
 </head>
 <body>
