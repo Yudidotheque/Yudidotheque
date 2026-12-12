@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eeeeed">
+<meta name="theme-color" content="#dfdfdf">
 <meta name="description" content="Yudidothèque 是一份关于郑有智的非官方个人数字档案，按时间整理她的舞台、音乐剧、综艺、电台、采访与影像片段。">
 <meta name="robots" content="index,follow">
 <link rel="icon" type="image/webp" href="assets/yudidotheque-emblem.webp">
@@ -1733,303 +1733,6 @@ body:after{
   .modal{background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(237,238,238,.97))}
 }
 
-
-/* === Yudidothèque · Reference-matched archive layout === */
-:root{--ref-ink:#171719;--ref-muted:#85878b;--ref-line:rgba(105,108,112,.22);--ref-glass:rgba(255,255,255,.68);--ref-shadow:0 10px 28px rgba(36,38,41,.055)}
-html{scroll-behavior:smooth}
-body{color:var(--ref-ink);background:radial-gradient(ellipse at 14% 8%,rgba(255,255,255,.98),transparent 38%),radial-gradient(ellipse at 86% 22%,rgba(255,255,255,.65),transparent 34%),linear-gradient(132deg,#f3f3f2 0%,#e5e5e5 48%,#f4f4f3 100%);background-attachment:fixed}
-body:before,body:after{opacity:.12;mix-blend-mode:normal}
-.shell{width:min(1360px,calc(100% - 112px));padding:10px 0 54px}
-.topbar{display:grid!important;grid-template-columns:minmax(340px,auto) minmax(280px,1fr) auto;align-items:center;gap:24px;min-height:94px;margin:0 0 8px;padding:7px 0 15px;border:0;border-bottom:1px solid rgba(125,128,132,.18);border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible}
-.topbar:before,.topbar:after{display:none!important}
-.brand{display:flex;align-items:center;gap:27px;min-width:0}
-.brand-mark{width:62px;height:62px;flex:0 0 62px;border-radius:17px;border:1px solid rgba(255,255,255,.98);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(223,224,225,.56));box-shadow:0 7px 18px rgba(30,31,33,.055),inset 0 1px white;color:#171719;font:34px/1 Georgia,serif}
-.brand-name{font:400 39px/1.05 Georgia,'Times New Roman','Noto Serif SC',serif;letter-spacing:.005em;color:#171719}
-.brand-sub{font:10px/1.3 var(--sans);letter-spacing:.35em;color:#333538;margin-top:8px}
-.nav{justify-self:start;display:flex;align-items:center;gap:12px;padding-left:34px;border-left:1px solid rgba(90,92,96,.26)}
-.nav button{padding:13px 25px;border:1px solid transparent;border-radius:999px;color:#232427;background:transparent;font-size:15px;letter-spacing:.015em;box-shadow:none}
-.nav button:hover{background:rgba(255,255,255,.45);color:#111}
-.nav button.active{color:#111;background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(215,216,217,.74));border-color:rgba(255,255,255,.92);box-shadow:0 4px 13px rgba(37,39,42,.045),inset 0 1px white}
-.topbar .top-actions{justify-self:end;display:flex;align-items:center;gap:8px;min-width:0}
-.topbar .cloud-controls{display:flex;align-items:center;gap:7px}
-.admin-login-control{min-height:49px;padding:11px 25px!important;border:1px solid rgba(83,86,89,.32)!important;border-radius:999px!important;background:rgba(255,255,255,.42)!important;box-shadow:none!important;color:#232427!important;font-size:14px!important;letter-spacing:.04em}
-.topbar .btn.dark{border-radius:999px;padding:12px 20px}
-
-/* About remains accessible, sharing the same quiet silver visual language. */
-#top.hero{margin:16px 0 18px;min-height:310px;padding:28px 36px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(230,231,231,.48));border:1px solid rgba(255,255,255,.92);box-shadow:var(--ref-shadow)}
-#top .hero h1{font-size:clamp(48px,5vw,68px);color:#19191b}
-#top .hero-visual{min-height:285px}
-#top .hero-emblem{width:min(100%,430px);max-height:340px;object-fit:contain;mix-blend-mode:multiply;opacity:.9}
-#aboutView .archive-panel{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(237,238,238,.58));border:1px solid rgba(255,255,255,.94);box-shadow:var(--ref-shadow)}
-
-#timelineView{margin-top:0}
-.timeline-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);align-items:center;gap:20px;min-height:202px;margin:0 4px 6px;padding:8px 12px 12px;position:relative;overflow:hidden}
-.timeline-masthead-copy{position:relative;z-index:2;align-self:center;padding:6px 0}
-.timeline-eyebrow{display:flex;align-items:center;gap:13px;color:#333538;font-size:10px;font-weight:500;letter-spacing:.31em;line-height:1.4}
-.timeline-eyebrow:before{content:"";width:48px;height:1px;background:#45474a;display:block;flex:0 0 48px}
-.timeline-masthead h1{margin:10px 0 2px;color:#171719;font:400 clamp(58px,5.8vw,78px)/1.05 Georgia,'Times New Roman','Noto Serif SC',serif;letter-spacing:-.025em}
-.timeline-masthead p{margin:8px 0 0;color:#292a2c;font-size:21px;letter-spacing:.13em;font-weight:400}
-.timeline-masthead-art{position:relative;align-self:stretch;min-height:182px;display:flex;align-items:center;justify-content:center;overflow:visible}
-.timeline-masthead-art:before{content:"";position:absolute;inset:4% 9%;border-radius:50%;background:radial-gradient(ellipse,rgba(196,199,202,.23),rgba(226,227,228,.10) 48%,transparent 72%);filter:blur(9px)}
-.timeline-masthead-art img{position:relative;z-index:1;display:block;width:min(100%,470px);height:210px;object-fit:contain;object-position:center;opacity:.92;filter:grayscale(1) contrast(.96);mix-blend-mode:multiply}
-
-#timelineView .metrics{display:none!important}
-#timelineView .archive-panel{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important}
-#timelineView .section-head,.timeline-titlebar{display:none!important}
-.reference-toolbar{display:grid!important;grid-template-columns:minmax(300px,1.65fr) repeat(4,minmax(116px,.62fr)) 132px;align-items:center;gap:11px;min-height:82px;margin:0;padding:14px 20px;border:1px solid rgba(255,255,255,.94);border-radius:24px;background:linear-gradient(130deg,rgba(255,255,255,.82),rgba(231,232,232,.58));box-shadow:0 10px 27px rgba(35,37,40,.045),inset 0 1px rgba(255,255,255,.98);backdrop-filter:blur(20px) saturate(1.12);-webkit-backdrop-filter:blur(20px) saturate(1.12)}
-.reference-toolbar .search-wrap{position:relative;min-width:0;display:flex;align-items:center}
-.reference-toolbar .search-leading{position:absolute;left:20px;top:50%;transform:translateY(-50%);z-index:2;font-size:25px;line-height:1;color:#222529;pointer-events:none}
-.reference-toolbar .search-hint{display:none}
-.reference-toolbar .field{height:49px;min-height:49px;padding:0 18px 0 56px;border:1px solid rgba(120,123,126,.25);border-radius:999px;background:rgba(255,255,255,.62);box-shadow:inset 0 1px rgba(255,255,255,.96);font-size:13px;color:#282a2c}
-.reference-toolbar .field::placeholder{color:#8c8e91}
-.reference-toolbar .custom-select-host{min-width:0;width:100%}
-.reference-toolbar .custom-select-trigger{height:49px;min-height:49px;padding:0 18px;border:1px solid rgba(120,123,126,.24);border-radius:999px;background:rgba(255,255,255,.61);box-shadow:inset 0 1px rgba(255,255,255,.96);color:#2a2c2e;font-size:13px}
-.reference-toolbar .custom-select-chevron{width:8px;height:8px;border-color:#343638}
-.reference-search-btn{height:49px;min-height:49px;border-radius:999px!important;padding:0 22px!important;background:linear-gradient(145deg,#333538,#171819)!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 5px 13px rgba(25,26,28,.12)!important;color:white!important;font-size:14px!important;letter-spacing:.03em}
-.reference-search-btn span{font-size:24px;line-height:0}
-#timelineView #addBtn{display:none!important}
-.year-nav-row{display:flex;align-items:center;gap:10px;margin:22px 4px 23px;min-width:0}
-.year-index{display:flex!important;align-items:center;gap:11px;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0!important;padding:0 1px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;scrollbar-width:none;white-space:nowrap}
-.year-index::-webkit-scrollbar{display:none}
-.year-index a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:78px;height:41px;padding:0 18px;border:1px solid rgba(130,133,136,.20);border-radius:999px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px rgba(255,255,255,.96);color:#282a2c;text-decoration:none;font:400 15px Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;transition:background .18s,border-color .18s,transform .18s}
-.year-index a.active,.year-index a[aria-current="true"]{background:linear-gradient(145deg,#383a3d,#202123);color:#fff;border-color:rgba(255,255,255,.5);box-shadow:0 4px 12px rgba(30,32,34,.10)}
-.year-index a:hover{background:#fff;color:#171719;border-color:rgba(90,92,96,.32);transform:translateY(-1px)}
-.year-more-btn{height:41px;flex:0 0 auto;padding:0 19px;border:1px solid rgba(130,133,136,.20);border-radius:999px;background:rgba(255,255,255,.6);color:#292b2d;font-size:13px;box-shadow:inset 0 1px white}
-.year-more-btn:hover{background:#fff}
-.reference-advanced{margin:-10px 4px 18px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible}
-.reference-advanced>.date-nav-disclosure-summary{display:flex;justify-content:flex-end;gap:8px;min-height:26px;padding:3px 4px;color:#86898d}
-.reference-advanced .date-nav-disclosure-kicker,.reference-advanced .date-nav-disclosure-note{display:none}
-.reference-advanced .date-nav-disclosure-summary strong{font:11px var(--sans);color:#7b7e82}
-.reference-advanced .date-nav-disclosure-arrow{margin-left:0;font-size:13px}
-.reference-advanced[open]>.date-nav-disclosure-summary{margin-bottom:10px}
-.advanced-filter-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;border:1px solid rgba(255,255,255,.88);border-radius:17px;background:rgba(255,255,255,.55)}
-.advanced-control{display:flex;align-items:center;gap:7px;color:#777b80;font-size:10px}
-.advanced-control .custom-select-host{width:150px}
-.advanced-control .custom-select-trigger{min-height:36px;height:36px;border-radius:10px;font-size:11px}
-.advanced-check{display:inline-flex;align-items:center;gap:7px;color:#777b80;font-size:10px}
-.advanced-check input{accent-color:#4a4c4f}
-.advanced-filter-controls .scope-filter{display:flex;align-items:center;gap:6px;margin:0}
-.advanced-filter-controls .scope-filter>span{font-size:10px;color:#777b80}
-.advanced-filter-controls .scope-choice{padding:6px 12px;font-size:10px}
-.advanced-filter-controls .clear-filters{font-size:10px;color:#777b80}
-.advanced-admin-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 4px 0;padding:0 6px}
-.advanced-count{margin-left:auto;font-size:9px;color:#92969a;letter-spacing:.1em}
-.reference-advanced .date-navigator{margin:12px 0 0;padding:16px;border-radius:18px}
-
-#timelineView .import-status:not([hidden]){margin:10px 4px;padding:8px 12px;border-radius:12px}
-#timeline{padding:0;margin:0;position:relative}
-#timeline:before{display:none!important}
-#timeline .year-group{margin:0 0 16px;padding:0;border:0;scroll-margin-top:18px}
-#timeline .year-group>.year-label{display:none!important}
-#timeline .year-months{padding:0;margin:0}
-#timeline .month-group{margin:0;padding:0;border:0}
-#timeline .month-label{display:none!important}
-#timeline .entries{display:grid;gap:16px;padding:0;margin:0}
-#timeline .unknown-date-entries{padding:0}
-.reference-entry{display:grid!important;grid-template-columns:150px 270px minmax(0,1fr) 176px!important;grid-template-areas:"date media info actions";align-items:center;gap:18px!important;min-height:163px;padding:14px 19px!important;border:1px solid rgba(255,255,255,.98)!important;border-radius:25px!important;background:linear-gradient(130deg,rgba(255,255,255,.88),rgba(239,240,240,.74))!important;box-shadow:0 8px 22px rgba(28,30,32,.045),inset 0 1px rgba(255,255,255,.98)!important;backdrop-filter:blur(18px) saturate(1.08);-webkit-backdrop-filter:blur(18px) saturate(1.08);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.reference-entry:nth-child(even){background:linear-gradient(130deg,rgba(255,255,255,.86),rgba(232,233,234,.7))!important}
-.reference-entry:hover{transform:translateY(-1px);box-shadow:0 13px 28px rgba(28,30,32,.065),inset 0 1px white!important}
-.reference-entry:before{display:none!important}
-.reference-entry .entry-date{grid-area:date;position:relative;z-index:1;height:100%;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-right:1px solid rgba(112,115,119,.24);border-radius:0;background:transparent;padding:0 18px 0 2px;text-align:center}
-.reference-entry .entry-date .day{font:italic 56px/.95 "Bodoni 72","Didot","Baskerville","Times New Roman",Georgia,serif!important;font-weight:400!important;letter-spacing:-.045em;color:#333538!important}
-.reference-entry .entry-date .month{margin-top:11px;font:400 11px/1.2 var(--sans);letter-spacing:.19em;color:#6d7074;text-transform:uppercase}
-.reference-entry .entry-thumbnails{grid-area:media;position:relative;align-self:center;width:270px;max-width:270px;min-width:0;height:152px;margin:0!important;padding:0!important;overflow:visible!important}
-.entry-thumb-track{display:flex;align-items:center;gap:12px;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:16px}
-.entry-thumb-track::-webkit-scrollbar{display:none}
-.reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){position:relative;display:inline-flex!important;flex:0 0 270px;width:270px;height:152px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(255,255,255,.96);background:linear-gradient(145deg,#e4e5e5,#f7f7f6);box-shadow:0 5px 14px rgba(28,30,32,.09),inset 0 1px white}
-.reference-entry .entry-thumb img:not(.thumb-fallback-art){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#e4e5e5}
-.reference-entry .entry-thumb-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(145deg,#f5f5f4,#dfe1e2);color:#6f7377}
-.reference-entry .entry-thumb-fallback .thumb-fallback-art{display:none}
-.reference-entry .entry-thumb-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:43px;height:43px;padding-left:3px;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(255,255,255,.72);color:#2d3033;font-size:15px;box-shadow:0 3px 12px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
-.reference-entry .entry-thumb-label{position:absolute;left:0;bottom:0;padding:3px 8px;border-radius:0 8px 0 0;background:rgba(24,26,28,.58);color:#fff;font-size:8px;letter-spacing:.03em}
-.reference-entry .entry-thumb-subtitle{position:absolute;right:7px;top:7px;padding:3px 7px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.75);color:#4c4f52;font-size:9px;backdrop-filter:blur(8px)}
-.reference-entry .entry-thumb.no-thumb{background:linear-gradient(145deg,#f5f5f4,#dfe1e2)}
-.reference-entry .entry-thumb-next{position:absolute;z-index:4;right:8px;top:50%;transform:translateY(-50%);width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(255,255,255,.70);color:#303336;font:22px/1 var(--sans);box-shadow:0 5px 15px rgba(25,27,29,.11),inset 0 1px white;backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);transition:transform .18s,background .18s}
-.reference-entry .entry-thumb-next:hover{transform:translateY(-50%) scale(1.06);background:rgba(255,255,255,.92)}
-.reference-entry .entry-thumb-next[hidden]{display:none!important}
-.reference-entry .entry-main{grid-area:info;min-width:0;position:relative;z-index:1;padding:0 4px}
-.reference-entry .entry-heading{display:block;min-width:0}
-.reference-entry .entry-title{display:block;white-space:normal;overflow:visible;text-overflow:clip;font:400 25px/1.35 Georgia,"Times New Roman","Noto Serif SC","Songti SC",serif!important;color:#171719!important;letter-spacing:-.01em;padding:0}
-.reference-entry .entry-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 0}
-.reference-entry .entry-tag-pill{display:inline-flex;align-items:center;min-height:31px;padding:5px 15px;border:1px solid rgba(130,133,136,.22);border-radius:999px;background:rgba(255,255,255,.48);box-shadow:inset 0 1px rgba(255,255,255,.93);color:#56595d;font-size:12px;line-height:1.25;white-space:nowrap}
-.reference-entry .entry-tag-pill.is-primary{background:rgba(255,255,255,.66)}
-.reference-entry .entry-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:11px 0 0;color:#56595d;font-size:14px;line-height:1.55;letter-spacing:.015em}
-.reference-entry .entry-actions{grid-area:actions;position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0;padding:0;opacity:1;align-self:center}
-.reference-entry .watch-video-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:150px;height:47px;padding:0 18px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:linear-gradient(145deg,#44474a,#252729);box-shadow:0 6px 14px rgba(27,29,31,.13),inset 0 1px rgba(255,255,255,.13);color:#fff;text-decoration:none;font-size:13px;white-space:nowrap;transition:transform .18s,box-shadow .18s}
-.reference-entry .watch-video-btn:hover{transform:translateY(-1px);box-shadow:0 9px 18px rgba(27,29,31,.17)}
-.reference-entry .watch-video-btn span{font-size:14px}
-.reference-entry .detail-more-btn{display:inline-grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,255,255,.98);border-radius:50%;background:rgba(255,255,255,.66);box-shadow:0 4px 12px rgba(30,32,34,.055),inset 0 1px white;color:#2e3033;font-size:21px;letter-spacing:1px;line-height:1}
-.reference-entry .edit-entry-btn{display:inline-grid;place-items:center;min-width:40px;min-height:40px;border-radius:50%;font-size:15px}
-
-/* Keep every legacy capability available in the understated advanced panel. */
-.reference-advanced .date-nav-disclosure-summary{list-style:none}
-.reference-advanced .date-nav-disclosure-summary::-webkit-details-marker{display:none}
-.reference-advanced .date-navigator-heading{margin-bottom:12px}
-.reference-advanced .date-navigator-heading h3{color:#202225}
-.reference-advanced .date-nav-group-title{color:#62666a}
-.reference-advanced .date-nav-status{min-height:0}
-.reference-advanced[open] .date-navigator{display:block}
-.year-group{scroll-margin-top:20px}
-.back-to-top{right:24px;bottom:22px}
-
-@media(max-width:1250px){
- .shell{width:calc(100% - 60px)}
- .topbar{grid-template-columns:minmax(270px,auto) minmax(250px,1fr) auto;gap:15px}
- .brand{gap:18px}.brand-name{font-size:33px}.nav{padding-left:20px;gap:6px}.nav button{padding:11px 17px;font-size:13px}
- .reference-toolbar{grid-template-columns:minmax(260px,1.6fr) repeat(2,minmax(125px,.7fr));}
- .reference-toolbar .search-wrap{grid-column:1/-1}
- .reference-search-btn{grid-column:1/-1}
- .reference-entry{grid-template-columns:112px 235px minmax(0,1fr) 154px!important;gap:13px!important}
- .reference-entry .entry-thumbnails{width:235px;max-width:235px;height:132px}
- .reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){width:235px;flex-basis:235px;height:132px}
- .reference-entry .entry-title{font-size:22px}
- .reference-entry .watch-video-btn{min-width:126px;padding:0 13px;font-size:12px}
-}
-@media(max-width:760px){
- .shell{width:calc(100% - 26px);padding:8px 0 36px}
- .topbar{display:flex!important;flex-wrap:wrap;gap:7px 10px;min-height:0;padding:6px 0 12px;margin-bottom:7px}
- .brand{gap:11px;min-width:0}.brand-mark{width:43px;height:43px;flex-basis:43px;border-radius:13px;font-size:26px}
- .brand-name{font-size:25px;line-height:1}.brand-sub{font-size:7px;letter-spacing:.26em;margin-top:5px}
- .topbar .top-actions{margin-left:auto;order:2;gap:5px}.admin-login-control{min-height:38px;padding:7px 12px!important;font-size:10px!important}
- .nav{order:3;width:100%;justify-content:flex-start;padding:8px 0 0;border-left:0;border-top:1px solid rgba(90,92,96,.16);gap:8px}
- .nav button{padding:8px 15px;font-size:11px}
- #top.hero{padding:20px 16px 12px;min-height:0;border-radius:18px}
- #top .hero-visual{min-height:190px}#top .hero-emblem{width:min(100%,280px);max-height:220px}
- .timeline-masthead{grid-template-columns:minmax(0,1fr) 116px;gap:4px;min-height:133px;margin:0 0 10px;padding:9px 3px 7px}
- .timeline-eyebrow{gap:7px;font-size:7px;letter-spacing:.16em;white-space:nowrap}.timeline-eyebrow:before{width:18px;flex-basis:18px}
- .timeline-masthead h1{font-size:clamp(39px,11vw,53px);margin:9px 0 2px}
- .timeline-masthead p{font-size:12px;letter-spacing:.08em;margin-top:7px;white-space:nowrap}
- .timeline-masthead-art{min-height:118px}.timeline-masthead-art img{width:132px;height:126px;max-width:100%}
- .reference-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;border-radius:18px;min-height:0}
- .reference-toolbar .search-wrap{grid-column:1/-1}
- .reference-toolbar .field{height:43px;min-height:43px;padding-left:43px;font-size:11px}
- .reference-toolbar .search-leading{left:14px;font-size:22px}
- .reference-toolbar .custom-select-trigger{height:42px;min-height:42px;padding:0 11px;font-size:10px}
- .reference-search-btn{grid-column:1/-1;height:42px;min-height:42px;font-size:12px!important}
- .year-nav-row{gap:6px;margin:13px 0 15px}
- .year-index{gap:6px;padding:0!important}
- .year-index a{min-width:53px;height:33px;padding:0 11px;font-size:11px}
- .year-more-btn{height:33px;padding:0 11px;font-size:10px}
- .reference-advanced{margin:-5px 0 12px}
- .reference-advanced>.date-nav-disclosure-summary{min-height:23px;padding:2px 3px}
- .reference-advanced .date-nav-disclosure-summary strong{font-size:9px}
- .advanced-filter-controls{gap:8px;padding:10px;border-radius:13px}
- .advanced-control{width:calc(50% - 4px);justify-content:space-between}.advanced-control .custom-select-host{width:65%}
- .advanced-filter-controls .scope-filter{flex-wrap:wrap}.advanced-admin-tools{gap:6px}.advanced-count{width:100%;margin:5px 0 0}
- #timeline .year-group{margin-bottom:12px}
- #timeline .entries{gap:11px}
- .reference-entry{grid-template-columns:58px minmax(0,1fr)!important;grid-template-areas:"date info" "date media" "date actions";align-items:start;gap:7px 10px!important;min-height:0;padding:11px 10px!important;border-radius:17px!important}
- .reference-entry .entry-date{grid-area:date;min-height:0;height:100%;align-items:center;justify-content:flex-start;padding:8px 7px 8px 0;border-right:1px solid rgba(112,115,119,.22)}
- .reference-entry .entry-date .day{font-size:31px!important}.reference-entry .entry-date .month{font-size:6px;letter-spacing:.07em;margin-top:7px;text-align:center}
- .reference-entry .entry-main{grid-area:info;padding:1px 26px 0 0}
- .reference-entry .entry-title{font-size:16px;line-height:1.35}
- .reference-entry .entry-meta{gap:5px;margin-top:6px}
- .reference-entry .entry-tag-pill{min-height:24px;padding:3px 9px;font-size:9px}
- .reference-entry .entry-description{margin-top:6px;font-size:10px;line-height:1.5;-webkit-line-clamp:2}
- .reference-entry .entry-thumbnails{grid-area:media;width:min(100%,240px);max-width:100%;height:auto;min-height:0;margin:0!important;overflow:visible!important}
- .entry-thumb-track{width:100%;height:auto;max-width:100%;gap:8px;border-radius:12px;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x}
- .reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){flex:0 0 min(74vw,240px);width:min(74vw,240px);height:auto;aspect-ratio:16/9;border-radius:12px}
- .reference-entry .entry-thumb-play{width:34px;height:34px;font-size:12px}
- .reference-entry .entry-thumb-next{display:none!important}
- .reference-entry .entry-actions{grid-area:actions;justify-content:flex-start;gap:8px;margin-top:1px}
- .reference-entry .watch-video-btn{height:35px;min-width:116px;padding:0 13px;font-size:10px}
- .reference-entry .detail-more-btn{flex-basis:35px;min-width:35px;min-height:35px;font-size:18px}
- .reference-entry .edit-entry-btn{min-width:34px;min-height:34px}
- .storage-note{font-size:8px}
- .footer{font-size:7px;letter-spacing:.08em}
- .back-to-top{right:13px;bottom:14px}
-}
-@media(max-width:390px){
- .timeline-masthead{grid-template-columns:minmax(0,1fr) 96px}.timeline-masthead-art img{width:112px}
- .timeline-eyebrow{font-size:6px;letter-spacing:.12em}
- .reference-entry{grid-template-columns:50px minmax(0,1fr)!important;gap:6px 8px!important;padding:9px 8px!important}
- .reference-entry .entry-date .day{font-size:28px!important}
- .reference-entry .entry-title{font-size:14px}
-}
-
-/* === Reference screenshot calibration === */
-.shell{width:min(1356px,calc(100% - 112px))}
-.topbar{display:flex!important;justify-content:flex-start;gap:0;min-height:104px}
-.brand{flex:0 0 365px}
-.brand-name{font-size:41px;letter-spacing:.02em}
-.nav{flex:1 1 auto;margin-left:50px;padding-left:34px}
-.nav button{height:52px;min-width:192px;padding:0 23px;font-size:16px}
-.nav button:nth-child(2){min-width:204px}
-.topbar .top-actions{margin-left:auto;flex:0 0 auto}
-.admin-login-control{min-width:142px}
-.brand-sub{font-size:11px}
-.timeline-masthead{min-height:202px;margin:0 0 6px;padding:8px 10px 12px}
-.timeline-eyebrow{font-size:11px;letter-spacing:.30em}
-.timeline-masthead-art img{height:182px;width:min(100%,470px);transform:scaleX(2.05) scaleY(1.68) translate(-42px,-10px);mask-image:radial-gradient(ellipse 48% 46% at 52% 49%,#000 40%,rgba(0,0,0,.88) 57%,rgba(0,0,0,.38) 72%,transparent 86%);-webkit-mask-image:radial-gradient(ellipse 48% 46% at 52% 49%,#000 40%,rgba(0,0,0,.88) 57%,rgba(0,0,0,.38) 72%,transparent 86%)}
-.reference-toolbar{grid-template-columns:minmax(420px,1.6fr) minmax(110px,.45fr) minmax(110px,.45fr) minmax(130px,.55fr) minmax(130px,.55fr) 130px;padding:14px 23px 14px 25px}
-.year-nav-row{margin:25px 8px 29px}
-.year-index{gap:12px}
-.year-index a{min-width:83px}
-.year-index a:first-child{min-width:97px}
-.year-more-btn{min-width:90px}
-.reference-advanced{position:relative;height:0;margin:0 4px;z-index:5;overflow:visible}
-.reference-advanced:not([open])>.date-nav-disclosure-summary{position:absolute;right:8px;top:-24px;min-height:18px;padding:0 5px;font-size:9px;opacity:.38}
-.reference-advanced[open]{height:auto;margin:0 4px 18px}
-.reference-advanced[open]>.date-nav-disclosure-summary{position:static;min-height:26px}
-.reference-entry{grid-template-columns:150px 270px minmax(0,1fr) 230px!important;column-gap:26px!important;row-gap:12px!important;min-height:163px;padding:14px 29px 14px 19px!important}
-.reference-entry .entry-date{height:112px;min-height:112px;align-self:center}
-.reference-entry .entry-thumbnails{width:270px;max-width:270px;height:133px}
-.reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){width:270px;flex-basis:270px;height:133px;aspect-ratio:270/133}
-.reference-entry .entry-thumb img:not(.thumb-fallback-art){object-fit:contain;background:#e6e6e6}
-.reference-entry .entry-actions{gap:24px}
-.reference-entry .entry-main{transform:translateY(-6px)}
-.reference-entry .entry-date{transform:translateY(-5px)}
-.reference-entry .entry-date .day,.reference-entry .entry-date .month{transform:translateY(-5px)}
-.reference-entry .watch-video-btn{min-width:152px;height:47px}
-.reference-entry .detail-more-btn{flex-basis:46px;min-width:46px;min-height:46px}
-.reference-entry .entry-title{font-size:25px}
-.reference-entry .entry-description{font-size:14px}
-@media(max-width:1250px){
- .topbar{gap:0}.brand{flex-basis:300px}.nav{margin-left:22px;padding-left:20px}
- .nav button{min-width:164px;height:48px;padding:0 15px;font-size:13px}.nav button:nth-child(2){min-width:175px}
- .reference-toolbar{grid-template-columns:minmax(320px,1.6fr) repeat(2,minmax(120px,.6fr));padding:12px 16px}
- .reference-toolbar .search-wrap{grid-column:1/-1}.reference-search-btn{grid-column:1/-1}
- .reference-entry{grid-template-columns:112px 235px minmax(0,1fr) 205px!important;column-gap:18px!important;padding-right:20px!important}
- .reference-entry .entry-thumbnails{width:235px;height:116px}
- .reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){width:235px;flex-basis:235px;height:116px}
- .reference-entry .watch-video-btn{min-width:130px}
-}
-@media(max-width:760px){
- .shell{width:calc(100% - 26px)}
- .topbar{display:flex!important;flex-wrap:wrap;gap:7px 10px;min-height:0}
- .brand{flex:0 1 auto}.nav{flex:1 0 100%;margin-left:0}
- .nav button{min-width:0;height:auto;padding:8px 15px;font-size:11px}.nav button:nth-child(2){min-width:0}
- .topbar .top-actions{transform:none}
- .timeline-masthead{min-height:133px;margin:0 0 10px;padding:9px 3px 7px}
- .timeline-masthead-art img{height:126px;width:132px;transform:none;mask-image:radial-gradient(ellipse 48% 46% at 52% 49%,#000 40%,rgba(0,0,0,.88) 57%,rgba(0,0,0,.38) 72%,transparent 86%);-webkit-mask-image:radial-gradient(ellipse 48% 46% at 52% 49%,#000 40%,rgba(0,0,0,.88) 57%,rgba(0,0,0,.38) 72%,transparent 86%)}
- .reference-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
- .year-nav-row{margin:13px 0 15px}
- .year-index{gap:6px}.year-index a,.year-index a:first-child{min-width:53px}
- .year-more-btn{min-width:0}
- .reference-advanced{height:0;margin:0}
- .reference-advanced:not([open])>.date-nav-disclosure-summary{top:-21px;right:3px}
- .reference-advanced[open]{height:auto;margin:0 0 14px}
- .reference-entry{grid-template-columns:58px minmax(0,1fr)!important;column-gap:10px!important;row-gap:7px!important;padding:11px 10px!important}
- .reference-entry .entry-thumbnails{width:min(100%,240px);height:auto}
- .reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){flex-basis:min(74vw,240px);width:min(74vw,240px);height:auto;aspect-ratio:16/9}
- .reference-entry .entry-date{height:100%;min-height:0}
- .reference-entry .entry-actions{gap:8px}
-}
-/* Lock desktop card proportions to the reference so every entry reads as one consistent row. */
-.reference-entry{height:163px;min-height:163px;}
-.reference-entry .entry-thumbnails{height:133px!important;}
-.reference-entry .entry-thumb,.reference-entry .entry-thumb:nth-child(n+2){height:133px!important;}
-.reference-entry .entry-main{height:133px;max-height:133px;overflow:hidden;}
-.reference-entry .entry-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.2!important;}
-.reference-entry .entry-meta{flex-wrap:nowrap;max-height:31px;overflow:hidden;margin-top:8px!important;}
-.reference-entry .entry-description{-webkit-line-clamp:1;margin-top:8px;line-height:1.35;}
-@media(max-width:760px){
- .reference-entry{height:auto;min-height:0;}
- .reference-entry .entry-main{height:auto;max-height:none;overflow:visible;}
- .reference-entry .entry-meta{flex-wrap:wrap;max-height:none;overflow:visible;}
- .reference-entry .entry-description{-webkit-line-clamp:2;margin-top:6px;line-height:1.5;}
-}
-
 </style>
 </head>
 <body>
@@ -2037,7 +1740,7 @@ body:before,body:after{opacity:.12;mix-blend-mode:normal}
  <header class="topbar glass">
   <a class="brand" href="#top" aria-label="Yudidothèque 首页">
    <span class="brand-mark" aria-hidden="true">✧</span>
-   <span><span class="brand-name">Yudidothèque</span><span class="brand-sub">THE UJI ARCHIVE</span></span>
+   <span><span class="brand-name">Yudidothèque</span><span class="brand-sub">THE UJI ARCHIVE · 0102</span></span>
   </a>
   <nav class="nav" aria-label="主导航">
    <button class="active" data-view="about">关于档案 <span>About</span></button>
@@ -2098,16 +1801,6 @@ body:before,body:after{opacity:.12;mix-blend-mode:normal}
   </section>
  </main>
  <main id="timelineView" hidden>
-  <section class="timeline-masthead" aria-labelledby="timelinePageTitle">
-   <div class="timeline-masthead-copy">
-    <div class="timeline-eyebrow">A PERSONAL DIGITAL ARCHIVE · 0102</div>
-    <h1 id="timelinePageTitle">Timeline</h1>
-    <p>郑有智 · 动态档案时间线</p>
-   </div>
-   <div class="timeline-masthead-art" aria-hidden="true">
-    <img src="assets/timeline-fox-moon.webp" alt="" decoding="async">
-   </div>
-  </section>
   <section class="metrics" aria-label="档案统计">
    <div class="metric glass"><div class="metric-top"><span class="metric-en">ARCHIVE TOTAL</span><span class="metric-mark">✧</span></div><div class="num" id="totalCount" aria-live="polite">0</div><div class="label">档案总量</div></div>
    <div class="metric glass metric-time-span"><div class="metric-top"><span class="metric-en">YEARS COVERED</span><span class="metric-mark">◷</span></div><div class="num" id="yearCount">—</div><div class="label">涉及年份</div></div>
@@ -2116,44 +1809,35 @@ body:before,body:after{opacity:.12;mix-blend-mode:normal}
   </section>
 
   <section class="archive-panel glass">
-   <div class="toolbar reference-toolbar" role="search">
-    <div class="search-wrap"><span class="search-leading" aria-hidden="true">⌕</span><input id="search" class="field" type="search" placeholder="搜索标题、节目、歌曲或关键词..." aria-label="搜索档案"><span class="search-hint" aria-hidden="true">⌕</span></div>
-    <select id="typeFilter" class="select" aria-label="活动类型"><option value="">活动类型</option></select>
-    <select id="scopeQuickFilter" class="select" aria-label="所属"><option value="">所属</option><option value="个人">个人</option><option value="团体">团体</option></select>
-    <select id="programFilter" class="select" aria-label="节目名称"><option value="">节目名称</option></select>
-    <select id="quickYearFilter" class="select" aria-label="年份"><option value="">年份</option></select>
-    <button class="btn dark reference-search-btn" id="searchSubmit" type="button"><span aria-hidden="true">⌕</span> 搜索</button>
-    <button class="btn dark" id="addBtn" hidden>＋ 新增记录</button>
-   </div>
-   <div class="year-nav-row">
-    <div class="year-index" id="yearIndex" aria-label="年份快速导航"></div>
-    <button class="year-more-btn" id="olderYearsBtn" type="button">更早 <span aria-hidden="true">⌄</span></button>
-   </div>
-   <details class="date-nav-disclosure reference-advanced" id="dateNavDetails">
-    <summary class="date-nav-disclosure-summary">
-     <span class="date-nav-disclosure-kicker">MORE OPTIONS</span>
-     <strong>更多筛选与日期定位</strong>
-     <span class="date-nav-disclosure-note">标签、排序、年份范围、月份定位与精确日期</span>
-     <span class="date-nav-disclosure-arrow" aria-hidden="true">＋</span>
-    </summary>
-    <div class="advanced-filter-controls">
-     <label class="advanced-control"><span>标签</span><select id="tagFilter" class="select" aria-label="按标签筛选"><option value="">全部标签</option></select></label>
-     <label class="advanced-control"><span>排序</span><select id="sortFilter" class="select" aria-label="排序方式"><option value="desc">时间倒序</option><option value="asc">时间正序</option></select></label>
-     <label class="advanced-check"><input id="onlyLinks" type="checkbox"><span>只看有外链</span></label>
-     <div class="scope-filter" role="group" aria-label="个人或团体筛选"><span>归属</span><button type="button" class="scope-choice active" data-scope-filter="">全部</button><button type="button" class="scope-choice" data-scope-filter="个人">个人</button><button type="button" class="scope-choice" data-scope-filter="团体">团体</button></div>
-     <button class="clear-filters" id="clearFilters" type="button">清除筛选 ↺</button>
-    </div>
-    <div class="advanced-admin-tools section-tools">
+   <div class="section-head">
+    <div><h2>Archive Timeline</h2><p>按时间整理舞台、音乐、节目与每一段影像记录。</p></div>
+    <div class="section-tools">
      <button class="tool-btn" id="templateBtn">下载 CSV 模板</button>
      <button class="tool-btn" id="importBtn" hidden>导入 CSV / JSON</button>
      <button class="tool-btn" id="exportBtn">导出 CSV</button>
      <button class="tool-btn tool-primary" id="backupBtn">备份 JSON</button>
      <input id="fileInput" type="file" accept=".csv,.json,text/csv,application/json" hidden>
-     <span class="advanced-count" id="filteredCount" role="status" aria-live="polite">CHRONOLOGICAL INDEX ✧</span>
-     <button class="text-btn" id="toggleYearsBtn" type="button">全部收起</button>
     </div>
+   </div>
+   <div class="toolbar">
+    <div class="search-wrap"><input id="search" class="field" type="search" placeholder="搜索节目、歌曲、人员、标签……" aria-label="搜索记录"><span class="search-hint">⌕</span></div>
+    <select id="typeFilter" class="select" aria-label="按内容类型筛选"><option value="">全部类型</option></select>
+    <select id="tagFilter" class="select" aria-label="按标签筛选"><option value="">全部标签</option></select>
+    <select id="sortFilter" class="select" aria-label="排序方式"><option value="desc">时间倒序</option><option value="asc">时间正序</option></select>
+    <label class="link-only"><input id="onlyLinks" type="checkbox"><span>只看有外链</span></label>
+    <button class="btn dark" id="addBtn" hidden>＋ 新增记录</button>
+    <div class="scope-filter" role="group" aria-label="个人或团体筛选"><span>归属</span><button type="button" class="scope-choice active" data-scope-filter="">全部</button><button type="button" class="scope-choice" data-scope-filter="个人">个人</button><button type="button" class="scope-choice" data-scope-filter="团体">团体</button></div>
+    <button class="clear-filters" id="clearFilters" type="button">清除筛选 ↺</button>
+   </div>
+   <details class="date-nav-disclosure" id="dateNavDetails">
+    <summary class="date-nav-disclosure-summary">
+     <span class="date-nav-disclosure-kicker">DATE NAVIGATION</span>
+     <strong>高级日期筛选</strong>
+     <span class="date-nav-disclosure-note">年份范围、月份定位、精确日期与未知日期</span>
+     <span class="date-nav-disclosure-arrow" aria-hidden="true">＋</span>
+    </summary>
     <section class="date-navigator glass" aria-label="日期定位">
-     <div class="date-navigator-heading"><div><span class="date-nav-eyebrow">DATE NAVIGATION</span><h3>日期定位</h3><p>可按年份、月份、精确日期或未知日期查找档案。</p></div><span class="date-nav-mark" aria-hidden="true">◷</span></div>
+     <div class="date-navigator-heading"><div><span class="date-nav-eyebrow">DATE NAVIGATION</span><h3>日期定位</h3><p>常用年份导航已固定在时间线侧边；更多日期选项可在此展开。</p></div><span class="date-nav-mark" aria-hidden="true">◷</span></div>
      <div class="date-nav-main">
       <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpYear">快速定位月份</label><div class="date-nav-controls"><select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select><select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select><button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位月份 ↗</button></div></div>
       <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpExact">精确日期</label><div class="date-nav-controls"><input class="field date-nav-date" id="dateJumpExact" type="date" aria-label="选择具体日期"><button class="btn date-nav-action" id="jumpExactDateBtn" type="button">查找日期 ↗</button></div></div>
@@ -2170,6 +1854,8 @@ body:before,body:after{opacity:.12;mix-blend-mode:normal}
     </section>
    </details>
    <div class="import-status" id="importStatus" role="status" aria-live="polite" hidden></div>
+   <div class="timeline-titlebar"><h3>Collected by year</h3><div class="timeline-controls"><span id="filteredCount" role="status" aria-live="polite">CHRONOLOGICAL INDEX&nbsp; ✧</span><button class="text-btn" id="toggleYearsBtn" type="button">全部收起</button></div></div>
+   <div class="year-index" id="yearIndex" aria-label="年份快速导航"></div>
    <div id="timeline" class="timeline"></div>
    <div class="storage-note access-notice"><span class="storage-note-icon">◌</span><span id="accessNotice">正在检查档案访问权限……</span></div>
    <div class="storage-note"><span class="storage-note-icon">ⓘ</span><span id="localStorageNotice">档案仅保存在当前浏览器，不会自动同步到其他设备。建议定期导出 CSV 或备份 JSON。</span><button type="button" class="text-btn" id="storageBackupBtn">立即备份</button></div>
@@ -2503,20 +2189,20 @@ async function ensureVideoLinkIndex(){
  try{return await videoLinkIndexPromise}catch(error){videoLinkIndexPromise=null;throw error}
 }
 function filtered(){
- const q=$('search').value.trim().toLocaleLowerCase();const t=$('typeFilter').value;const tag=$('tagFilter').value;const program=$('programFilter')?.value||'';
+ const q=$('search').value.trim().toLocaleLowerCase();const t=$('typeFilter').value;const tag=$('tagFilter').value;
  const from=$('yearFromFilter').value;const to=$('yearToFilter').value;const onlyLinks=$('onlyLinks').checked;const sort=$('sortFilter').value;
  const filteredEntries=entries.filter(e=>{
   const indexed=linkIndexFor(e.id);
   const videoText=getVideoItems(indexed||e).flatMap(v=>[v.source,v.translationUrl]).join(' ');
   const hay=[e.title,e.program,e.song,e.type,e.typeDetail,e.scope,e.format,e.participants,e.notes,videoText,e.tags].join(' ').toLocaleLowerCase();
   const y=yearOf(e);const inRange=y==='未知日期'?(!from&&!to):((!from||Number(y)>=Number(from))&&(!to||Number(y)<=Number(to)));const inDateRange=validDate(e.date)&&(!activeDateFrom||e.date>=activeDateFrom)&&(!activeDateTo||e.date<=activeDateTo)&&(!activeDateFrom||!activeDateTo||activeDateFrom<=activeDateTo);
-  return (!activeDateFrom&&!activeDateTo||inDateRange)&&(!q||hay.includes(q))&&(!t||e.type===t)&&(!tag||parseTags(e.tags).includes(tag))&&(!program||e.program===program)&&(!activeScope||e.scope===activeScope)&&inRange&&(!onlyLinks||entryHasLinks(e));
+  return (!activeDateFrom&&!activeDateTo||inDateRange)&&(!q||hay.includes(q))&&(!t||e.type===t)&&(!tag||parseTags(e.tags).includes(tag))&&(!activeScope||e.scope===activeScope)&&inRange&&(!onlyLinks||entryHasLinks(e));
  });
  filteredEntries.sort((a,b)=>{const cmp=(a.date||'').localeCompare(b.date||'');return sort==='asc'?cmp:-cmp});return filteredEntries;
 }
 
-let urlFiltersInitialized=false;function restoreUrlFilters(){const u=new URL(location.href),p=u.searchParams;if(p.has('q'))$('search').value=p.get('q')||'';if(p.has('type'))$('typeFilter').value=p.get('type')||'';if(p.has('tag'))$('tagFilter').value=p.get('tag')||'';if(p.has('program')&&$('programFilter'))$('programFilter').value=p.get('program')||'';if(p.has('scope')){activeScope=p.get('scope');document.querySelectorAll('[data-scope-filter]').forEach(b=>b.classList.toggle('active',b.dataset.scopeFilter===activeScope));if($('scopeQuickFilter'))$('scopeQuickFilter').value=activeScope}if(p.has('year')){const y=p.get('year');if([...$('yearFromFilter').options].some(o=>o.value===y))$('yearFromFilter').value=y;if([...$('yearToFilter').options].some(o=>o.value===y))$('yearToFilter').value=y;if($('quickYearFilter')&&[...$('quickYearFilter').options].some(o=>o.value===y))$('quickYearFilter').value=y}if(p.has('from')&&validDate(p.get('from'))){$('dateRangeFrom').value=p.get('from');activeDateFrom=p.get('from')}if(p.has('to')&&validDate(p.get('to'))){$('dateRangeTo').value=p.get('to');activeDateTo=p.get('to')}}
-function syncFilterUrl(){const u=new URL(location.href),p=u.searchParams;const fields=[['q',$('search').value.trim()],['type',$('typeFilter').value],['tag',$('tagFilter').value],['program',$('programFilter')?.value||''],['scope',activeScope],['year',$('yearFromFilter').value||$('yearToFilter').value],['from',activeDateFrom],['to',activeDateTo]];fields.forEach(([k,v])=>{if(v)p.set(k,v);else p.delete(k)});history.replaceState(history.state,'',u.pathname+(p.toString()?'?'+p.toString():'')+u.hash)}
+let urlFiltersInitialized=false;function restoreUrlFilters(){const u=new URL(location.href),p=u.searchParams;if(p.has('q'))$('search').value=p.get('q')||'';if(p.has('type'))$('typeFilter').value=p.get('type')||'';if(p.has('tag'))$('tagFilter').value=p.get('tag')||'';if(p.has('scope')){activeScope=p.get('scope');document.querySelectorAll('[data-scope-filter]').forEach(b=>b.classList.toggle('active',b.dataset.scopeFilter===activeScope))}if(p.has('year')){const y=p.get('year');if([...$('yearFromFilter').options].some(o=>o.value===y))$('yearFromFilter').value=y;if([...$('yearToFilter').options].some(o=>o.value===y))$('yearToFilter').value=y}if(p.has('from')&&validDate(p.get('from'))){$('dateRangeFrom').value=p.get('from');activeDateFrom=p.get('from')}if(p.has('to')&&validDate(p.get('to'))){$('dateRangeTo').value=p.get('to');activeDateTo=p.get('to')}}
+function syncFilterUrl(){const u=new URL(location.href),p=u.searchParams;const fields=[['q',$('search').value.trim()],['type',$('typeFilter').value],['tag',$('tagFilter').value],['scope',activeScope],['year',$('yearFromFilter').value||$('yearToFilter').value],['from',activeDateFrom],['to',activeDateTo]];fields.forEach(([k,v])=>{if(v)p.set(k,v);else p.delete(k)});history.replaceState(history.state,'',u.pathname+(p.toString()?'?'+p.toString():'')+u.hash)}
 
 function updateStats(){
  const dated=entries.filter(e=>validDate(e.date));
@@ -2528,8 +2214,6 @@ function updateStats(){
  const yearSelects=['yearFromFilter','yearToFilter'];const prev=yearSelects.map(id=>$(id)?.value||'');
  yearSelects.forEach((id,i)=>{const select=$(id);if(!select)return;select.innerHTML=(i===0?'<option value="">起始年份</option>':'<option value="">结束年份</option>')+uniqueYears.map(y=>`<option value="${y}">${y}</option>`).join('');if(uniqueYears.includes(prev[i]))select.value=prev[i]});
  const tagPrev=$('tagFilter').value;const allTags=[...new Set(entries.flatMap(e=>parseTags(e.tags)))].sort((a,b)=>a.localeCompare(b,'zh-CN'));$('tagFilter').innerHTML='<option value="">全部标签</option>'+allTags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(allTags.includes(tagPrev))$('tagFilter').value=tagPrev;
- const programSelect=$('programFilter');if(programSelect){const prev=programSelect.value;const programs=[...new Set(entries.map(e=>String(e.program||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));programSelect.innerHTML='<option value="">节目名称</option>'+programs.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(programs.includes(prev))programSelect.value=prev}
- const quickYear=$('quickYearFilter');if(quickYear){const prev=quickYear.value;quickYear.innerHTML='<option value="">年份</option>'+uniqueYears.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join('');if(uniqueYears.includes(prev))quickYear.value=prev;else if($('yearFromFilter').value&&$('yearFromFilter').value===$('yearToFilter').value)quickYear.value=$('yearFromFilter').value}
 }
 function highlight(text,q){const raw=String(text??'');if(!q)return esc(raw);const lower=raw.toLocaleLowerCase(),needle=q.toLocaleLowerCase();let out='',i=0,pos=0;while((pos=lower.indexOf(needle,i))!==-1){out+=esc(raw.slice(i,pos))+'<mark class="search-hit">'+esc(raw.slice(pos,pos+q.length))+'</mark>';i=pos+q.length}return out+esc(raw.slice(i))}
 let openYearIds=[];
@@ -2543,7 +2227,7 @@ async function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)re
 
 function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
 function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0]}
-function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';if($('programFilter'))$('programFilter').value='';if($('scopeQuickFilter'))$('scopeQuickFilter').value='';if($('quickYearFilter'))$('quickYearFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
+function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
 function flashDateTarget(element){if(!element)return;element.classList.remove('date-nav-highlight');void element.offsetWidth;element.classList.add('date-nav-highlight');setTimeout(()=>element.classList.remove('date-nav-highlight'),1500)}
 function scrollToDateTarget(element,message){if(!element){dateNavStatus(message||'没有找到对应的时间线位置。','warning');return}const yearGroup=element.closest('.year-group');if(yearGroup){yearGroup.open=true;populateYearGroup(yearGroup);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id))}requestAnimationFrame(()=>requestAnimationFrame(()=>{element.scrollIntoView({behavior:'smooth',block:'start'});flashDateTarget(element);dateNavStatus(message||'已定位到对应时间段。','success')}))}
 async function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const group=$(`year-${year}`);if(group){group.open=true;await populateYearGroup(group)}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
@@ -2578,7 +2262,7 @@ async function checkDuplicateInput(input){
 }
 
 let yearRenderData=new Map();
-function bindRenderedCards(container){container.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showDetail(b.dataset.open));container.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));container.querySelectorAll('[data-thumb-next]').forEach(button=>button.onclick=()=>{const wrap=button.closest('.entry-thumbnails'),track=wrap?.querySelector('.entry-thumb-track');if(!track)return;const step=Math.max(180,track.clientWidth+12),max=track.scrollWidth-track.clientWidth;if(max<=4)return;if(track.scrollLeft>=max-6)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:step,behavior:'smooth'})})}
+function bindRenderedCards(container){container.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showDetail(b.dataset.open));container.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit))}
 function yearDataFromEntries(year){
  const items=filtered().filter(entry=>yearOf(entry)===year);
  const months={};
@@ -2631,14 +2315,14 @@ function render(){
  if(SUPABASE_ENABLED&&!cloudConnected&&!cloudError){$('filteredCount').textContent='正在加载档案…';root.innerHTML=`<div class="loading-state" role="status" aria-live="polite"><p class="loading-title">正在整理 Yudidothèque 的档案……</p><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;$('yearIndex').innerHTML='';updateFloatingYearIsland([]);updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
  if(SUPABASE_ENABLED&&cloudError&&!cloudConnected){$('filteredCount').textContent='档案暂时无法加载';root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>档案暂时无法加载</h3><p>云端连接出现问题，请检查网络后重试。</p><p class="empty-state-note">${esc(cloudError)}</p><button class="btn dark" id="retryCloudLoad" type="button">重新连接 ↻</button></div>`;$('retryCloudLoad').onclick=loadCloudEntries;$('yearIndex').innerHTML='';updateFloatingYearIsland([]);updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
  const list=filtered();$('filteredCount').textContent=`${list.length} 条匹配记录 · CHRONOLOGICAL INDEX ✧`;const years=[...new Set(list.map(yearOf))].sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)});
- const yearNavHtml=years.map((y,index)=>`<a href="#${esc(yearAnchorId(y))}" data-year-jump="${esc(y)}" class="${index===0?'active':''}">${esc(y)}</a>`).join('');$('yearIndex').innerHTML=yearNavHtml;updateFloatingYearIsland(years);
+ const yearNavHtml=years.map(y=>`<a href="#${esc(yearAnchorId(y))}" data-year-jump="${esc(y)}">${esc(y)}</a>`).join('');$('yearIndex').innerHTML=yearNavHtml;updateFloatingYearIsland(years);
  if(!list.length){updateFloatingYearIsland([]);const fresh=!entries.length;root.innerHTML=`<div class="empty"><div class="star">✧　☾　✧</div><h3>${fresh?'The archive is waiting for its first entry':'没有找到匹配的记录'}</h3><p>${fresh?'从一场舞台、一首歌，或一段珍贵的影像开始。':'试试更换关键词或筛选条件，也可以清除筛选后重新浏览。'}</p>${fresh?'<p class="empty-state-note">目前尚无已收录记录 · 统计数据将在添加真实记录后更新</p>':'<button class="btn ghost" id="emptyClear">清除筛选条件</button>'}<br>${canManageArchive()?`<button class="btn dark" id="emptyAdd">＋ ${fresh?'添加第一条记录':'新增记录'}</button>`:''}</div>`;if($('emptyAdd'))$('emptyAdd').onclick=openNew;if($('emptyClear'))$('emptyClear').onclick=clearFilters;updateToggleYearsLabel();restoreScrollAfterInitialRender();return}
  const groups={};list.forEach(e=>{const year=yearOf(e),month=validDate(e.date)?e.date.slice(5,7):'unknown';if(!groups[year])groups[year]={entries:[],months:{}};groups[year].entries.push(e);if(!groups[year].months[month])groups[year].months[month]=[];groups[year].months[month].push(e)});
  yearRenderData=new Map(Object.entries(groups));
- root.innerHTML=Object.keys(groups).sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)}).map(y=>{const anchor=yearAnchorId(y);const opened=openYearIds.length?openYearIds.includes(anchor):y===years[0];const label=y==='未知日期'?'未知日期':y;return `<details class="year-group${y==='未知日期'?' unknown-date-group':''}" id="${esc(anchor)}" data-year="${esc(y)}"${opened?' open':''}><summary class="year-label"><span>${esc(label)}</span><small>${groups[y].entries.length} 条记录</small></summary><div class="year-months"></div></details>`}).join('');
+ root.innerHTML=Object.keys(groups).sort((a,b)=>{if(a==='未知日期')return 1;if(b==='未知日期')return -1;return b.localeCompare(a)}).map(y=>{const anchor=yearAnchorId(y);const opened=openYearIds.includes(anchor);const label=y==='未知日期'?'未知日期':y;return `<details class="year-group${y==='未知日期'?' unknown-date-group':''}" id="${esc(anchor)}" data-year="${esc(y)}"${opened?' open':''}><summary class="year-label"><span>${esc(label)}</span><small>${groups[y].entries.length} 条记录</small></summary><div class="year-months"></div></details>`}).join('');
  root.querySelectorAll('.year-group').forEach(group=>group.addEventListener('toggle',()=>{if(group.open)populateYearGroup(group);setTimeout(()=>{persistOpenYearIds([...root.querySelectorAll('.year-group[open]')].map(g=>g.id));updateToggleYearsLabel()},0)}));root.querySelectorAll('.year-group[open]').forEach(populateYearGroup);updateToggleYearsLabel();requestAnimationFrame(updateFloatingYearActive);restoreScrollAfterInitialRender();
 }
-$('yearIndex').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(link){e.preventDefault();$('yearIndex').querySelectorAll('[data-year-jump]').forEach(item=>item.classList.toggle('active',item===link));jumpToYearFromLink(link)}});
+$('yearIndex').addEventListener('click',e=>{const link=e.target.closest('[data-year-jump]');if(link){e.preventDefault();jumpToYearFromLink(link)}});
 
 function safeHttpUrl(value){
  try{const u=new URL(String(value||'').trim());return (u.protocol==='http:'||u.protocol==='https:')?u.href:''}catch{return ''}
@@ -2676,45 +2360,57 @@ function renderEntryThumbnails(e){
   return {url,info,thumbnail,subtitle:!!translation,index};
  }).filter(Boolean);
  if(!items.length)return `<div class="entry-thumbnails entry-thumbnails-empty" aria-label="暂无视频缩略图"><div class="entry-thumb entry-thumb-placeholder" aria-hidden="true">${archiveThumbWatermarkMarkup()}</div></div>`;
- const thumbs=items.map(item=>`<a class="entry-thumb${item.thumbnail?'':' no-thumb'}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="打开第 ${item.index+1} 个${esc(item.info.name)}视频" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
+ const visible=items.slice(0,5);
+ const thumbs=visible.map(item=>`<a class="entry-thumb${item.thumbnail?'':' no-thumb'}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
   <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small>${archiveThumbWatermarkMarkup()}<small class="thumb-archive-label">YUDIDOTHÈQUE</small></span>
   ${item.thumbnail?`<img src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('no-thumb')">`:''}
-  <span class="entry-thumb-play" aria-hidden="true">▶</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
+  <span class="entry-thumb-play" aria-hidden="true">▶</span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
  </a>`).join('');
- const more=items.length>1?`<button class="entry-thumb-next" data-thumb-next type="button" aria-label="浏览下一个视频" title="浏览其他视频">＋</button>`:'';
- return `<div class="entry-thumbnails" data-total-items="${items.length}" aria-label="视频缩略图"><div class="entry-thumb-track">${thumbs}</div>${more}</div>`;
+ const more=`<span class="entry-thumb-more" data-thumb-more hidden></span>`;
+ return `<div class="entry-thumbnails" data-total-items="${items.length}" aria-label="视频缩略图">${thumbs}${more}</div>`;
+}
+function responsiveThumbnailLimit(){
+ const width=window.innerWidth;
+ if(width>=1700)return 5;
+ if(width>=1400)return 4;
+ if(width>=1101)return 3;
+ if(width>=701)return 2;
+ return 5; // mobile keeps a swipeable strip of up to five thumbnails
 }
 function updateResponsiveThumbnails(root=document){
+ const limit=responsiveThumbnailLimit();
  root.querySelectorAll('.entry-thumbnails[data-total-items]').forEach(container=>{
-  const count=Number(container.dataset.totalItems)||container.querySelectorAll('.entry-thumb:not(.entry-thumb-placeholder)').length;
-  const next=container.querySelector('[data-thumb-next]');
-  if(next){next.hidden=count<2;next.setAttribute('aria-label',`浏览其他 ${count-1} 个视频`)}
+  const thumbs=[...container.querySelectorAll('.entry-thumb:not(.entry-thumb-placeholder)')];
+  thumbs.forEach((thumb,index)=>{thumb.hidden=index>=limit});
+  const total=Number(container.dataset.totalItems)||thumbs.length;
+  const hiddenCount=Math.max(0,total-Math.min(limit,thumbs.length));
+  const more=container.querySelector('[data-thumb-more]');
+  if(more){more.hidden=hiddenCount===0;more.textContent=hiddenCount?`+${hiddenCount}`:'';more.title=hiddenCount?`还有 ${hiddenCount} 个视频链接`:''}
  });
 }
 window.addEventListener('resize',()=>requestAnimationFrame(()=>updateResponsiveThumbnails()),{passive:true});
+
+
 function card(e){
  const d=dateParts(e.date),q=$('search').value.trim(),title=e.title||e.program||'未命名记录';
  const videos=getVideoItems(e);
- const firstVideo=videos.find(v=>safeHttpUrl(v.source)||safeHttpUrl(v.translationUrl));
- const watchUrl=firstVideo?(safeHttpUrl(firstVideo.source)||safeHttpUrl(firstVideo.translationUrl)):'';
+ const videoLinks=videos.flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(videos.length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
+ const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
+ const typeLabel=e.type||'未分类';
+ const typeDetail=e.typeDetail?`<span class="archive-type-separator" aria-hidden="true">·</span><span>${highlight(e.typeDetail,q)}</span>`:'';
+ const typeMeta=`<span class="archive-type-glass" data-type="${esc(typeLabel)}">${highlight(typeLabel,q)}${typeDetail}</span>`;
+ const scopeMeta=e.scope?`<span class="scope-indicator" data-scope="${esc(e.scope)}"><i aria-hidden="true"></i>${highlight(e.scope,q)}</span>`:'';
+ const formatMeta=e.format?`<span class="entry-format-note">${highlight(e.format,q)}</span>`:'';
  const thumbnails=renderEntryThumbnails(e);
- const note=String(e.format||e.notes||e.song||'').trim();
- const chipValues=[e.typeDetail||'',e.type||'未分类',e.scope||'',...parseTags(e.tags)].filter(Boolean);
- const uniqueChips=[...new Set(chipValues)].slice(0,3);
- const chips=uniqueChips.map((value,index)=>`<span class="entry-tag-pill${index===0?' is-primary':''}">${highlight(value,q)}</span>`).join('');
- return `<article class="entry reference-entry" data-entry-date="${esc(e.date||'')}">
+ return `<article class="entry" data-entry-date="${esc(e.date||'')}">
   <div class="entry-date"><div class="day">${d.day}</div><div class="month">${d.month}</div></div>
-  ${thumbnails}
   <div class="entry-main">
-   <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div></div>
-   <div class="entry-meta">${chips}</div>
-   ${note?`<p class="entry-description">${highlight(note,q)}</p>`:''}
-  </div>
-  <div class="entry-actions">
-   ${watchUrl?`<a class="watch-video-btn" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 观看视频</a>`:''}
-   <button class="icon-btn detail-more-btn" title="查看详情" aria-label="查看详情" data-open="${esc(e.id)}">···</button>
-   ${canManageArchive()?`<button class="icon-btn edit-entry-btn" title="编辑" aria-label="编辑记录" data-edit="${esc(e.id)}">✎</button>`:''}
-  </div>
+   <div class="entry-heading"><div class="entry-title">${highlight(title,q)}</div>${programMeta}</div>
+   <div class="entry-secondary">${e.song?`<span class="entry-song">♫ ${highlight(e.song,q)}</span>`:''}${videoLinks?`<span class="entry-links">${videoLinks}</span>`:''}</div>
+   <div class="entry-meta">${typeMeta}${scopeMeta}${formatMeta}</div>
+</div>
+  ${thumbnails}
+  <div class="entry-actions"><button class="icon-btn" title="查看详情" aria-label="查看详情" data-open="${esc(e.id)}"><svg class="external-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16 16 8M9 8h7v7"/></svg></button>${canManageArchive()?`<button class="icon-btn" title="编辑" aria-label="编辑记录" data-edit="${esc(e.id)}">✎</button>`:''}</div>
  </article>`
 }
 function resetYtForm(msg){$('ytResult').hidden=true;$('ytParseStatus').textContent=msg;$('ytParseStatus').className='yt-assist-meta';$('ytApiSettings').hidden=true;$('ytOverwriteExisting').checked=false;activeVideoInput=null}
@@ -2875,17 +2571,13 @@ $('entryForm').addEventListener('submit',async ev=>{
 $('addBtn').onclick=openNew;$('navAddBtn').onclick=openNew;$('exploreBtn').onclick=()=>{saveViewState();applyView('timeline');viewScrolls.timeline=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('timelineView').scrollIntoView({behavior:'smooth',block:'start'});saveViewState(); }));};$('editEntryBtn').onclick=()=>{closeModal('detailBackdrop');openEdit(activeDetailId)};$('deleteEntryBtn').onclick=()=>deleteEntry(activeDetailId);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeModal(b.id)}));
 let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(async()=>{const q=$('search').value.trim();if(needsVideoLinkIndex(q)){try{await ensureVideoLinkIndex()}catch(error){dateNavStatus('视频链接索引暂时无法加载，当前搜索将匹配档案文字信息。','warning')}}syncFilterUrl();render()},180)});
-['typeFilter','tagFilter','yearFromFilter','yearToFilter','sortFilter','programFilter'].forEach(id=>$(id)?.addEventListener('change',()=>{syncFilterUrl();render()}));
-$('scopeQuickFilter')?.addEventListener('change',()=>{activeScope=$('scopeQuickFilter').value;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===activeScope));syncFilterUrl();render()});
-$('quickYearFilter')?.addEventListener('change',()=>{const y=$('quickYearFilter').value;$('yearFromFilter').value=y;$('yearToFilter').value=y;refreshCustomSelect('yearFromFilter');refreshCustomSelect('yearToFilter');syncFilterUrl();render()});
-$('searchSubmit')?.addEventListener('click',()=>{syncFilterUrl();render();$('search').focus()});
-$('olderYearsBtn')?.addEventListener('click',()=>{const row=$('yearIndex');if(row)row.scrollTo({left:row.scrollWidth,behavior:'smooth'})});
+['typeFilter','tagFilter','yearFromFilter','yearToFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',()=>{syncFilterUrl();render()}));
 $('onlyLinks').addEventListener('change',async()=>{if($('onlyLinks').checked){try{await ensureVideoLinkIndex()}catch(error){alert('暂时无法读取全库视频链接索引，请检查网络后再试。');$('onlyLinks').checked=false}}syncFilterUrl();render()});
-document.querySelectorAll('[data-scope-filter]').forEach(b=>b.addEventListener('click',()=>{activeScope=b.dataset.scopeFilter;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x===b));if($('scopeQuickFilter')){$('scopeQuickFilter').value=activeScope;refreshCustomSelect('scopeQuickFilter')}syncFilterUrl();render()}));
-function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';if($('programFilter'))$('programFilter').value='';if($('scopeQuickFilter'))$('scopeQuickFilter').value='';if($('quickYearFilter'))$('quickYearFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl();render()}
+document.querySelectorAll('[data-scope-filter]').forEach(b=>b.addEventListener('click',()=>{activeScope=b.dataset.scopeFilter;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x===b));syncFilterUrl();render()}));
+function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl();render()}
 $('clearFilters').onclick=clearFilters;
 $('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('#timeline .year-group')];const shouldOpen=groups.some(d=>!d.open);if(shouldOpen&&SUPABASE_ENABLED&&!confirm('展开全部年份会逐年从云端加载完整档案，可能产生多次请求。仍要继续吗？'))return;groups.forEach(d=>d.open=shouldOpen);persistOpenYearIds(shouldOpen?groups.map(d=>d.id):[]);updateToggleYearsLabel()};
-let viewScrolls={timeline:0,about:0},currentView='timeline',initialScrollRestored=false;
+let viewScrolls={timeline:0,about:0},currentView='about',initialScrollRestored=false;
 try{const saved=JSON.parse(sessionStorage.getItem(VIEW_SCROLL_KEY)||'{}');if(saved&&typeof saved==='object')viewScrolls={...viewScrolls,...(saved.scrolls||{})}}catch{}
 viewScrolls.about=0;
 function saveViewState(){viewScrolls[currentView]=window.scrollY;try{sessionStorage.setItem(VIEW_SCROLL_KEY,JSON.stringify({view:currentView,scrolls:viewScrolls}))}catch{}}
