@@ -2137,6 +2137,143 @@ body:after{opacity:.12;mix-blend-mode:normal}
   }
 }
 
+
+
+/* V4 multi-video treatment:
+   every preview uses the same 16:9 dimensions as a single-video record;
+   desktop/tablet get a floating frosted-glass browse control, while mobile
+   keeps native horizontal swipe interaction. */
+#timelineView .entry-thumbnails{
+  position:relative!important;
+  scroll-behavior:smooth;
+  scroll-snap-type:x proximity;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#timelineView .entry-thumb,
+#timelineView .entry-thumb:nth-child(n+2){
+  flex:0 0 168px!important;
+  width:168px!important;
+  max-width:168px!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  scroll-snap-align:start;
+  object-fit:contain!important;
+}
+#timelineView .entry-thumb>img{
+  object-fit:contain!important;
+  object-position:center!important;
+}
+#timelineView .entry-thumb-nav{
+  position:absolute;
+  z-index:6;
+  top:50%;
+  right:5px;
+  transform:translateY(-50%);
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:50%;
+  color:#50565c;
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(15px) saturate(1.35);
+  backdrop-filter:blur(15px) saturate(1.35);
+  box-shadow:0 5px 16px rgba(55,60,66,.13),inset 0 1px rgba(255,255,255,.95);
+  font:500 19px/1 var(--sans);
+  cursor:pointer;
+  transition:background .18s ease,box-shadow .18s ease,transform .18s ease,opacity .18s ease;
+}
+#timelineView .entry-thumb-nav:hover{
+  background:rgba(255,255,255,.86);
+  box-shadow:0 7px 19px rgba(55,60,66,.17),inset 0 1px white;
+  transform:translateY(-50%) scale(1.05);
+}
+#timelineView .entry-thumb-nav:active{transform:translateY(-50%) scale(.96)}
+#timelineView .entry-thumb-nav[hidden]{display:none!important}
+
+/* Use the same card grid for one and multiple video records; multi-video
+   cards reserve a slim control gutter beside the first full-size preview. */
+@media(min-width:1101px){
+  #timelineView .entry:not(.entry-no-thumbs){
+    grid-template-columns:clamp(78px,7vw,112px) 180px minmax(0,1fr) 72px!important;
+  }
+  #timelineView .entry:not(.entry-no-thumbs):has(.entry-thumb:nth-of-type(2)){
+    grid-template-columns:clamp(78px,7vw,112px) 216px minmax(0,1fr) 72px!important;
+  }
+  #timelineView .entry-thumbnails{
+    grid-column:2!important;grid-row:1!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:98px!important;
+    display:flex!important;align-items:center;justify-content:flex-start;
+    gap:7px!important;padding:0!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    scrollbar-width:none;
+  }
+  #timelineView .entry-thumbnails::-webkit-scrollbar{display:none}
+  #timelineView .entry-thumbnails:not(.has-multiple-videos) .entry-thumb{
+    flex-basis:168px!important;width:168px!important;
+  }
+  #timelineView .entry-thumbnails.has-multiple-videos .entry-thumb,
+  #timelineView .entry-thumbnails.has-multiple-videos .entry-thumb:nth-child(n+2){
+    flex-basis:168px!important;width:168px!important;
+  }
+}
+@media(min-width:701px) and (max-width:1100px){
+  #timelineView .entry:not(.entry-no-thumbs){
+    grid-template-columns:70px 154px minmax(0,1fr) 66px!important;
+  }
+  #timelineView .entry:not(.entry-no-thumbs):has(.entry-thumb:nth-of-type(2)){
+    grid-template-columns:70px 194px minmax(0,1fr) 66px!important;
+  }
+  #timelineView .entry-thumbnails{
+    grid-column:2!important;grid-row:1!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:88px!important;
+    display:flex!important;align-items:center;justify-content:flex-start;
+    gap:7px!important;padding:0!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;
+  }
+  #timelineView .entry-thumbnails::-webkit-scrollbar{display:none}
+  #timelineView .entry-thumb,
+  #timelineView .entry-thumb:nth-child(n+2){
+    flex-basis:144px!important;width:144px!important;max-width:144px!important;
+    aspect-ratio:16/9!important;
+  }
+  #timelineView .entry-thumb-nav{width:31px;height:31px;right:4px}
+}
+@media(max-width:700px){
+  #timelineView .entry-thumbnails{
+    grid-column:2/4!important;grid-row:2!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;
+    display:flex!important;align-items:center;justify-content:flex-start;
+    gap:8px!important;padding:3px 2px 6px!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  #timelineView .entry-thumbnails::-webkit-scrollbar{display:none}
+  #timelineView .entry-thumb,
+  #timelineView .entry-thumb:nth-child(n+2){
+    display:block!important;flex:0 0 140px!important;
+    width:140px!important;max-width:140px!important;height:auto!important;
+    aspect-ratio:16/9!important;border-radius:10px;
+  }
+  #timelineView .entry-thumb-nav{display:none!important}
+}
+@media(max-width:380px){
+  #timelineView .entry-thumb,
+  #timelineView .entry-thumb:nth-child(n+2){
+    flex-basis:128px!important;width:128px!important;max-width:128px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #timelineView .entry-thumbnails{scroll-behavior:auto}
+  #timelineView .entry-thumb-nav{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -2774,36 +2911,46 @@ function renderEntryThumbnails(e){
   return {url,info,thumbnail,subtitle:!!translation,index};
  }).filter(Boolean);
  if(!items.length)return `<div class="entry-thumbnails entry-thumbnails-empty" aria-label="暂无视频缩略图"><div class="entry-thumb entry-thumb-placeholder" aria-hidden="true">${archiveThumbWatermarkMarkup()}</div></div>`;
- const visible=items.slice(0,5);
- const thumbs=visible.map(item=>`<a class="entry-thumb${item.thumbnail?'':' no-thumb'}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
+ const thumbs=items.map(item=>`<a class="entry-thumb${item.thumbnail?'':' no-thumb'}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
   <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small>${archiveThumbWatermarkMarkup()}<small class="thumb-archive-label">YUDIDOTHÈQUE</small></span>
   ${item.thumbnail?`<img src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('no-thumb')">`:''}
   <span class="entry-thumb-play" aria-hidden="true">▶</span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
  </a>`).join('');
- const more=`<span class="entry-thumb-more" data-thumb-more hidden></span>`;
- return `<div class="entry-thumbnails" data-total-items="${items.length}" aria-label="视频缩略图">${thumbs}${more}</div>`;
-}
-function responsiveThumbnailLimit(){
- const width=window.innerWidth;
- if(width>=1700)return 5;
- if(width>=1400)return 4;
- if(width>=1101)return 3;
- if(width>=701)return 2;
- return 5; // mobile keeps a swipeable strip of up to five thumbnails
+ const nav=items.length>1?`<button type="button" class="entry-thumb-nav" data-thumb-scroll aria-label="查看更多视频" title="查看更多视频"><span aria-hidden="true">＋</span></button>`:'';
+ return `<div class="entry-thumbnails${items.length>1?' has-multiple-videos':''}" data-total-items="${items.length}" aria-label="视频缩略图">${thumbs}${nav}</div>`;
 }
 function updateResponsiveThumbnails(root=document){
- const limit=responsiveThumbnailLimit();
  root.querySelectorAll('.entry-thumbnails[data-total-items]').forEach(container=>{
   const thumbs=[...container.querySelectorAll('.entry-thumb:not(.entry-thumb-placeholder)')];
-  thumbs.forEach((thumb,index)=>{thumb.hidden=index>=limit});
-  const total=Number(container.dataset.totalItems)||thumbs.length;
-  const hiddenCount=Math.max(0,total-Math.min(limit,thumbs.length));
-  const more=container.querySelector('[data-thumb-more]');
-  if(more){more.hidden=hiddenCount===0;more.textContent=hiddenCount?`+${hiddenCount}`:'';more.title=hiddenCount?`还有 ${hiddenCount} 个视频链接`:''}
+  thumbs.forEach(thumb=>{thumb.hidden=false});
+  const nav=container.querySelector('[data-thumb-scroll]');
+  if(nav){
+   const max=Math.max(0,container.scrollWidth-container.clientWidth);
+   nav.hidden=thumbs.length<2||max<8;
+   const atEnd=container.scrollLeft>=max-8;
+   nav.classList.toggle('is-return',atEnd);
+   nav.setAttribute('aria-label',atEnd?'返回第一个视频':'查看更多视频');
+   nav.title=atEnd?'返回第一个视频':'查看更多视频';
+   nav.innerHTML=`<span aria-hidden="true">${atEnd?'‹':'＋'}</span>`;
+  }
  });
 }
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-thumb-scroll]');
+ if(!button)return;
+ const strip=button.closest('.entry-thumbnails');
+ if(!strip)return;
+ const max=Math.max(0,strip.scrollWidth-strip.clientWidth);
+ if(max<8)return;
+ const atEnd=strip.scrollLeft>=max-8;
+ const next=atEnd?0:Math.min(max,strip.scrollLeft+Math.max(150,Math.round(strip.clientWidth*.78)));
+ strip.scrollTo({left:next,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+document.addEventListener('scroll',event=>{
+ const strip=event.target;
+ if(strip instanceof Element&&strip.matches('.entry-thumbnails[data-total-items]'))updateResponsiveThumbnails(strip.parentElement||document);
+},true);
 window.addEventListener('resize',()=>requestAnimationFrame(()=>updateResponsiveThumbnails()),{passive:true});
-
 
 function card(e){
  const d=dateParts(e.date),q=$('search').value.trim(),title=e.title||e.program||'未命名记录';
