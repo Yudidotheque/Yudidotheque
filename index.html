@@ -1921,6 +1921,52 @@ button:not(.entry-thumb):disabled{opacity:.48;cursor:not-allowed;box-shadow:inse
   .entry{grid-template-columns:78px 190px minmax(0,1fr) 74px !important;gap:15px !important}
   .entry-thumb,.entry-thumb:nth-child(n+2){flex-basis:178px !important;width:178px !important;height:100px !important}
 }
+
+
+/* Bilibili thumbnail loading: silver-glass shimmer first, archive fox only on failure. */
+.entry-thumb.bili-cover-pending{
+  background:linear-gradient(135deg,rgba(244,245,246,.98),rgba(224,227,230,.92) 48%,rgba(247,248,249,.96));
+  border-color:rgba(255,255,255,.96);
+}
+.entry-thumb.bili-cover-pending .entry-thumb-fallback{
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(244,245,246,.98),rgba(224,227,230,.92) 48%,rgba(247,248,249,.96));
+}
+.entry-thumb.bili-cover-pending .entry-thumb-fallback>*{
+  visibility:hidden!important;
+  opacity:0!important;
+}
+.entry-thumb.bili-cover-pending .entry-thumb-fallback::after{
+  content:"";
+  position:absolute;
+  top:-30%;bottom:-30%;left:-48%;width:38%;
+  transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  animation:biliCoverShimmer 1.45s ease-in-out infinite;
+  pointer-events:none;
+}
+.entry-thumb.bili-cover-pending>img[data-bili-cover]{
+  opacity:0;
+  transition:opacity .42s ease;
+}
+.entry-thumb:not(.bili-cover-pending)>img[data-bili-cover]{opacity:1}
+@keyframes biliCoverShimmer{
+  0%{transform:translateX(0) skewX(-18deg)}
+  100%{transform:translateX(430%) skewX(-18deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-thumb.bili-cover-pending .entry-thumb-fallback::after{animation:none;opacity:.35;left:34%;width:30%}
+  .entry-thumb.bili-cover-pending>img[data-bili-cover]{transition:none}
+}
+body[data-theme="dark"] .entry-thumb.bili-cover-pending,
+body[data-theme="dark"] .entry-thumb.bili-cover-pending .entry-thumb-fallback{
+  background:linear-gradient(135deg,rgba(61,67,75,.96),rgba(45,51,59,.94) 52%,rgba(69,75,83,.96));
+  border-color:rgba(255,255,255,.16);
+}
+body[data-theme="dark"] .entry-thumb.bili-cover-pending .entry-thumb-fallback::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+}
+
 </style>
 </head>
 <body>
@@ -3004,6 +3050,8 @@ async function loadBilibiliCoverImage(img){
  if(!img||img.dataset.biliState==='loading'||img.dataset.biliState==='loaded'||img.dataset.biliState==='failed')return;
  const url=img.dataset.biliUrl||'',key=img.dataset.biliKey||'';if(!url||!key)return;
  img.dataset.biliState='loading';
+ // The image is already in/near the viewport; do not let native lazy-loading add another delay.
+ img.loading='eager';
  try{
   const blob=await requestBilibiliCover(url,key);
   if(!img.isConnected)return;
@@ -3014,21 +3062,44 @@ async function loadBilibiliCoverImage(img){
   };
   img.onerror=()=>{
    img.dataset.biliState='failed';
+   img.parentElement?.classList.remove('bili-cover-pending');
    img.parentElement?.classList.add('no-thumb');
    img.removeAttribute('src');
   };
   img.src=biliCoverObjectUrl(key,blob);
  }catch(error){
   img.dataset.biliState='failed';
+  // Show the familiar fox artwork only when the real cover cannot be obtained.
+  img.parentElement?.classList.remove('bili-cover-pending');
   img.parentElement?.classList.add('no-thumb');
   console.warn('[Yudidothèque] Bilibili 封面获取失败：',error?.message||error);
  }
 }
 function observeBilibiliCoverImages(root=document){
  const images=[...root.querySelectorAll('img[data-bili-cover]:not([data-bili-state])')];
- if(!images.length||!supabaseClient?.functions?.invoke)return;
+ if(!images.length)return;
+ if(!supabaseClient?.functions?.invoke){
+  images.forEach(img=>{
+   img.dataset.biliState='failed';
+   img.parentElement?.classList.remove('bili-cover-pending');
+   img.parentElement?.classList.add('no-thumb');
+  });
+  return;
+ }
+ // Start visible first-screen covers immediately. Only off-screen cards remain lazy-loaded.
+ const deferred=[];
+ images.forEach(img=>{
+  const rect=img.getBoundingClientRect();
+  const visible=rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<window.innerHeight&&rect.right>0&&rect.left<window.innerWidth;
+  if(visible){
+   loadBilibiliCoverImage(img);
+  }else{
+   deferred.push(img);
+  }
+ });
+ if(!deferred.length)return;
  if(!('IntersectionObserver' in window)){
-  images.forEach(img=>loadBilibiliCoverImage(img));return;
+  deferred.forEach(img=>loadBilibiliCoverImage(img));return;
  }
  if(!biliCoverObserver){
   biliCoverObserver=new IntersectionObserver(observations=>observations.forEach(item=>{
@@ -3038,7 +3109,7 @@ function observeBilibiliCoverImages(root=document){
    }
   }),{root:null,rootMargin:'180px 0px',threshold:0.01});
  }
- images.forEach(img=>biliCoverObserver.observe(img));
+ deferred.forEach(img=>biliCoverObserver.observe(img));
 }
 window.addEventListener('pagehide',()=>{
  for(const url of biliCoverObjectUrls.values())URL.revokeObjectURL(url);
