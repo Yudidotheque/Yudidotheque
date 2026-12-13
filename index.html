@@ -2316,6 +2316,92 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
   .entry-thumb-navs:not([hidden]){width:178px!important}
 }
 
+
+
+/* 2026-12-13 · Soft translucent navigation and primary action surfaces.
+   Keep existing dimensions and responsive layout; only soften the visual finish. */
+.topbar .nav button{
+  color:#64696e!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.50),rgba(255,255,255,.22))!important;
+  box-shadow:0 5px 18px rgba(78,85,92,.035),
+             inset 0 1px rgba(255,255,255,.88),
+             inset 0 -1px rgba(160,168,175,.035)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.10)!important;
+  backdrop-filter:blur(20px) saturate(1.10)!important;
+  font-weight:400!important;
+  text-shadow:none!important;
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease!important;
+}
+.topbar .nav button.active{
+  color:#51575d!important;
+  border-color:rgba(166,175,182,.22)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(224,229,232,.34))!important;
+  box-shadow:0 6px 20px rgba(78,85,92,.045),
+             inset 0 1px rgba(255,255,255,.94),
+             inset 0 -1px rgba(160,168,175,.045)!important;
+  font-weight:500!important;
+}
+.topbar .nav button:hover:not(.active){
+  color:#555c62!important;
+  border-color:rgba(175,183,189,.22)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(229,233,236,.30))!important;
+  box-shadow:0 6px 18px rgba(78,85,92,.045),inset 0 1px rgba(255,255,255,.94)!important;
+}
+.topbar .nav button.active:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(222,228,232,.42))!important;
+}
+
+/* Header add-record and toolbar add-record: airy glass, no hard metallic plate. */
+#navAddBtn,#addBtn{
+  color:#565e64!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(224,230,233,.30))!important;
+  box-shadow:0 5px 18px rgba(78,85,92,.04),
+             inset 0 1px rgba(255,255,255,.92),
+             inset 0 -1px rgba(160,168,175,.04)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.10)!important;
+  backdrop-filter:blur(20px) saturate(1.10)!important;
+  text-shadow:none!important;
+  font-weight:400!important;
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease!important;
+}
+#navAddBtn:hover:not(:disabled),#addBtn:hover:not(:disabled){
+  color:#4e565c!important;
+  border-color:rgba(166,175,182,.30)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(222,228,232,.40))!important;
+  box-shadow:0 7px 20px rgba(78,85,92,.055),inset 0 1px rgba(255,255,255,.96)!important;
+}
+
+/* Login/logout controls follow the same quiet, softly outlined glass treatment. */
+.topbar .admin-login-control,
+.topbar #adminLogoutBtn{
+  color:#656a6f!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.54),rgba(255,255,255,.22))!important;
+  box-shadow:0 4px 15px rgba(78,85,92,.03),inset 0 1px rgba(255,255,255,.90)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.08)!important;
+  backdrop-filter:blur(20px) saturate(1.08)!important;
+  text-shadow:none!important;
+}
+.topbar .admin-login-control:hover,
+.topbar #adminLogoutBtn:hover{
+  color:#555c62!important;
+  border-color:rgba(166,175,182,.25)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(229,233,236,.30))!important;
+}
+
+@media(max-width:700px){
+  .topbar .nav button{
+    border-radius:20px!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,255,255,.24))!important;
+  }
+  .topbar .nav button.active{
+    background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(224,229,232,.36))!important;
+  }
+}
+
 </style>
 </head>
 <body>
