@@ -1967,6 +1967,173 @@ body[data-theme="dark"] .entry-thumb.bili-cover-pending .entry-thumb-fallback::a
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
 }
 
+
+
+/* Control contrast refinement: clearer silver-glass surfaces and a stronger selected state.
+   Applied consistently to desktop and touch layouts; component geometry is unchanged. */
+:root{
+  --control-glass-top:rgba(244,246,247,.98);
+  --control-glass-bottom:rgba(207,212,216,.88);
+  --control-glass-border:rgba(125,132,139,.42);
+  --control-glass-text:#4b5258;
+  --control-glass-shadow:0 6px 16px rgba(55,61,66,.09),inset 0 1px rgba(255,255,255,.98),inset 0 -1px rgba(135,142,148,.12);
+  --control-glass-active-top:rgba(196,202,207,.99);
+  --control-glass-active-bottom:rgba(166,174,181,.96);
+}
+
+/* Search/filter fields and custom dropdown triggers should read as controls, not as background. */
+.toolbar .field,
+.toolbar .select,
+.toolbar .custom-select-trigger,
+.date-nav-controls .field,
+.date-nav-controls .select,
+.date-nav-controls .custom-select-trigger,
+.form-group .custom-select-trigger,
+.form-group input,
+.form-group select,
+.form-group textarea{
+  border-color:rgba(116,124,132,.34)!important;
+  background:linear-gradient(145deg,rgba(249,250,250,.96),rgba(222,225,228,.78))!important;
+  color:#434a50!important;
+  box-shadow:0 4px 12px rgba(57,63,68,.055),inset 0 1px rgba(255,255,255,.98),inset 0 -1px rgba(138,145,151,.08)!important;
+}
+.toolbar .field::placeholder,
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:#858c92!important}
+.toolbar .custom-select-trigger:hover,
+.toolbar .custom-select-trigger[aria-expanded="true"],
+.date-nav-controls .custom-select-trigger:hover,
+.date-nav-controls .custom-select-trigger[aria-expanded="true"],
+.toolbar .select:focus,
+.toolbar .field:focus{
+  border-color:rgba(89,98,106,.52)!important;
+  background:linear-gradient(145deg,rgba(242,244,245,.99),rgba(211,216,220,.9))!important;
+  box-shadow:0 6px 15px rgba(55,61,66,.09),inset 0 1px white!important;
+}
+
+/* Inactive chips remain light, but gain a visible silver edge and soft surface. */
+.scope-choice:not(.active),
+.scope-pick:not(.active),
+.type-category-btn:not(.active),
+.tool-btn:not(.tool-primary),
+.tag-preset-btn:not(.active),
+.date-nav-action,
+.date-nav-unknown,
+.date-picker-trigger,
+.dp-nav,
+.dp-select-trigger,
+.select-option{
+  color:#525960!important;
+  border-color:rgba(119,127,135,.34)!important;
+  background:linear-gradient(145deg,rgba(247,248,249,.96),rgba(222,225,228,.82))!important;
+  box-shadow:0 4px 12px rgba(55,61,66,.065),inset 0 1px rgba(255,255,255,.98)!important;
+}
+.scope-choice:not(.active):hover,
+.scope-pick:not(.active):hover,
+.type-category-btn:not(.active):hover,
+.tool-btn:not(.tool-primary):hover,
+.tag-preset-btn:not(.active):hover,
+.date-nav-action:hover,
+.date-nav-unknown:hover,
+.date-picker-trigger:hover,
+.dp-nav:hover,
+.dp-select-trigger:hover,
+.select-option:hover{
+  color:#343b41!important;
+  border-color:rgba(91,100,108,.48)!important;
+  background:linear-gradient(145deg,rgba(239,242,244,.99),rgba(208,214,218,.9))!important;
+}
+
+/* Selected scope/category/filter states are deliberately deeper, so selection is obvious at a glance. */
+.scope-choice.active,
+.scope-pick.active,
+.type-category-btn.active,
+.tag-preset-btn.active,
+.nav button.active,
+.dp-option[aria-selected="true"],
+.select-option[aria-selected="true"],
+.dp-day.is-selected,
+.floating-year-list a.is-active{
+  color:#30383e!important;
+  border:1px solid rgba(91,100,108,.48)!important;
+  background:linear-gradient(145deg,rgba(194,201,206,.99),rgba(164,173,180,.96))!important;
+  box-shadow:0 7px 17px rgba(53,60,66,.14),inset 0 1px rgba(255,255,255,.92),inset 0 -1px rgba(92,101,109,.16)!important;
+  font-weight:600;
+}
+.scope-segment{
+  border-color:rgba(116,124,132,.32)!important;
+  background:linear-gradient(145deg,rgba(220,224,227,.78),rgba(237,239,241,.72))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.92),0 3px 9px rgba(55,61,66,.045)!important;
+}
+.scope-pick:not(.active){background:linear-gradient(145deg,rgba(249,250,250,.98),rgba(227,230,232,.86))!important}
+.scope-pick.active{background:linear-gradient(145deg,rgba(194,201,206,.99),rgba(164,173,180,.96))!important}
+
+/* Primary actions stay silver rather than black, with enough contrast against the panel. */
+.btn.dark,.tool-btn.tool-primary{
+  color:#30383e!important;
+  border-color:rgba(91,100,108,.46)!important;
+  background:linear-gradient(145deg,rgba(194,201,206,.99),rgba(164,173,180,.96))!important;
+  box-shadow:0 8px 19px rgba(53,60,66,.15),inset 0 1px rgba(255,255,255,.92),inset 0 -1px rgba(92,101,109,.14)!important;
+  text-shadow:none!important;
+}
+.btn.dark:hover,.tool-btn.tool-primary:hover{
+  color:#252d33!important;
+  border-color:rgba(75,85,93,.56)!important;
+  background:linear-gradient(145deg,rgba(208,214,218,.99),rgba(178,185,191,.98))!important;
+}
+.clear-filters,.text-btn,.date-nav-disclosure-summary{
+  color:#555d63!important;
+  border-color:rgba(118,126,134,.30);
+}
+.clear-filters{
+  border:1px solid rgba(118,126,134,.34)!important;
+  border-radius:999px!important;
+  background:linear-gradient(145deg,rgba(246,247,248,.96),rgba(218,222,225,.82))!important;
+  box-shadow:0 4px 12px rgba(55,61,66,.06),inset 0 1px white!important;
+}
+.date-nav-disclosure-summary{
+  border-radius:999px;
+  transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.date-nav-disclosure-summary:hover,
+.date-nav-disclosure[open]>.date-nav-disclosure-summary{
+  background:linear-gradient(145deg,rgba(238,241,243,.88),rgba(211,216,220,.62));
+  border-color:rgba(105,114,122,.34);
+  box-shadow:0 4px 12px rgba(55,61,66,.06),inset 0 1px rgba(255,255,255,.96);
+}
+
+/* Desktop-only paired thumbnail arrows. Mobile/tablet keep horizontal swipe/scroll. */
+.entry-thumb-navs{display:none}
+.entry-thumb-navs[hidden]{display:none!important}
+.entry-thumb-nav{
+  display:grid;place-items:center;
+  width:30px;height:30px;min-width:30px;min-height:30px;padding:0;
+  border:1px solid rgba(255,255,255,.96)!important;border-radius:50%!important;
+  color:#4c555d!important;
+  background:linear-gradient(145deg,rgba(246,248,249,.92),rgba(186,193,199,.82))!important;
+  box-shadow:0 5px 14px rgba(42,49,55,.18),inset 0 1px rgba(255,255,255,.98),inset 0 -1px rgba(102,111,119,.13)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.15)!important;
+  backdrop-filter:blur(16px) saturate(1.15)!important;
+  cursor:pointer;pointer-events:auto;
+  transition:transform .16s,background .16s,box-shadow .16s;
+}
+.entry-thumb-nav svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.entry-thumb-nav:hover{transform:scale(1.06);background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(202,208,213,.94))!important;box-shadow:0 7px 17px rgba(42,49,55,.22),inset 0 1px white!important}
+.entry-thumb-nav:focus-visible{outline:2px solid rgba(80,91,100,.55)!important;outline-offset:2px}
+@media(min-width:1101px){
+  .entry-thumb-navs:not([hidden]){
+    position:absolute;left:0;right:20px;top:50%;z-index:8;
+    display:flex;align-items:center;justify-content:space-between;
+    transform:translateY(-50%);pointer-events:none;
+  }
+}
+@media(max-width:1100px){.entry-thumb-navs{display:none!important}}
+.entry-thumb[hidden]{display:none!important}
+
+@media(prefers-reduced-motion:reduce){
+  .entry-thumb-nav{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -2609,53 +2776,53 @@ function renderEntryThumbnails(e){
    <span class="entry-thumb-play" aria-hidden="true">▶</span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
   </a>`;
  }).join('');
- const more=`<span class="entry-thumb-more" data-thumb-more role="button" tabindex="0" aria-label="切换下一个视频缩略图" title="切换下一个视频" hidden>＋</span>`;
- return `<div class="entry-thumbnails" data-total-items="${items.length}" aria-label="视频缩略图">${thumbs}${more}</div>`;
-}
-function responsiveThumbnailLimit(){
- const width=window.innerWidth;
- if(width>=1101)return 1; // desktop shows one large preview; the glass control cycles through the rest
- if(width>=701)return 2;
- return 5; // mobile keeps a swipeable strip of up to five thumbnails
+ const navs=`<div class="entry-thumb-navs" data-thumb-navs hidden aria-label="视频缩略图导航">
+  <button type="button" class="entry-thumb-nav entry-thumb-nav-prev" data-thumb-prev aria-label="上一个视频" title="上一个视频">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="entry-thumb-nav entry-thumb-nav-next" data-thumb-next aria-label="下一个视频" title="下一个视频">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+  </button>
+ </div>`;
+ return `<div class="entry-thumbnails" data-total-items="${items.length}" aria-label="视频缩略图">${thumbs}${navs}</div>`;
 }
 function updateResponsiveThumbnails(root=document){
- const limit=responsiveThumbnailLimit();
+ const desktop=window.innerWidth>=1101;
  root.querySelectorAll('.entry-thumbnails[data-total-items]').forEach(container=>{
   const thumbs=[...container.querySelectorAll('.entry-thumb:not(.entry-thumb-placeholder)')];
-  thumbs.forEach((thumb,index)=>{thumb.hidden=index>=limit});
-  const total=Number(container.dataset.totalItems)||thumbs.length;
-  const hiddenCount=Math.max(0,total-Math.min(limit,thumbs.length));
-  const more=container.querySelector('[data-thumb-more]');
-  if(more){
-   more.hidden=hiddenCount===0;
-   more.textContent=hiddenCount?'＋':'';
-   more.title=hiddenCount?`切换视频（共 ${total} 个）`:'';
-   more.setAttribute('aria-label',hiddenCount?`切换视频，共 ${total} 个`:'切换下一个视频缩略图');
-   container.dataset.activeThumbIndex='0';
+  let active=Number(container.dataset.activeThumbIndex||0);
+  if(!Number.isFinite(active)||active<0||active>=thumbs.length)active=0;
+  if(!desktop)active=0; // tablet/mobile show the swipeable thumbnail strip from the beginning
+  container.dataset.activeThumbIndex=String(active);
+  thumbs.forEach((thumb,index)=>{thumb.hidden=desktop?index!==active:false});
+  const navs=container.querySelector('[data-thumb-navs]');
+  if(navs)navs.hidden=!(desktop&&thumbs.length>1);
+  const prev=container.querySelector('[data-thumb-prev]');
+  const next=container.querySelector('[data-thumb-next]');
+  if(prev&&next){
+   prev.title=thumbs.length>1?`上一个视频（${active+1}/${thumbs.length}）`:'上一个视频';
+   next.title=thumbs.length>1?`下一个视频（${active+1}/${thumbs.length}）`:'下一个视频';
   }
  });
 }
-// Desktop: show one large thumbnail at a time. The silver-glass control advances through the record's videos.
+// Desktop only: use separate previous/next controls. Touch layouts keep native horizontal swiping.
 document.addEventListener('click',event=>{
  if(window.innerWidth<1101)return;
- const button=event.target.closest('[data-thumb-more]');
+ const button=event.target.closest('[data-thumb-prev], [data-thumb-next]');
  if(!button)return;
  const container=button.closest('.entry-thumbnails');
  if(!container)return;
  const thumbs=[...container.querySelectorAll('.entry-thumb:not(.entry-thumb-placeholder)')];
  if(thumbs.length<2)return;
- const current=Number(container.dataset.activeThumbIndex)||0;
- const next=(current+1)%thumbs.length;
+ const current=Math.min(Math.max(Number(container.dataset.activeThumbIndex)||0,0),thumbs.length-1);
+ const direction=button.hasAttribute('data-thumb-prev')?-1:1;
+ const next=(current+direction+thumbs.length)%thumbs.length;
  container.dataset.activeThumbIndex=String(next);
  thumbs.forEach((thumb,index)=>{thumb.hidden=index!==next});
- button.title=`切换视频（${next+1}/${thumbs.length}）`;
- button.setAttribute('aria-label',`切换视频，当前第 ${next+1} 个，共 ${thumbs.length} 个`);
-});
-document.addEventListener('keydown',event=>{
- if(window.innerWidth<1101)return;
- const button=event.target.closest('[data-thumb-more]');
- if(!button||!(event.key==='Enter'||event.key===' '))return;
- event.preventDefault();button.click();
+ const prev=container.querySelector('[data-thumb-prev]');
+ const nextButton=container.querySelector('[data-thumb-next]');
+ if(prev)prev.title=`上一个视频（${next+1}/${thumbs.length}）`;
+ if(nextButton)nextButton.title=`下一个视频（${next+1}/${thumbs.length}）`;
 });
 window.addEventListener('resize',()=>requestAnimationFrame(()=>updateResponsiveThumbnails()),{passive:true});
 
