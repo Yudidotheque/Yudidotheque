@@ -2246,6 +2246,38 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
   button:not(.entry-thumb):not(.entry-thumb-nav){transition:none!important}
 }
 
+
+
+/* Final polish requested: remove the play overlay from every thumbnail and
+   give the edit/type controls the same light translucent finish as the arrows. */
+.entry-thumb-play{display:none!important}
+
+.entry-actions .icon-btn[data-edit]{
+  color:rgba(73,80,91,.78)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(232,235,246,.17) 58%,rgba(248,235,247,.13))!important;
+  box-shadow:0 3px 10px rgba(95,102,119,.055),inset 0 1px rgba(255,255,255,.58),inset 0 -1px rgba(195,193,215,.08)!important;
+  -webkit-backdrop-filter:blur(17px) saturate(1.12)!important;
+  backdrop-filter:blur(17px) saturate(1.12)!important;
+  text-shadow:none!important;
+}
+.entry-actions .icon-btn[data-edit]:hover{
+  color:rgba(62,70,80,.88)!important;
+  border-color:rgba(255,255,255,.72)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(232,235,246,.25) 58%,rgba(248,235,247,.20))!important;
+  box-shadow:0 4px 12px rgba(95,102,119,.075),inset 0 1px rgba(255,255,255,.68)!important;
+}
+
+.archive-type-glass,.archive-type-glass[data-type]{
+  color:rgba(73,80,91,.78)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(232,235,246,.17) 58%,rgba(248,235,247,.13))!important;
+  box-shadow:0 3px 10px rgba(95,102,119,.055),inset 0 1px rgba(255,255,255,.58),inset 0 -1px rgba(195,193,215,.08)!important;
+  -webkit-backdrop-filter:blur(17px) saturate(1.12)!important;
+  backdrop-filter:blur(17px) saturate(1.12)!important;
+  text-shadow:none!important;
+}
+
 </style>
 </head>
 <body>
@@ -2885,7 +2917,7 @@ function renderEntryThumbnails(e){
   return `<a class="entry-thumb${hasThumb?'':' no-thumb'}${item.biliKey?' bili-cover-pending':''}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
    <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small>${archiveThumbWatermarkMarkup()}<small class="thumb-archive-label">YUDIDOTHÈQUE</small></span>
    ${imageMarkup}
-   <span class="entry-thumb-play" aria-hidden="true">▶</span><span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
+   <span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
   </a>`;
  }).join('');
  const navs=`<div class="entry-thumb-navs" data-thumb-navs hidden aria-label="视频缩略图导航">
