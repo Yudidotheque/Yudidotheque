@@ -2134,6 +2134,118 @@ body[data-theme="dark"] .entry-thumb.bili-cover-pending .entry-thumb-fallback::a
   .entry-thumb-nav{transition:none}
 }
 
+/* Soft translucent silver glass controls — reduce the metallic/solid appearance while keeping clear states.
+   Applies on desktop and mobile; preserves all control geometry and interaction logic. */
+:root{
+  --control-glass-top:rgba(255,255,255,.66);
+  --control-glass-bottom:rgba(222,226,229,.28);
+  --control-glass-border:rgba(140,150,158,.23);
+  --control-glass-text:#596168;
+  --control-glass-shadow:0 4px 12px rgba(72,80,87,.04),inset 0 1px rgba(255,255,255,.82);
+  --control-glass-active-top:rgba(203,211,216,.62);
+  --control-glass-active-bottom:rgba(178,188,195,.40);
+}
+
+/* Standard controls: lighter, more transparent, with a fine frosted edge. */
+button:not(.entry-thumb):not(.entry-thumb-nav){
+  color:var(--control-glass-text)!important;
+  border-color:var(--control-glass-border)!important;
+  background:linear-gradient(145deg,var(--control-glass-top),var(--control-glass-bottom))!important;
+  box-shadow:var(--control-glass-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.12)!important;
+  backdrop-filter:blur(18px) saturate(1.12)!important;
+  text-shadow:none!important;
+}
+button:not(.entry-thumb):not(.entry-thumb-nav):hover:not(:disabled){
+  color:#454d54!important;
+  border-color:rgba(135,147,156,.32)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(215,221,225,.40))!important;
+  box-shadow:0 6px 15px rgba(72,80,87,.055),inset 0 1px rgba(255,255,255,.90)!important;
+}
+button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
+  box-shadow:inset 0 1px 4px rgba(92,101,109,.065),inset 0 1px rgba(255,255,255,.78)!important;
+}
+
+/* Inactive filter choices remain separate from the panel, but avoid hard metallic outlines. */
+.scope-choice:not(.active),.scope-pick:not(.active),
+.type-category-btn:not(.active),.tool-btn:not(.tool-primary),
+.tag-preset-btn:not(.active),.date-nav-action,.date-nav-unknown,
+.date-picker-trigger,.dp-nav,.dp-select-trigger,.select-option{
+  color:#626b72!important;
+  border-color:rgba(140,150,158,.22)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(218,224,228,.25))!important;
+  box-shadow:0 3px 10px rgba(72,80,87,.03),inset 0 1px rgba(255,255,255,.80)!important;
+}
+
+/* Selected items are a shade deeper so the state stays obvious without a solid metal fill. */
+.scope-choice.active,.scope-pick.active,
+.tag-preset-btn.active,.nav button.active,
+.type-category-btn.active,.dp-option[aria-selected="true"],
+.dp-day.is-selected,.select-option[aria-selected="true"],
+.floating-year-list a.is-active{
+  color:#424b52!important;
+  border:1px solid rgba(123,137,147,.34)!important;
+  background:linear-gradient(145deg,rgba(199,208,214,.66),rgba(173,184,191,.43))!important;
+  box-shadow:0 4px 12px rgba(72,80,87,.055),inset 0 1px rgba(255,255,255,.86)!important;
+  font-weight:600;
+}
+.scope-choice.active:hover,.scope-pick.active:hover,
+.tag-preset-btn.active:hover,.nav button.active:hover,
+.type-category-btn.active:hover,.dp-option[aria-selected="true"]:hover,
+.dp-day.is-selected:hover,.select-option[aria-selected="true"]:hover,
+.floating-year-list a.is-active:hover{
+  background:linear-gradient(145deg,rgba(211,219,224,.72),rgba(187,197,203,.50))!important;
+}
+
+/* Primary actions use a gentle silver veil, not the previous opaque metallic surface. */
+.btn.dark,.tool-btn.tool-primary,#navAddBtn,#addBtn{
+  color:#4d565d!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  background:linear-gradient(145deg,rgba(211,219,224,.62),rgba(185,195,202,.40))!important;
+  box-shadow:0 5px 14px rgba(72,80,87,.055),inset 0 1px rgba(255,255,255,.88)!important;
+  text-shadow:none!important;
+}
+.btn.dark:hover,.tool-btn.tool-primary:hover,#navAddBtn:hover,#addBtn:hover{
+  color:#414950!important;
+  border-color:rgba(130,143,152,.34)!important;
+  background:linear-gradient(145deg,rgba(224,231,235,.72),rgba(198,207,213,.50))!important;
+}
+
+/* Softer field surfaces keep the whole filter area within the same light glass system. */
+.toolbar .field,.toolbar .select,.toolbar .custom-select-trigger,
+.date-nav-controls .field,.date-nav-controls .select,
+.date-nav-controls .custom-select-trigger,.form-group .custom-select-trigger,
+.form-group input,.form-group select,.form-group textarea{
+  border-color:rgba(145,155,163,.20)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.70),rgba(226,230,233,.30))!important;
+  box-shadow:0 3px 10px rgba(72,80,87,.03),inset 0 1px rgba(255,255,255,.88)!important;
+}
+.toolbar .field:focus,.toolbar .select:focus,
+.toolbar .custom-select-trigger[aria-expanded="true"],
+.date-nav-controls .custom-select-trigger[aria-expanded="true"]{
+  border-color:rgba(125,139,149,.34)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(218,225,229,.44))!important;
+}
+
+/* Thumbnail arrows are deliberately translucent so the video artwork remains visible underneath. */
+.entry-thumb-nav{
+  color:rgba(62,70,77,.90)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(213,220,225,.26))!important;
+  box-shadow:0 3px 9px rgba(40,48,54,.085),inset 0 1px rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.08)!important;
+  backdrop-filter:blur(12px) saturate(1.08)!important;
+}
+.entry-thumb-nav:hover{
+  color:#3f484f!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.64),rgba(213,220,225,.38))!important;
+  box-shadow:0 5px 12px rgba(40,48,54,.11),inset 0 1px rgba(255,255,255,.82)!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  button:not(.entry-thumb):not(.entry-thumb-nav){transition:none!important}
+}
+
 </style>
 </head>
 <body>
