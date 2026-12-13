@@ -2402,6 +2402,114 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
   }
 }
 
+
+
+/* 2026-12-13 · Mobile archive hierarchy refinement.
+   On small screens, make the video preview the primary visual and move title/meta below it.
+   Keep the desktop card layout unchanged. */
+.meaning-title-fr-mobile{display:none}
+@media(max-width:700px){
+  .meaning-title-fr-desktop{display:none!important}
+  .meaning-title-fr-mobile{display:block!important;line-height:1.45}
+  .meaning-title-fr-mobile br{display:block}
+
+  .entry,.entry.entry-no-thumbs{
+    grid-template-columns:54px minmax(0,1fr) 30px!important;
+    grid-template-rows:auto auto!important;
+    align-items:start!important;
+    column-gap:8px!important;
+    row-gap:8px!important;
+    padding:12px 10px 12px!important;
+    min-height:0!important;
+  }
+  .entry-date{
+    grid-column:1!important;
+    grid-row:1 / span 2!important;
+    align-self:start!important;
+    padding:6px 7px 6px 1px!important;
+  }
+  .entry-date .day{font-size:26px!important}
+  .entry-date .month{font-size:7px!important;letter-spacing:.06em!important}
+
+  /* Large landscape thumbnail first; horizontal swipe remains available for multiple links. */
+  .entry-thumbnails{
+    grid-column:2!important;
+    grid-row:1!important;
+    display:flex!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:2px 1px 5px!important;
+    gap:8px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scrollbar-width:none!important;
+    scroll-snap-type:x proximity;
+  }
+  .entry-thumbnails::-webkit-scrollbar{display:none!important}
+  .entry-thumb,.entry-thumb:nth-child(n+2){
+    display:block!important;
+    flex:0 0 min(100%,220px)!important;
+    width:min(100%,220px)!important;
+    height:auto!important;
+    aspect-ratio:16 / 9!important;
+    border-radius:12px!important;
+    scroll-snap-align:start;
+  }
+  .entry-thumb>img{object-fit:cover!important}
+
+  /* Title, source links and type chips become the secondary information below the preview. */
+  .entry-main{
+    grid-column:2 / 4!important;
+    grid-row:2!important;
+    min-width:0!important;
+    padding:0 2px 0 0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:5px!important;
+  }
+  .entry-heading{gap:3px 7px!important;align-items:baseline!important}
+  .entry-title{
+    display:block!important;
+    overflow:visible!important;
+    white-space:normal!important;
+    text-overflow:clip!important;
+    font-size:15px!important;
+    line-height:1.32!important;
+    -webkit-line-clamp:unset!important;
+  }
+  .entry-program{font-size:8px!important}
+  .entry-secondary{display:flex!important;flex-wrap:wrap!important;gap:4px 6px!important;margin-top:1px!important}
+  .entry-song{font-size:9px!important}
+  .entry-links{display:flex!important;flex-wrap:wrap!important;gap:5px!important;min-width:0!important}
+  .entry-links .source-chip{min-height:24px!important;padding:4px 7px!important;font-size:8px!important}
+  .entry-meta{display:flex!important;flex-wrap:wrap!important;gap:4px 6px!important;margin-top:1px!important}
+  .entry-meta .archive-type-glass,.entry-meta .scope-indicator,.entry-meta .entry-format-note{font-size:7.5px!important}
+
+  /* Keep detail/edit controls in their own narrow column beside the preview. */
+  .entry-actions{
+    position:static!important;
+    grid-column:3!important;
+    grid-row:1!important;
+    align-self:start!important;
+    justify-content:flex-start!important;
+    flex-direction:column!important;
+    gap:4px!important;
+    margin:0!important;
+    padding:0!important;
+    opacity:1!important;
+  }
+  .entry-actions .icon-btn{min-width:26px!important;min-height:26px!important;padding:4px!important}
+}
+@media(max-width:380px){
+  .entry,.entry.entry-no-thumbs{grid-template-columns:47px minmax(0,1fr) 27px!important;column-gap:7px!important;padding:10px 8px 10px!important}
+  .entry-date .day{font-size:24px!important}
+  .entry-thumb,.entry-thumb:nth-child(n+2){flex-basis:min(100%,190px)!important;width:min(100%,190px)!important}
+  .entry-title{font-size:14px!important}
+}
 </style>
 </head>
 <body>
@@ -2455,7 +2563,7 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
       </div>
       <div class="meaning-divider"></div>
       <div class="meaning-block">
-       <h3 class="meaning-title meaning-title-fr">Les fragments de Yudi, les échos d’Uji.</h3>
+       <h3 class="meaning-title meaning-title-fr"><span class="meaning-title-fr-desktop">Les fragments de Yudi, les échos d’Uji.</span><span class="meaning-title-fr-mobile">Les fragments de Yudi<br>les échos d’Uji.</span></h3>
        <p>「Yudi 的碎片 Uji 的回响」</p>
       </div>
       <div class="meaning-poem">
