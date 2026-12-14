@@ -2510,6 +2510,56 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
   .entry-thumb,.entry-thumb:nth-child(n+2){flex-basis:min(100%,190px)!important;width:min(100%,190px)!important}
   .entry-title{font-size:14px!important}
 }
+
+
+/* Video version chooser: shown only when a video has both an original and subtitle link. */
+.video-version-backdrop{
+ display:none;position:fixed;inset:0;z-index:80;align-items:center!important;justify-content:center!important;
+ padding:20px!important;background:rgba(42,46,51,.18)!important;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.video-version-backdrop.open{display:flex!important}
+.video-version-modal{
+ width:min(430px,calc(100vw - 40px))!important;max-width:430px!important;height:auto!important;max-height:min(82vh,620px)!important;
+ margin:auto!important;padding:24px!important;border:1px solid rgba(255,255,255,.88)!important;border-right:1px solid rgba(255,255,255,.88)!important;
+ border-radius:23px!important;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(239,241,243,.78))!important;
+ box-shadow:0 24px 70px rgba(55,61,68,.18),inset 0 1px rgba(255,255,255,.96)!important;
+ backdrop-filter:blur(26px) saturate(1.14)!important;-webkit-backdrop-filter:blur(26px) saturate(1.14)!important;
+ animation:videoVersionAppear .18s ease-out;
+}
+@keyframes videoVersionAppear{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.video-version-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:17px}
+.video-version-head h2{margin:0;color:#545b62;font:500 19px/1.35 var(--body-font,Inter,sans-serif);letter-spacing:.015em}
+.video-version-head p{margin:5px 0 0;color:#91999f;font-size:10px;line-height:1.65}
+.video-version-close{flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(121,130,138,.17);border-radius:50%;background:rgba(255,255,255,.5);color:#79828a;font-size:19px;line-height:1;box-shadow:0 3px 10px rgba(72,79,86,.045),inset 0 1px rgba(255,255,255,.9)}
+.video-version-options{display:grid;gap:10px}
+.video-version-option{
+ display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;border:1px solid rgba(132,143,153,.18);border-radius:15px;
+ background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(232,236,239,.48));color:#5e6871;text-decoration:none;
+ box-shadow:0 5px 16px rgba(73,83,92,.055),inset 0 1px rgba(255,255,255,.92);
+ transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;
+}
+.video-version-option:hover{transform:translateY(-1px);border-color:rgba(112,126,139,.30);background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(224,230,235,.68));box-shadow:0 9px 20px rgba(73,83,92,.085),inset 0 1px white}
+.video-version-option:focus-visible,.video-version-close:focus-visible{outline:2px solid rgba(112,130,146,.48);outline-offset:3px}
+.video-version-option-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.video-version-option-copy strong{font-size:13px;font-weight:600;color:#59636c;letter-spacing:.015em}
+.video-version-option-copy small{font-size:10px;color:#929ba3}
+.video-version-platform{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#7c8790;white-space:nowrap}
+.video-version-platform svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.video-version-arrow{flex:0 0 auto;color:#8a949d;font-size:15px}
+@media(max-width:700px){
+ .video-version-backdrop{align-items:flex-end!important;justify-content:center!important;padding:0!important}
+ .video-version-modal{width:100%!important;max-width:none!important;max-height:min(78dvh,560px)!important;margin:0!important;padding:22px 18px calc(19px + env(safe-area-inset-bottom))!important;
+  border-radius:22px 22px 0 0!important;border-bottom:0!important;animation:videoVersionSheet .2s ease-out}
+ .video-version-head h2{font-size:18px}
+ .video-version-option{min-height:66px;padding:12px 13px;border-radius:14px}
+}
+@keyframes videoVersionSheet{from{opacity:.7;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.video-version-modal,.video-version-option{animation:none!important;transition:none!important}}
+
+
+.entry-thumb-version-badge{font-size:6px!important;letter-spacing:0!important;padding:2px 4px!important;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -2741,6 +2791,17 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
    <div class="modal-actions"><span class="hint">普通访客无需登录即可浏览档案。</span><div class="modal-actions-right"><button type="button" class="btn ghost" data-close="adminLoginBackdrop">取消</button><button type="submit" class="btn dark" id="adminLoginSubmit">登录</button></div></div>
   </form>
  </div>
+</div>
+
+
+<div class="modal-backdrop video-version-backdrop" id="videoVersionBackdrop" role="dialog" aria-modal="true" aria-labelledby="videoVersionTitle" aria-describedby="videoVersionDescription">
+ <section class="modal glass video-version-modal" tabindex="-1">
+  <div class="video-version-head">
+   <div><h2 id="videoVersionTitle">选择观看版本</h2><p id="videoVersionDescription">这条档案同时收录了原视频和中文字幕版本。</p></div>
+   <button type="button" class="video-version-close" data-close="videoVersionBackdrop" aria-label="关闭版本选择">×</button>
+  </div>
+  <div class="video-version-options" id="videoVersionOptions"></div>
+ </section>
 </div>
 
 <script src="./supabase-config.js"></script>
@@ -3135,7 +3196,7 @@ function renderEntryThumbnails(e){
   const info=platformInfo(url),youtubeId=extractYouTubeId(source||translation);
   const biliKey=info.kind==='bilibili'?extractBilibiliCacheKey(url):'';
   const thumbnail=youtubeId?`https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/mqdefault.jpg`:'';
-  return {url,info,thumbnail,biliKey,subtitle:!!translation,index};
+  return {url,source,translation,hasBothVersions:!!(source&&translation&&canonicalLinkKey(source)!==canonicalLinkKey(translation)),info,thumbnail,biliKey,subtitle:!!translation,index};
  }).filter(Boolean);
  if(!items.length)return `<div class="entry-thumbnails entry-thumbnails-empty" aria-label="暂无视频缩略图"><div class="entry-thumb entry-thumb-placeholder" aria-hidden="true">${archiveThumbWatermarkMarkup()}</div></div>`;
  const visible=items.slice(0,5);
@@ -3146,10 +3207,13 @@ function renderEntryThumbnails(e){
    :item.biliKey
     ?`<img data-bili-cover data-bili-key="${esc(item.biliKey)}" data-bili-url="${esc(item.url)}" alt="" loading="lazy" decoding="async">`
     :'';
-  return `<a class="entry-thumb${hasThumb?'':' no-thumb'}${item.biliKey?' bili-cover-pending':''}" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="点击打开${esc(item.info.name)}视频链接" aria-label="打开第 ${item.index+1} 个${esc(item.info.name)}视频链接">
+  const versionAttrs=item.hasBothVersions?`data-version-choice="true" data-original-url="${esc(item.source)}" data-translation-url="${esc(item.translation)}"`:'';
+  const thumbTitle=item.hasBothVersions?'此视频有原视频和中文字幕版，点击选择观看版本':`点击打开${esc(item.info.name)}视频链接`;
+  const thumbLabel=item.hasBothVersions?`打开第 ${item.index+1} 个视频并选择版本`:`打开第 ${item.index+1} 个${esc(item.info.name)}视频链接`;
+  return `<a class="entry-thumb${hasThumb?'':' no-thumb'}${item.biliKey?' bili-cover-pending':''}${item.hasBothVersions?' entry-thumb-has-versions':''}" href="${esc(item.url)}" ${versionAttrs} target="_blank" rel="noopener noreferrer" title="${thumbTitle}" aria-label="${thumbLabel}">
    <span class="entry-thumb-fallback"><span class="platform-icon">${item.info.icon}</span><small>${esc(item.info.name)}</small>${archiveThumbWatermarkMarkup()}<small class="thumb-archive-label">YUDIDOTHÈQUE</small></span>
    ${imageMarkup}
-   <span class="entry-thumb-label">${esc(item.info.name)}</span>${item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
+   <span class="entry-thumb-label">${esc(item.info.name)}</span>${item.hasBothVersions?'<span class="entry-thumb-subtitle entry-thumb-version-badge">双版本 · 含中字</span>':item.subtitle?'<span class="entry-thumb-subtitle">中字</span>':''}
   </a>`;
  }).join('');
  const navs=`<div class="entry-thumb-navs" data-thumb-navs hidden aria-label="视频缩略图导航">
@@ -3327,6 +3391,27 @@ async function showDetail(id,options={}){
 }
 
 function closeModal(id){const box=$(id);if(box)box.classList.remove('open');if(id==='detailBackdrop'&&location.hash.startsWith('#entry/'))history.replaceState({},'',location.pathname+location.search);const focusTarget=lastModalTrigger;lastModalTrigger=null;if(focusTarget&&focusTarget.isConnected)requestAnimationFrame(()=>focusTarget.focus({preventScroll:true}))}
+function openVideoVersionChooser(trigger,originalUrl,translationUrl){
+ const original=safeHttpUrl(originalUrl),translated=safeHttpUrl(translationUrl);
+ if(!original||!translated)return;
+ const originalInfo=platformInfo(original),translatedInfo=platformInfo(translated);
+ const options=[
+  {url:original,label:'原视频',note:'原始发布版本',info:originalInfo},
+  {url:translated,label:'中文字幕版',note:'含中文字幕的翻译版本',info:translatedInfo}
+ ];
+ $('videoVersionOptions').innerHTML=options.map(option=>`<a class="video-version-option" href="${esc(option.url)}" target="_blank" rel="noopener noreferrer">
+  <span class="video-version-option-copy"><strong>${option.label}</strong><small>${option.note}</small></span>
+  <span class="video-version-platform">${option.info.icon}<span>${esc(option.info.name)}</span></span>
+  <span class="video-version-arrow" aria-hidden="true">↗</span>
+ </a>`).join('');
+ lastModalTrigger=trigger;$('videoVersionBackdrop').classList.add('open');
+ requestAnimationFrame(()=>$('videoVersionOptions').querySelector('a')?.focus({preventScroll:true}));
+}
+document.addEventListener('click',event=>{
+ const thumb=event.target.closest?.('a.entry-thumb[data-version-choice="true"]');
+ if(thumb){event.preventDefault();openVideoVersionChooser(thumb,thumb.dataset.originalUrl,thumb.dataset.translationUrl);return}
+ if(event.target.closest?.('#videoVersionOptions .video-version-option'))closeModal('videoVersionBackdrop');
+});
 document.addEventListener('keydown',e=>{const open=document.querySelector('.modal-backdrop.open');if(!open)return;if(e.key==='Escape'){e.preventDefault();closeModal(open.id);return}if(e.key==='Tab'){const items=[...open.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&el.offsetParent!==null);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 
 function syncEntryRoute(){const match=location.hash.match(/^#entry\/(.+)$/);if(!match){if($('detailBackdrop').classList.contains('open'))$('detailBackdrop').classList.remove('open');return}let id='';try{id=decodeURIComponent(match[1])}catch{id=match[1]}if(id)showDetail(id,{syncUrl:false});}
