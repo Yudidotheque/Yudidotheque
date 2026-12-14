@@ -2560,6 +2560,74 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
 
 .entry-thumb-version-badge{font-size:6px!important;letter-spacing:0!important;padding:2px 4px!important;white-space:nowrap}
 
+
+
+/* 2026-12-14 · Raised pearl-glass action buttons.
+   Make the add, explore and back-to-top controls read like the floating glass
+   button reference: a visible pearl surface, bright rim and soft lift shadow.
+   Geometry and behavior are intentionally unchanged. */
+:root{
+  --raised-glass-top:rgba(255,255,255,.96);
+  --raised-glass-mid:rgba(248,249,249,.90);
+  --raised-glass-bottom:rgba(222,225,228,.76);
+  --raised-glass-ink:#50555a;
+  --raised-glass-shadow:
+    0 10px 26px rgba(55,60,65,.13),
+    0 2px 7px rgba(55,60,65,.065),
+    inset 0 1px 0 rgba(255,255,255,.99),
+    inset 0 -1px 0 rgba(142,148,154,.13);
+}
+#navAddBtn,#addBtn,#exploreBtn,.back-to-top{
+  color:var(--raised-glass-ink)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:999px!important;
+  background:linear-gradient(145deg,
+    var(--raised-glass-top) 0%,
+    var(--raised-glass-mid) 48%,
+    var(--raised-glass-bottom) 100%)!important;
+  box-shadow:var(--raised-glass-shadow)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.16)!important;
+  backdrop-filter:blur(20px) saturate(1.16)!important;
+  text-shadow:none!important;
+  outline:1px solid rgba(145,151,157,.10)!important;
+  outline-offset:-2px;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease!important;
+}
+#navAddBtn:hover:not(:disabled),
+#addBtn:hover:not(:disabled),
+#exploreBtn:hover:not(:disabled),
+.back-to-top:hover{
+  color:#41464b!important;
+  border-color:rgba(255,255,255,1)!important;
+  background:linear-gradient(145deg,
+    rgba(255,255,255,.99) 0%,
+    rgba(250,251,251,.95) 46%,
+    rgba(229,232,234,.84) 100%)!important;
+  box-shadow:
+    0 13px 30px rgba(55,60,65,.16),
+    0 3px 9px rgba(55,60,65,.08),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(142,148,154,.14)!important;
+  transform:translateY(-1px);
+}
+#navAddBtn:active:not(:disabled),
+#addBtn:active:not(:disabled),
+#exploreBtn:active:not(:disabled),
+.back-to-top:active{
+  transform:translateY(1px) scale(.99)!important;
+  box-shadow:
+    0 3px 9px rgba(55,60,65,.075),
+    inset 0 2px 4px rgba(105,112,118,.09),
+    inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+#navAddBtn:focus-visible,#addBtn:focus-visible,#exploreBtn:focus-visible,.back-to-top:focus-visible{
+  outline:2px solid rgba(103,111,119,.42)!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #navAddBtn,#addBtn,#exploreBtn,.back-to-top{transition:none!important}
+}
+
 </style>
 </head>
 <body>
