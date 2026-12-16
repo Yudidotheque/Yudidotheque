@@ -3569,8 +3569,10 @@ function card(e){
  const videoLinks=videos.flatMap((v,i)=>[v.source?linkChip(v.source):'',v.translationUrl?linkChip(v.translationUrl,'中字'+(videos.length>1?' '+(i+1):'')):'']).filter(Boolean).join('');
  const programMeta=e.program&&e.program!==title?`<span class="entry-program">节目 · ${highlight(e.program,q)}</span>`:'';
  const typeLabel=e.type||'未分类';
- const typeDetail=e.typeDetail?`<span class="archive-type-separator" aria-hidden="true">·</span><span>${highlight(e.typeDetail,q)}</span>`:'';
- const typeMeta=`<span class="archive-type-glass" data-type="${esc(typeLabel)}">${highlight(typeLabel,q)}${typeDetail}</span>`;
+ // Timeline cards show the secondary category as the visible label when available.
+ // Direct-shot records are the exception: keep the clearer primary label '直拍'.
+ const displayTypeLabel=typeLabel==='直拍'?'直拍':(e.typeDetail||typeLabel);
+ const typeMeta=`<span class="archive-type-glass" data-type="${esc(typeLabel)}" aria-label="${esc(typeLabel+(e.typeDetail&&typeLabel!=='直拍'?' · '+e.typeDetail:''))}">${highlight(displayTypeLabel,q)}</span>`;
  const scopeMeta=e.scope?`<span class="scope-indicator" data-scope="${esc(e.scope)}"><i aria-hidden="true"></i>${highlight(e.scope,q)}</span>`:'';
  const formatMeta=e.format?`<span class="entry-format-note">${highlight(e.format,q)}</span>`:'';
  const thumbnails=renderEntryThumbnails(e);
