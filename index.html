@@ -3243,15 +3243,49 @@ function dpSelectorMarkup(kind,value,options,label){
  const selected=options.find(o=>String(o.value)===String(value));
  return `<div class="dp-select-wrap" data-dp-wrap="${kind}"><button class="dp-select-trigger" type="button" data-dp-toggle="${kind}" aria-haspopup="listbox" aria-expanded="false" aria-label="选择${label}"><span>${esc(selected?.label||'请选择')}</span><i aria-hidden="true"></i></button><div class="dp-dropdown-menu" data-dp-menu="${kind}" role="listbox" aria-label="选择${label}" hidden>${options.map(o=>`<button type="button" class="dp-option" role="option" aria-selected="${String(o.value)===String(value)}" data-dp-value="${o.value}">${esc(o.label)}<span aria-hidden="true">${String(o.value)===String(value)?'✓':''}</span></button>`).join('')}</div></div>`;
 }
-function renderDatePicker(item){const {popup,input}=item;const year=item.year,month=item.month;const selected=input.value;const first=new Date(year,month-1,1),offset=(first.getDay()+6)%7;const daysInMonth=new Date(year,month,0).getDate();const prevDays=new Date(year,month-1,0).getDate();const today=dpToday();const startYear=1980,endYear=Math.max(2050,new Date().getFullYear()+8);const years=Array.from({length:endYear-startYear+1},(_,i)=>startYear+i);
- popup.innerHTML=`<div class="dp-head"><button class="dp-nav" type="button" data-dp-prev aria-label="上个月">‹</button>${dpSelectorMarkup('year',year,years.map(y=>({value:y,label:`${y} 年`})),'年份')}${dpSelectorMarkup('month',month,dpMonths.map((m,i)=>({value:i+1,label:m})),'月份')}<button class="dp-nav" type="button" data-dp-next aria-label="下个月">›</button></div><div class="dp-weekdays">${['一','二','三','四','五','六','日'].map(d=>`<span>${d}</span>`).join('')}</div><div class="dp-days">${Array.from({length:42},(_,i)=>{let day,ym=month,yy=year,out=false;if(i<offset){day=prevDays-offset+i+1;out=true;ym=month===1?12:month-1;yy=month===1?year-1:year}else if(i>=offset+daysInMonth){day=i-offset-daysInMonth+1;out=true;ym=month===12?1:month+1;yy=month===12?year+1:year}else day=i-offset+1;const iso=`${yy}-${String(ym).padStart(2,'0')}-${String(day).padStart(2,'0')}`;return `<button type="button" class="dp-day${out?' is-outside':''}${iso===today?' is-today':''}${iso===selected?' is-selected':''}" data-dp-date="${iso}" aria-label="${iso}" ${out?'data-outside="1"':''}>${day}</button>`}).join('')}</div><div class="dp-foot"><button type="button" data-dp-clear>清除日期</button><button type="button" data-dp-today>今天</button></div>`;
- popup.querySelector('[data-dp-prev]').onclick=()=>{item.month--;if(item.month<1){item.month=12;item.year--}renderDatePicker(item)};popup.querySelector('[data-dp-next]').onclick=()=>{item.month++;if(item.month>12){item.month=1;item.year++}renderDatePicker(item)};
+function getArchivedDateYears(){
+ const source=Array.isArray(entries)?entries:[];
+ return [...new Set(source.filter(e=>validDate(e.date)).map(e=>Number(String(e.date).slice(0,4))))]
+  .filter(y=>Number.isInteger(y)&&y>=1000&&y<=9999)
+  .sort((a,b)=>b-a);
+}
+function renderDatePicker(item){
+ const {popup,input}=item;
+ const years=getArchivedDateYears();
+ // The year selector only lists years that actually contain dated archive entries.
+ // If the input is empty or points to an uncollected year, start at the latest archived year.
+ if(years.length&&!years.includes(Number(item.year)))item.year=years[0];
+ const year=item.year,month=item.month,selected=input.value;
+ const first=new Date(year,month-1,1),offset=(first.getDay()+6)%7;
+ const daysInMonth=new Date(year,month,0).getDate();
+ const prevDays=new Date(year,month-1,0).getDate();
+ const today=dpToday();
+ const yearOptions=years.map(y=>({value:y,label:`${y} 年`}));
+ const monthOptions=dpMonths.map((m,i)=>({value:i+1,label:m}));
+ popup.innerHTML=`<div class="dp-head"><button class="dp-nav" type="button" data-dp-prev aria-label="上个月">‹</button>${dpSelectorMarkup('year',year,yearOptions,'年份')}${dpSelectorMarkup('month',month,monthOptions,'月份')}<button class="dp-nav" type="button" data-dp-next aria-label="下个月">›</button></div><div class="dp-weekdays">${['一','二','三','四','五','六','日'].map(d=>`<span>${d}</span>`).join('')}</div><div class="dp-days">${Array.from({length:42},(_,i)=>{let day,ym=month,yy=year,out=false;if(i<offset){day=prevDays-offset+i+1;out=true;ym=month===1?12:month-1;yy=month===1?year-1:year}else if(i>=offset+daysInMonth){day=i-offset-daysInMonth+1;out=true;ym=month===12?1:month+1;yy=month===12?year+1:year}else day=i-offset+1;const iso=`${yy}-${String(ym).padStart(2,'0')}-${String(day).padStart(2,'0')}`;return `<button type="button" class="dp-day${out?' is-outside':''}${iso===today?' is-today':''}${iso===selected?' is-selected':''}" data-dp-date="${iso}" aria-label="${iso}" ${out?'data-outside="1"':''}>${day}</button>`}).join('')}</div><div class="dp-foot"><button type="button" data-dp-clear>清除日期</button><button type="button" data-dp-today>今天</button></div>`;
+ const shiftMonth=(direction)=>{
+  const nextMonth=item.month+direction;
+  let targetYear=item.year,targetMonth=nextMonth;
+  if(nextMonth<1){targetMonth=12;targetYear--}
+  else if(nextMonth>12){targetMonth=1;targetYear++}
+  if(years.length&&!years.includes(targetYear)){
+   // At a year boundary, move to the nearest collected year in that direction.
+   const candidate=direction<0?years.filter(y=>y<item.year).sort((a,b)=>b-a)[0]:years.filter(y=>y>item.year).sort((a,b)=>a-b)[0];
+   if(!candidate)return;
+   targetYear=candidate;
+  }
+  item.year=targetYear;item.month=targetMonth;renderDatePicker(item);
+ };
+ popup.querySelector('[data-dp-prev]').onclick=()=>shiftMonth(-1);
+ popup.querySelector('[data-dp-next]').onclick=()=>shiftMonth(1);
  popup.querySelectorAll('[data-dp-toggle]').forEach(button=>button.addEventListener('click',()=>{const kind=button.dataset.dpToggle,menu=popup.querySelector(`[data-dp-menu="${kind}"]`),willOpen=menu.hidden;popup.querySelectorAll('.dp-dropdown-menu').forEach(m=>m.hidden=true);popup.querySelectorAll('[data-dp-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));if(willOpen){menu.hidden=false;button.setAttribute('aria-expanded','true');const selectedOption=menu.querySelector('[aria-selected="true"]');if(selectedOption)menu.scrollTop=Math.max(0,selectedOption.offsetTop-(menu.clientHeight-selectedOption.offsetHeight)/2)}}));
- popup.querySelectorAll('.dp-option').forEach(option=>option.addEventListener('click',()=>{const kind=option.closest('.dp-dropdown-menu').dataset.dpMenu;if(kind==='year')item.year=Number(option.dataset.dpValue);else item.month=Number(option.dataset.dpValue);renderDatePicker(item)}));
- popup.querySelectorAll('[data-dp-date]').forEach(b=>b.onclick=()=>chooseDate(item,b.dataset.dpDate));popup.querySelector('[data-dp-clear]').onclick=()=>chooseDate(item,'');popup.querySelector('[data-dp-today]').onclick=()=>chooseDate(item,today);
+ popup.querySelectorAll('.dp-option').forEach(option=>option.addEventListener('click',()=>{const kind=option.closest('.dp-dropdown-menu').dataset.dpMenu;if(kind==='year'){const chosen=Number(option.dataset.dpValue);if(years.includes(chosen))item.year=chosen;}else item.month=Number(option.dataset.dpValue);renderDatePicker(item)}));
+ popup.querySelectorAll('[data-dp-date]').forEach(b=>b.onclick=()=>chooseDate(item,b.dataset.dpDate));
+ popup.querySelector('[data-dp-clear]').onclick=()=>chooseDate(item,'');
+ popup.querySelector('[data-dp-today]').onclick=()=>chooseDate(item,today);
 }
 function chooseDate(item,value){const {input}=item;input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));closeDatePicker();input.focus({preventScroll:true})}
-function openDatePicker(input,trigger){closeDatePicker();if(input.disabled)return;const popup=document.createElement('div');popup.className='date-picker-popup';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','选择日期');document.body.appendChild(popup);const p=dpParts(input.value);const item={input,trigger,popup,year:p.y,month:p.m};activeDatePicker=item;renderDatePicker(item);const r=trigger.getBoundingClientRect();const width=Math.min(292,window.innerWidth-20);let left=Math.min(Math.max(10,r.left),window.innerWidth-width-10);let top=r.bottom+8;if(top+365>window.innerHeight&&r.top>365)top=r.top-365;popup.style.left=`${left}px`;popup.style.top=`${Math.max(10,Math.min(top,window.innerHeight-390))}px`;}
+function openDatePicker(input,trigger){closeDatePicker();if(input.disabled)return;const popup=document.createElement('div');popup.className='date-picker-popup';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','选择日期');document.body.appendChild(popup);const p=dpParts(input.value);const years=getArchivedDateYears();const initialYear=years.length&&!years.includes(p.y)?years[0]:p.y;const item={input,trigger,popup,year:initialYear,month:p.m};activeDatePicker=item;renderDatePicker(item);const r=trigger.getBoundingClientRect();const width=Math.min(292,window.innerWidth-20);let left=Math.min(Math.max(10,r.left),window.innerWidth-width-10);let top=r.bottom+8;if(top+365>window.innerHeight&&r.top>365)top=r.top-365;popup.style.left=`${left}px`;popup.style.top=`${Math.max(10,Math.min(top,window.innerHeight-390))}px`;}
 function initElegantDatePickers(){document.querySelectorAll('input[type="date"]').forEach(input=>{const host=document.createElement('div');host.className='date-picker';input.parentNode.insertBefore(host,input);host.appendChild(input);input.type='text';input.readOnly=true;input.placeholder=input.dataset.placeholder||'选择日期';input.classList.add('date-picker-input');input.setAttribute('inputmode','none');const trigger=document.createElement('button');trigger.type='button';trigger.className='date-picker-trigger';trigger.innerHTML='▦';trigger.setAttribute('aria-label','打开日期选择器');trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(activeDatePicker?.input===input)closeDatePicker();else openDatePicker(input,trigger)});host.appendChild(trigger);input.addEventListener('click',()=>openDatePicker(input,trigger));input.addEventListener('change',()=>{trigger.title=input.value||input.placeholder||'选择日期'});});}
 document.addEventListener('pointerdown',e=>{if(activeDatePicker&&!activeDatePicker.popup.contains(e.target)&&!activeDatePicker.trigger.contains(e.target))closeDatePicker()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeDatePicker)closeDatePicker()});window.addEventListener('resize',closeDatePicker);
 window.addEventListener('scroll',event=>{
