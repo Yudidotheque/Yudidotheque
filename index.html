@@ -2548,9 +2548,9 @@ button:not(.entry-thumb):not(.entry-thumb-nav):active:not(:disabled){
 .video-version-platform svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .video-version-arrow{flex:0 0 auto;color:#8a949d;font-size:15px}
 @media(max-width:700px){
- .video-version-backdrop{align-items:flex-end!important;justify-content:center!important;padding:0!important}
- .video-version-modal{width:100%!important;max-width:none!important;max-height:min(78dvh,560px)!important;margin:0!important;padding:22px 18px calc(19px + env(safe-area-inset-bottom))!important;
-  border-radius:22px 22px 0 0!important;border-bottom:0!important;animation:videoVersionSheet .2s ease-out}
+ .video-version-backdrop{align-items:center!important;justify-content:center!important;padding:18px!important}
+ .video-version-modal{width:min(430px,calc(100vw - 36px))!important;max-width:430px!important;max-height:min(78dvh,560px)!important;margin:auto!important;padding:22px 18px!important;
+  border-radius:23px!important;border-bottom:1px solid rgba(255,255,255,.88)!important;animation:videoVersionAppear .18s ease-out}
  .video-version-head h2{font-size:18px}
  .video-version-option{min-height:66px;padding:12px 13px;border-radius:14px}
 }
@@ -2856,6 +2856,33 @@ body[data-theme="dark"] .scope-pick.active{
   box-shadow:none;
   color:transparent;
 }
+
+
+/* 2026-12-20 · Mobile usability, feedback entry and compact date locator. */
+.admin-login-home{display:contents}
+.date-nav-main{grid-template-columns:minmax(0,1fr)}
+.date-quick-jump-controls{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
+.date-quick-jump-controls>.custom-select-host{flex:1 1 0;min-width:0;width:auto}
+.date-quick-jump-controls .date-nav-action{flex:0 0 auto}
+.footer-feedback-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 12px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,228,230,.76));color:#666d73;font:inherit;font-size:9px;letter-spacing:.04em;box-shadow:0 5px 14px rgba(65,70,75,.075),inset 0 1px rgba(255,255,255,.98);white-space:nowrap;transition:transform .18s,box-shadow .18s,background .18s}
+.footer-feedback-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(65,70,75,.11),inset 0 1px white}
+.mobile-admin-login-slot{display:none}
+.feedback-modal{width:min(560px,100%);max-height:min(86vh,720px)}
+.feedback-modal textarea{width:100%;min-height:150px;resize:vertical;border:1px solid rgba(145,145,145,.24);background:rgba(255,255,255,.72);padding:12px 13px;border-radius:12px;font-size:12px;line-height:1.65;color:#55585c;outline:none;box-shadow:inset 0 1px 2px rgba(75,75,75,.035)}
+.feedback-modal textarea:focus{border-color:#a5a5a5;box-shadow:0 0 0 3px rgba(95,95,95,.11),inset 0 1px white}
+.feedback-privacy-note{margin:14px 0 0;color:#92979c;font-size:9px;line-height:1.7}
+@media(max-width:700px){
+ .footer{flex-wrap:wrap;align-items:center;gap:9px 12px;padding:15px 3px 0}
+ .footer-feedback-btn{margin-left:auto}
+ .mobile-admin-login-slot{display:flex;justify-content:center;width:100%;padding:12px 0 calc(14px + env(safe-area-inset-bottom));}
+ .mobile-admin-login-slot .admin-login-control{width:min(100%,300px);min-height:44px;justify-content:center;border-radius:999px}
+ .date-nav-main{grid-template-columns:1fr}
+ .date-quick-jump-controls{flex-wrap:wrap}
+ .date-quick-jump-controls>.custom-select-host{flex:1 1 calc(50% - 6px);min-width:calc(50% - 6px)}
+ .date-quick-jump-controls .date-nav-action{flex:1 1 100%;width:100%;min-height:40px}
+ .feedback-modal{width:100%;max-width:100%;max-height:min(88dvh,760px);padding:21px 17px 24px;border-radius:22px 22px 0 0}
+ .feedback-modal textarea{min-height:130px}
+}
 </style>
 </head>
 <body>
@@ -2871,7 +2898,7 @@ body[data-theme="dark"] .scope-pick.active{
   </nav>
   <div class="top-actions">
    <div class="cloud-controls"><span class="cloud-status-pill" id="cloudStatusPill">云端连接检查中</span><button class="btn ghost cloud-action" id="adminMigrateBtn" type="button" hidden>迁移本机记录</button><button class="btn ghost cloud-action" id="adminLogoutBtn" type="button" hidden>退出登录</button></div>
-   <button class="btn ghost cloud-action admin-login-control" id="adminLoginBtn" type="button">管理员登录</button>
+   <div class="admin-login-home" id="adminLoginHome"><button class="btn ghost cloud-action admin-login-control" id="adminLoginBtn" type="button">管理员登录</button></div>
    <button class="btn dark" id="navAddBtn" hidden>＋ 新增记录</button>
   </div>
  </header>
@@ -2956,23 +2983,26 @@ body[data-theme="dark"] .scope-pick.active{
     <summary class="date-nav-disclosure-summary">
      <span class="date-nav-disclosure-kicker">DATE NAVIGATION</span>
      <strong>高级日期筛选</strong>
-     <span class="date-nav-disclosure-note">年份范围、月份定位、精确日期与未知日期</span>
+     <span class="date-nav-disclosure-note">年份范围、年月日定位与未知日期</span>
      <span class="date-nav-disclosure-arrow" aria-hidden="true">＋</span>
     </summary>
     <section class="date-navigator glass" aria-label="日期定位">
      <div class="date-navigator-heading"><div><span class="date-nav-eyebrow">DATE NAVIGATION</span><h3>日期定位</h3><p>常用年份导航已固定在时间线侧边；更多日期选项可在此展开。</p></div><span class="date-nav-mark" aria-hidden="true">◷</span></div>
      <div class="date-nav-main">
-      <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpYear">快速定位月份</label><div class="date-nav-controls"><select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select><select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select><button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位月份 ↗</button></div></div>
-      <div class="date-nav-group"><label class="date-nav-group-title" for="dateJumpExact">精确日期</label><div class="date-nav-controls"><input class="field date-nav-date" id="dateJumpExact" type="date" aria-label="选择具体日期"><button class="btn date-nav-action" id="jumpExactDateBtn" type="button">查找日期 ↗</button></div></div>
+      <div class="date-nav-group date-quick-jump-group">
+       <label class="date-nav-group-title" for="dateJumpYear">快速定位日期</label>
+       <div class="date-nav-controls date-quick-jump-controls">
+        <select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select>
+        <select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
+        <select class="select date-jump-day" id="dateJumpDay" aria-label="选择日期（可选）"><option value="">选择日期（可选）</option></select>
+        <button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位日期 ↗</button>
+       </div>
+      </div>
      </div>
      <div class="date-nav-secondary">
       <div class="date-nav-group year-range-controls"><span class="date-nav-group-title">年份范围</span><div class="date-nav-controls"><select id="yearFromFilter" class="select" aria-label="起始年份"><option value="">起始年份</option></select><span class="date-range-separator">至</span><select id="yearToFilter" class="select" aria-label="结束年份"><option value="">结束年份</option></select></div></div>
       <div class="date-nav-quick"><button class="btn ghost date-nav-unknown" id="unknownDateJumpBtn" type="button">未知日期 <span>↗</span></button><button class="text-btn" id="clearDateNavBtn" type="button">清除日期筛选</button></div>
      </div>
-     <details class="date-range-details">
-      <summary>日期范围（可选）<span>＋</span></summary>
-      <div class="date-range-controls"><label class="date-range-field"><span>从</span><input class="field" id="dateRangeFrom" type="date" aria-label="开始日期"></label><label class="date-range-field"><span>至</span><input class="field" id="dateRangeTo" type="date" aria-label="结束日期"></label><button class="btn date-nav-action" id="applyDateRangeBtn" type="button">应用范围</button></div>
-     </details>
      <div class="date-nav-status" id="dateNavStatus" role="status" aria-live="polite"></div>
     </section>
    </details>
@@ -2984,7 +3014,8 @@ body[data-theme="dark"] .scope-pick.active{
    <div class="storage-note"><span class="storage-note-icon">ⓘ</span><span id="localStorageNotice">档案仅保存在当前浏览器，不会自动同步到其他设备。建议定期导出 CSV 或备份 JSON。</span><button type="button" class="text-btn" id="storageBackupBtn">立即备份</button></div>
   </section>
  </main>
-<footer class="footer"><span>YUDIDOTHÈQUE · ALL FOR UJI</span><span id="storageStatus">THE UJI ARCHIVE&nbsp; · &nbsp;0102</span></footer>
+<footer class="footer"><span>YUDIDOTHÈQUE · ALL FOR UJI</span><span id="storageStatus">THE UJI ARCHIVE&nbsp; · &nbsp;0102</span><button class="footer-feedback-btn" id="feedbackOpenBtn" type="button">反馈与建议 ↗</button></footer>
+ <div class="mobile-admin-login-slot" id="mobileAdminLoginSlot" aria-label="管理员入口"></div>
 </div>
 <button class="back-to-top" id="backToTopBtn" type="button" aria-label="回到顶部" title="回到顶部">↑<span>回到顶部</span></button>
 
@@ -3097,6 +3128,20 @@ body[data-theme="dark"] .scope-pick.active{
    <button type="button" class="video-version-close" data-close="videoVersionBackdrop" aria-label="关闭版本选择">×</button>
   </div>
   <div class="video-version-options" id="videoVersionOptions"></div>
+ </section>
+</div>
+
+<div class="modal-backdrop" id="feedbackBackdrop" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" aria-describedby="feedbackDescription">
+ <section class="modal glass feedback-modal" tabindex="-1">
+  <div class="modal-head"><div><h2 id="feedbackTitle">反馈与建议</h2><p id="feedbackDescription">帮助 Yudidothèque 持续完善档案内容与浏览体验。</p></div><button class="close" type="button" data-close="feedbackBackdrop" aria-label="关闭">×</button></div>
+  <form id="feedbackForm">
+   <div class="form-grid">
+    <div class="form-group full"><label for="feedbackCategory">反馈类型</label><select id="feedbackCategory" class="select"><option>功能建议</option><option>内容纠错</option><option>视频链接失效</option><option>其他反馈</option></select></div>
+    <div class="form-group full"><label for="feedbackMessage">反馈内容</label><textarea id="feedbackMessage" required maxlength="5000" placeholder="请描述你发现的问题或想提出的建议……"></textarea></div>
+   </div>
+   <p class="feedback-privacy-note">点击提交后会跳转至 GitHub Issues，并自动填入反馈内容。GitHub 需要登录后才能提交；反馈内容会公开显示，请勿填写密码或其他私人信息。</p>
+   <div class="modal-actions"><span class="hint">感谢你帮助完善这份档案。</span><div class="modal-actions-right"><button type="button" class="btn ghost" data-close="feedbackBackdrop">取消</button><button type="submit" class="btn dark" id="feedbackSubmitBtn">前往 GitHub 提交 ↗</button></div></div>
+  </form>
  </section>
 </div>
 
@@ -3335,7 +3380,7 @@ function filtered(){
  filteredEntries.sort((a,b)=>{const cmp=(a.date||'').localeCompare(b.date||'');return sort==='asc'?cmp:-cmp});return filteredEntries;
 }
 
-let urlFiltersInitialized=false;function restoreUrlFilters(){const u=new URL(location.href),p=u.searchParams;if(p.has('q'))$('search').value=p.get('q')||'';if(p.has('type'))$('typeFilter').value=p.get('type')||'';if(p.has('tag'))$('tagFilter').value=p.get('tag')||'';if(p.has('scope')){activeScope=p.get('scope');document.querySelectorAll('[data-scope-filter]').forEach(b=>b.classList.toggle('active',b.dataset.scopeFilter===activeScope))}if(p.has('year')){const y=p.get('year');if([...$('yearFromFilter').options].some(o=>o.value===y))$('yearFromFilter').value=y;if([...$('yearToFilter').options].some(o=>o.value===y))$('yearToFilter').value=y}if(p.has('from')&&validDate(p.get('from'))){$('dateRangeFrom').value=p.get('from');activeDateFrom=p.get('from')}if(p.has('to')&&validDate(p.get('to'))){$('dateRangeTo').value=p.get('to');activeDateTo=p.get('to')}}
+let urlFiltersInitialized=false;function restoreUrlFilters(){const u=new URL(location.href),p=u.searchParams;if(p.has('q'))$('search').value=p.get('q')||'';if(p.has('type'))$('typeFilter').value=p.get('type')||'';if(p.has('tag'))$('tagFilter').value=p.get('tag')||'';if(p.has('scope')){activeScope=p.get('scope');document.querySelectorAll('[data-scope-filter]').forEach(b=>b.classList.toggle('active',b.dataset.scopeFilter===activeScope))}if(p.has('year')){const y=p.get('year');if([...$('yearFromFilter').options].some(o=>o.value===y))$('yearFromFilter').value=y;if([...$('yearToFilter').options].some(o=>o.value===y))$('yearToFilter').value=y}if(p.has('from')&&validDate(p.get('from')))activeDateFrom=p.get('from');if(p.has('to')&&validDate(p.get('to')))activeDateTo=p.get('to')}
 function syncFilterUrl(){const u=new URL(location.href),p=u.searchParams;const fields=[['q',$('search').value.trim()],['type',$('typeFilter').value],['tag',$('tagFilter').value],['scope',activeScope],['year',$('yearFromFilter').value||$('yearToFilter').value],['from',activeDateFrom],['to',activeDateTo]];fields.forEach(([k,v])=>{if(v)p.set(k,v);else p.delete(k)});history.replaceState(history.state,'',u.pathname+(p.toString()?'?'+p.toString():'')+u.hash)}
 
 function updateStats(){
@@ -3360,18 +3405,23 @@ function updateFloatingYearActive(){}
 async function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;await populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'})})}
 
 function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
-function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0]}
-function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
+function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0];refreshCustomSelect('dateJumpYear');updateDateJumpDays()}
+function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
 function flashDateTarget(element){if(!element)return;element.classList.remove('date-nav-highlight');void element.offsetWidth;element.classList.add('date-nav-highlight');setTimeout(()=>element.classList.remove('date-nav-highlight'),1500)}
 function scrollToDateTarget(element,message){if(!element){dateNavStatus(message||'没有找到对应的时间线位置。','warning');return}const yearGroup=element.closest('.year-group');if(yearGroup){yearGroup.open=true;populateYearGroup(yearGroup);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id))}requestAnimationFrame(()=>requestAnimationFrame(()=>{element.scrollIntoView({behavior:'smooth',block:'start'});flashDateTarget(element);dateNavStatus(message||'已定位到对应时间段。','success')}))}
 async function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const group=$(`year-${year}`);if(group){group.open=true;await populateYearGroup(group)}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
 async function jumpToExactDate(date){if(!validDate(date)){dateNavStatus('请先选择一个有效日期。','warning');return}resetFiltersForDateNavigation();render();const [year,month]=date.split('-');const yearGroup=$(`year-${year}`);if(yearGroup){yearGroup.open=true;await populateYearGroup(yearGroup)}const matches=[...document.querySelectorAll('#timeline .entry[data-entry-date]')].filter(card=>card.dataset.entryDate===date);if(matches.length){requestAnimationFrame(()=>requestAnimationFrame(()=>{matches[0].scrollIntoView({behavior:'smooth',block:'center'});matches.forEach(flashDateTarget);dateNavStatus(`${date}：找到 ${matches.length} 条档案记录。`,'success')}));return}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(target)scrollToDateTarget(target,`${date} 当天没有记录，已定位到该月份。`);else dateNavStatus(`${date} 所在月份暂无档案记录。`,'warning')}
 async function jumpToUnknownDates(){resetFiltersForDateNavigation();render();const target=$('year-未知日期');if(target){target.open=true;await populateYearGroup(target)}if(target)scrollToDateTarget(target,`已定位到未知日期，共 ${entries.filter(e=>!validDate(e.date)).length} 条记录。`);else dateNavStatus('目前没有未知日期的档案记录。','warning')}
-$('jumpMonthBtn').addEventListener('click',()=>jumpToMonth($('dateJumpYear').value,$('dateJumpMonth').value));
-$('jumpExactDateBtn').addEventListener('click',()=>jumpToExactDate($('dateJumpExact').value));
-$('dateJumpExact').addEventListener('change',()=>{if($('dateJumpExact').value){$('dateJumpYear').value=$('dateJumpExact').value.slice(0,4);$('dateJumpMonth').value=$('dateJumpExact').value.slice(5,7)}});
-$('applyDateRangeBtn').addEventListener('click',()=>{const from=$('dateRangeFrom').value,to=$('dateRangeTo').value;if(!from&&!to){dateNavStatus('请选择开始日期或结束日期。','warning');return}if(from&&to&&from>to){dateNavStatus('开始日期不能晚于结束日期。','warning');return}activeDateFrom=from;activeDateTo=to;syncFilterUrl();render();const count=filtered().length;dateNavStatus(`已筛选 ${from||'不限'} 至 ${to||'不限'}，共 ${count} 条记录。`,'success');$('timeline').scrollIntoView({behavior:'smooth',block:'start'})});
-$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('dateRangeFrom').value='';$('dateRangeTo').value='';$('yearFromFilter').value='';$('yearToFilter').value='';syncFilterUrl();render();dateNavStatus('已清除日期筛选。','success')});
+function updateDateJumpDays(){
+ const year=Number($('dateJumpYear')?.value||0),month=Number($('dateJumpMonth')?.value||0),select=$('dateJumpDay');if(!select)return;
+ const previous=select.value;let options='<option value="">选择日期（可选）</option>';
+ if(year&&month){const count=new Date(year,month,0).getDate();for(let day=1;day<=count;day++){const value=String(day).padStart(2,'0');options+=`<option value="${value}">${day} 日</option>`}}
+ select.innerHTML=options;if([...select.options].some(option=>option.value===previous))select.value=previous;refreshCustomSelect('dateJumpDay');
+}
+$('dateJumpYear').addEventListener('change',()=>{if($('dateJumpDay'))$('dateJumpDay').value='';updateDateJumpDays()});
+$('dateJumpMonth').addEventListener('change',()=>{if($('dateJumpDay'))$('dateJumpDay').value='';updateDateJumpDays()});
+$('jumpMonthBtn').addEventListener('click',()=>{const year=$('dateJumpYear').value,month=$('dateJumpMonth').value,day=$('dateJumpDay').value;if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}if(day)jumpToExactDate(`${year}-${month}-${day}`);else jumpToMonth(year,month)});
+$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('yearFromFilter').value='';$('yearToFilter').value='';$('dateJumpDay').value='';syncFilterUrl();refreshCustomSelect('yearFromFilter');refreshCustomSelect('yearToFilter');updateDateJumpDays();render();dateNavStatus('已清除日期筛选。','success')});
 $('unknownDateJumpBtn').addEventListener('click',jumpToUnknownDates);
 async function checkDuplicateInput(input){
  const row=input?.closest?.('.video-link-item');if(!row)return;
@@ -3769,7 +3819,7 @@ let searchTimer=null;$('search').addEventListener('input',()=>{clearTimeout(sear
 ['typeFilter','tagFilter','yearFromFilter','yearToFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',()=>{syncFilterUrl();render()}));
 $('onlyLinks').addEventListener('change',async()=>{if($('onlyLinks').checked){try{await ensureVideoLinkIndex()}catch(error){alert('暂时无法读取全库视频链接索引，请检查网络后再试。');$('onlyLinks').checked=false}}syncFilterUrl();render()});
 document.querySelectorAll('[data-scope-filter]').forEach(b=>b.addEventListener('click',()=>{activeScope=b.dataset.scopeFilter;document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x===b));syncFilterUrl();render()}));
-function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';if($('dateRangeFrom'))$('dateRangeFrom').value='';if($('dateRangeTo'))$('dateRangeTo').value='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl();render()}
+function clearFilters(){$('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('sortFilter').value='desc';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl();render()}
 $('clearFilters').onclick=clearFilters;
 $('toggleYearsBtn').onclick=()=>{const groups=[...document.querySelectorAll('#timeline .year-group')];const shouldOpen=groups.some(d=>!d.open);if(shouldOpen&&SUPABASE_ENABLED&&!confirm('展开全部年份会逐年从云端加载完整档案，可能产生多次请求。仍要继续吗？'))return;groups.forEach(d=>d.open=shouldOpen);persistOpenYearIds(shouldOpen?groups.map(d=>d.id):[]);updateToggleYearsLabel()};
 let viewScrolls={timeline:0,about:0},currentView='about',initialScrollRestored=false;
@@ -4320,6 +4370,27 @@ async function migrateLocalEntriesToCloud(){
  localEntriesForMigration.length=0;updateAccessUI();setImportStatus(`迁移完成：已将 ${source.length} 条本机记录写入云端。`,'success');alert(`迁移成功！已导入 ${source.length} 条记录。原始本机 localStorage 未删除。`);
 }
 $('adminLoginBtn').addEventListener('click',()=>{lastModalTrigger=document.activeElement;if(!supabaseClient){alert('云端尚未配置。请先完成 Supabase 项目设置。');return}$('adminLoginStatus').textContent='此入口仅用于管理员登录，不开放公开注册。';$('adminLoginStatus').className='admin-login-status';$('adminLoginBackdrop').classList.add('open');$('adminEmail').focus()});
+
+// Keep the same admin button, but place it at the end of the page on narrow screens.
+function syncAdminLoginPlacement(){
+ const button=$('adminLoginBtn'),home=$('adminLoginHome'),mobileSlot=$('mobileAdminLoginSlot');if(!button||!home||!mobileSlot)return;
+ const destination=window.matchMedia('(max-width: 700px)').matches?mobileSlot:home;
+ if(button.parentElement!==destination)destination.appendChild(button);
+}
+const adminLoginBreakpoint=window.matchMedia('(max-width: 700px)');
+syncAdminLoginPlacement();
+if(adminLoginBreakpoint.addEventListener)adminLoginBreakpoint.addEventListener('change',syncAdminLoginPlacement);else adminLoginBreakpoint.addListener(syncAdminLoginPlacement);
+
+// Feedback is composed on this page and then handed to the archive's public GitHub Issues page.
+$('feedbackOpenBtn').addEventListener('click',()=>{lastModalTrigger=document.activeElement;$('feedbackBackdrop').classList.add('open');$('feedbackMessage').focus()});
+$('feedbackForm').addEventListener('submit',event=>{
+ event.preventDefault();const category=$('feedbackCategory').value,message=$('feedbackMessage').value.trim();
+ if(!message){$('feedbackMessage').focus();return}
+ const issueUrl=new URL('https://github.com/Yudidotheque/Yudidotheque/issues/new');
+ issueUrl.searchParams.set('title',`[${category}] Yudidothèque 反馈`);
+ issueUrl.searchParams.set('body',`### 反馈类型\n${category}\n\n### 反馈内容\n${message}\n\n### 页面位置\n${location.href}\n\n---\n由 Yudidothèque 网站反馈入口生成。`);
+ window.open(issueUrl.toString(),'_blank','noopener,noreferrer');closeModal('feedbackBackdrop');
+});
 $('adminLogoutBtn').addEventListener('click',async()=>{if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error){alert('退出失败：'+error.message);return}authUser=null;isArchiveAdmin=false;updateAccessUI();render();setImportStatus('已退出管理员账号。','success')});
 $('adminMigrateBtn').addEventListener('click',migrateLocalEntriesToCloud);
 $('adminLoginForm').addEventListener('submit',handleAdminLogin);
