@@ -2863,6 +2863,7 @@ body[data-theme="dark"] .scope-pick.active{
 .date-nav-main{grid-template-columns:minmax(0,1fr)}
 .date-quick-jump-controls{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
 .date-quick-jump-controls>.custom-select-host{flex:1 1 0;min-width:0;width:auto}
+.date-quick-jump-controls>.date-picker{flex:1 1 165px;min-width:145px;max-width:230px}
 .date-quick-jump-controls .date-nav-action{flex:0 0 auto}
 .footer-feedback-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 12px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,228,230,.76));color:#666d73;font:inherit;font-size:9px;letter-spacing:.04em;box-shadow:0 5px 14px rgba(65,70,75,.075),inset 0 1px rgba(255,255,255,.98);white-space:nowrap;transition:transform .18s,box-shadow .18s,background .18s}
 .footer-feedback-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(65,70,75,.11),inset 0 1px white}
@@ -2879,6 +2880,9 @@ body[data-theme="dark"] .scope-pick.active{
  .date-nav-main{grid-template-columns:1fr}
  .date-quick-jump-controls{flex-wrap:wrap}
  .date-quick-jump-controls>.custom-select-host{flex:1 1 calc(50% - 6px);min-width:calc(50% - 6px)}
+ .date-quick-jump-controls>.date-picker{flex:1 1 100%;width:100%;max-width:none;min-width:0}
+ .date-quick-jump-controls>.date-picker .date-nav-date{width:100%;max-width:none;min-width:0}
+ .date-quick-jump-controls>.date-picker .date-picker-trigger{height:43px;flex-basis:43px;width:43px}
  .date-quick-jump-controls .date-nav-action{flex:1 1 100%;width:100%;min-height:40px}
  .feedback-modal{width:100%;max-width:100%;max-height:min(88dvh,760px);padding:21px 17px 24px;border-radius:22px 22px 0 0}
  .feedback-modal textarea{min-height:130px}
@@ -2994,7 +2998,7 @@ body[data-theme="dark"] .scope-pick.active{
        <div class="date-nav-controls date-quick-jump-controls">
         <select class="select" id="dateJumpYear" aria-label="选择年份"><option value="">选择年份</option></select>
         <select class="select" id="dateJumpMonth" aria-label="选择月份"><option value="">选择月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
-        <select class="select date-jump-day" id="dateJumpDay" aria-label="选择日期（可选）"><option value="">选择日期（可选）</option></select>
+        <input type="date" class="field date-nav-date date-jump-date" id="dateJumpDate" aria-label="选择具体日期（可选）" data-placeholder="选择具体日期（可选）">
         <button class="btn date-nav-action" id="jumpMonthBtn" type="button">定位日期 ↗</button>
        </div>
       </div>
@@ -3249,7 +3253,7 @@ function renderDatePicker(item){const {popup,input}=item;const year=item.year,mo
 }
 function chooseDate(item,value){const {input}=item;input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));closeDatePicker();input.focus({preventScroll:true})}
 function openDatePicker(input,trigger){closeDatePicker();if(input.disabled)return;const popup=document.createElement('div');popup.className='date-picker-popup';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','选择日期');document.body.appendChild(popup);const p=dpParts(input.value);const item={input,trigger,popup,year:p.y,month:p.m};activeDatePicker=item;renderDatePicker(item);const r=trigger.getBoundingClientRect();const width=Math.min(292,window.innerWidth-20);let left=Math.min(Math.max(10,r.left),window.innerWidth-width-10);let top=r.bottom+8;if(top+365>window.innerHeight&&r.top>365)top=r.top-365;popup.style.left=`${left}px`;popup.style.top=`${Math.max(10,Math.min(top,window.innerHeight-390))}px`;}
-function initElegantDatePickers(){document.querySelectorAll('input[type="date"]').forEach(input=>{const host=document.createElement('div');host.className='date-picker';input.parentNode.insertBefore(host,input);host.appendChild(input);input.type='text';input.readOnly=true;input.placeholder='选择日期';input.classList.add('date-picker-input');input.setAttribute('inputmode','none');const trigger=document.createElement('button');trigger.type='button';trigger.className='date-picker-trigger';trigger.innerHTML='▦';trigger.setAttribute('aria-label','打开日期选择器');trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(activeDatePicker?.input===input)closeDatePicker();else openDatePicker(input,trigger)});host.appendChild(trigger);input.addEventListener('click',()=>openDatePicker(input,trigger));input.addEventListener('change',()=>{trigger.title=input.value||'选择日期'});});}
+function initElegantDatePickers(){document.querySelectorAll('input[type="date"]').forEach(input=>{const host=document.createElement('div');host.className='date-picker';input.parentNode.insertBefore(host,input);host.appendChild(input);input.type='text';input.readOnly=true;input.placeholder=input.dataset.placeholder||'选择日期';input.classList.add('date-picker-input');input.setAttribute('inputmode','none');const trigger=document.createElement('button');trigger.type='button';trigger.className='date-picker-trigger';trigger.innerHTML='▦';trigger.setAttribute('aria-label','打开日期选择器');trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(activeDatePicker?.input===input)closeDatePicker();else openDatePicker(input,trigger)});host.appendChild(trigger);input.addEventListener('click',()=>openDatePicker(input,trigger));input.addEventListener('change',()=>{trigger.title=input.value||input.placeholder||'选择日期'});});}
 document.addEventListener('pointerdown',e=>{if(activeDatePicker&&!activeDatePicker.popup.contains(e.target)&&!activeDatePicker.trigger.contains(e.target))closeDatePicker()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeDatePicker)closeDatePicker()});window.addEventListener('resize',closeDatePicker);window.addEventListener('scroll',closeDatePicker,true);
 
 function setEntryDate(value){
@@ -3405,23 +3409,35 @@ function updateFloatingYearActive(){}
 async function jumpToYearFromLink(link){const y=link?.dataset?.yearJump;if(!y)return;const group=$(yearAnchorId(y));if(!group)return;group.open=true;await populateYearGroup(group);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(g=>g.id));requestAnimationFrame(()=>{group.scrollIntoView({behavior:'smooth',block:'start'})})}
 
 function dateNavStatus(message='',kind=''){const el=$('dateNavStatus');if(!el)return;el.textContent=message;el.className='date-nav-status'+(kind?' is-'+kind:'')}
-function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0];refreshCustomSelect('dateJumpYear');updateDateJumpDays()}
+function refreshDateNavigatorYears(){const select=$('dateJumpYear');if(!select)return;const previous=select.value;const years=[...new Set(entries.filter(e=>validDate(e.date)).map(e=>e.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));select.innerHTML='<option value="">选择年份</option>'+years.map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');if(years.includes(previous))select.value=previous;else if(years.length)select.value=years[0];refreshCustomSelect('dateJumpYear')}
 function resetFiltersForDateNavigation(){ $('search').value='';$('typeFilter').value='';$('tagFilter').value='';$('yearFromFilter').value='';$('yearToFilter').value='';$('onlyLinks').checked=false;activeScope='';activeDateFrom='';activeDateTo='';document.querySelectorAll('[data-scope-filter]').forEach(x=>x.classList.toggle('active',x.dataset.scopeFilter===''));syncFilterUrl(); }
 function flashDateTarget(element){if(!element)return;element.classList.remove('date-nav-highlight');void element.offsetWidth;element.classList.add('date-nav-highlight');setTimeout(()=>element.classList.remove('date-nav-highlight'),1500)}
 function scrollToDateTarget(element,message){if(!element){dateNavStatus(message||'没有找到对应的时间线位置。','warning');return}const yearGroup=element.closest('.year-group');if(yearGroup){yearGroup.open=true;populateYearGroup(yearGroup);persistOpenYearIds([...document.querySelectorAll('#timeline .year-group[open]')].map(group=>group.id))}requestAnimationFrame(()=>requestAnimationFrame(()=>{element.scrollIntoView({behavior:'smooth',block:'start'});flashDateTarget(element);dateNavStatus(message||'已定位到对应时间段。','success')}))}
 async function jumpToMonth(year,month){if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}resetFiltersForDateNavigation();render();const group=$(`year-${year}`);if(group){group.open=true;await populateYearGroup(group)}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(!target){dateNavStatus(`${year} 年 ${Number(month)} 月暂无档案记录。`,'warning');return}scrollToDateTarget(target,`已定位到 ${year} 年 ${Number(month)} 月。`)}
 async function jumpToExactDate(date){if(!validDate(date)){dateNavStatus('请先选择一个有效日期。','warning');return}resetFiltersForDateNavigation();render();const [year,month]=date.split('-');const yearGroup=$(`year-${year}`);if(yearGroup){yearGroup.open=true;await populateYearGroup(yearGroup)}const matches=[...document.querySelectorAll('#timeline .entry[data-entry-date]')].filter(card=>card.dataset.entryDate===date);if(matches.length){requestAnimationFrame(()=>requestAnimationFrame(()=>{matches[0].scrollIntoView({behavior:'smooth',block:'center'});matches.forEach(flashDateTarget);dateNavStatus(`${date}：找到 ${matches.length} 条档案记录。`,'success')}));return}const target=$(`month-${year}-${month}`)||$(`month-${year}-${String(Number(month)).padStart(2,'0')}`);if(target)scrollToDateTarget(target,`${date} 当天没有记录，已定位到该月份。`);else dateNavStatus(`${date} 所在月份暂无档案记录。`,'warning')}
 async function jumpToUnknownDates(){resetFiltersForDateNavigation();render();const target=$('year-未知日期');if(target){target.open=true;await populateYearGroup(target)}if(target)scrollToDateTarget(target,`已定位到未知日期，共 ${entries.filter(e=>!validDate(e.date)).length} 条记录。`);else dateNavStatus('目前没有未知日期的档案记录。','warning')}
-function updateDateJumpDays(){
- const year=Number($('dateJumpYear')?.value||0),month=Number($('dateJumpMonth')?.value||0),select=$('dateJumpDay');if(!select)return;
- const previous=select.value;let options='<option value="">选择日期（可选）</option>';
- if(year&&month){const count=new Date(year,month,0).getDate();for(let day=1;day<=count;day++){const value=String(day).padStart(2,'0');options+=`<option value="${value}">${day} 日</option>`}}
- select.innerHTML=options;if([...select.options].some(option=>option.value===previous))select.value=previous;refreshCustomSelect('dateJumpDay');
+function clearQuickJumpDate(){const input=$('dateJumpDate');if(!input)return;input.value='';input.dispatchEvent(new Event('change',{bubbles:true}))}
+function syncQuickJumpDateParts(value){
+ if(!validDate(value))return;
+ const [year,month]=value.split('-');
+ const yearSelect=$('dateJumpYear'),monthSelect=$('dateJumpMonth');
+ if(yearSelect&&[...yearSelect.options].some(option=>option.value===year)){yearSelect.value=year;refreshCustomSelect('dateJumpYear')}
+ if(monthSelect){monthSelect.value=month;refreshCustomSelect('dateJumpMonth')}
 }
-$('dateJumpYear').addEventListener('change',()=>{if($('dateJumpDay'))$('dateJumpDay').value='';updateDateJumpDays()});
-$('dateJumpMonth').addEventListener('change',()=>{if($('dateJumpDay'))$('dateJumpDay').value='';updateDateJumpDays()});
-$('jumpMonthBtn').addEventListener('click',()=>{const year=$('dateJumpYear').value,month=$('dateJumpMonth').value,day=$('dateJumpDay').value;if(!year||!month){dateNavStatus('请先选择年份和月份。','warning');return}if(day)jumpToExactDate(`${year}-${month}-${day}`);else jumpToMonth(year,month)});
-$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('yearFromFilter').value='';$('yearToFilter').value='';$('dateJumpDay').value='';syncFilterUrl();refreshCustomSelect('yearFromFilter');refreshCustomSelect('yearToFilter');updateDateJumpDays();render();dateNavStatus('已清除日期筛选。','success')});
+$('dateJumpYear').addEventListener('change',()=>clearQuickJumpDate());
+$('dateJumpMonth').addEventListener('change',()=>clearQuickJumpDate());
+$('dateJumpDate').addEventListener('change',()=>{
+ const value=$('dateJumpDate').value;
+ if(validDate(value)){syncQuickJumpDateParts(value);dateNavStatus(`已选择 ${value}，点击「定位日期」跳转。`,'success')}
+});
+$('jumpMonthBtn').addEventListener('click',()=>{
+ const date=$('dateJumpDate').value;
+ if(date){if(validDate(date)){jumpToExactDate(date);return}dateNavStatus('请选择有效日期，或清空日期后按年月定位。','warning');return}
+ const year=$('dateJumpYear').value,month=$('dateJumpMonth').value;
+ if(!year||!month){dateNavStatus('请选择年份和月份，或直接使用日期选择器。','warning');return}
+ jumpToMonth(year,month);
+});
+$('clearDateNavBtn').addEventListener('click',()=>{activeDateFrom='';activeDateTo='';$('yearFromFilter').value='';$('yearToFilter').value='';clearQuickJumpDate();syncFilterUrl();refreshCustomSelect('yearFromFilter');refreshCustomSelect('yearToFilter');render();dateNavStatus('已清除日期筛选。','success')});
 $('unknownDateJumpBtn').addEventListener('click',jumpToUnknownDates);
 async function checkDuplicateInput(input){
  const row=input?.closest?.('.video-link-item');if(!row)return;
